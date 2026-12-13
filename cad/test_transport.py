@@ -115,7 +115,7 @@ class TransportTests(unittest.TestCase):
         first, last = result["sheets"][0], result["sheets"][-1]
         self.assertLess(last["minimum_free_fall_s"], first["minimum_free_fall_s"])
         self.assertAlmostEqual(first["origin_error_mm"], 0.1)
-        self.assertAlmostEqual(first["pad_overlap_mm"], 72.767, places=3)
+        self.assertAlmostEqual(first["pad_overlap_mm"], 65.767, places=3)
         self.assertAlmostEqual(first["grit_overlap_mm"], 64.998, places=3)
         self.assertGreater(first["rim_margin_mm"], 0)
         self.assertAlmostEqual(

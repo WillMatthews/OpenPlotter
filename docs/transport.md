@@ -19,7 +19,7 @@ CAD Y increases toward the wall. Path distance increases down the stack and towa
 |---|---|
 | Pick | The flat on a 20 mm D roller leaves about 41.89 mm of live circumference. A 14 mm advance reaches the separator. Confirm the indexed return to the flat. |
 | Separate | The bottom edge passes through a 0.14 mm shim gap. A thickness station after the bend must independently confirm one sheet. |
-| Transfer | Pad to roller distance is 134.23 mm. At 20 mm/s the 75.77 mm handoff window lasts 3.79 s. A 0.15 s response leaves 72.77 mm of shared grip. |
+| Transfer | Pad to roller distance is 134.23 mm. At 20 mm/s the 75.77 mm handoff window lasts 3.79 s. A 0.50 s response leaves 65.77 mm of shared grip. |
 | Align | The centre sensor is at Y +10. Two proposed lateral spots at X ±120 compare leading-edge crossing times. A 10 ms difference at 20 mm/s represents 0.20 mm. |
 | Register | Advance 22 mm from the detection command including the handoff at the grit nip. A 5 ms uncorrected delay adds 0.10 mm. The target rear edge is +198. Both rollers grip for about 12 mm of travel, then the transfer must lift. |
 | Draw and return | Drive through one 195 mm out-and-back stroke by default. Check scale, grip, skew and return drift, then allow the requested drying time. |
@@ -28,7 +28,7 @@ CAD Y increases toward the wall. Path distance increases down the stack and towa
 
 **A CAD correction emerged here.** The original transfer tyre stopped 0.20 mm above a 0.10 mm sheet resting on the deck. The updated [feeder](../cad/feeder.py) lowers the engaged axle to 64.20 and leaves the raised position at 67.40. The script verifies the contact against the solid geometry. The parked STEP has the same geometry as before. Nominal tangency still needs real spring pressure.
 
-The input and exit drives use a constant effective surface speed. The grit test strokes use 200 mm/s² trapezoidal acceleration with a 40 mm/s speed ceiling. Drying defaults to 15 s. Other waits are estimates for testing sequencing. The test pattern is a paper shuttle, so elapsed time excludes an actual drawing and lateral motion.
+The input and exit drives use a constant effective surface speed. The grit test strokes use 200 mm/s² trapezoidal acceleration with a 40 mm/s speed ceiling. Drying defaults to 15 s. Transfer engagement and lift each allow 0.50 s, exit engagement and lift each allow 0.60 s, and the grit release allows 1.0 s. These are timing assumptions for the [controller bench](transport-control.md). Require actual confirmation before proceeding. The hand-operated prototype needs a separate operator wait. The test pattern is a paper shuttle, so elapsed time excludes an actual drawing and lateral motion.
 
 ## Why the tail can still stick
 

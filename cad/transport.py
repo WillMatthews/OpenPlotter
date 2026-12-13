@@ -258,7 +258,7 @@ class Sheet:
         self.event("grit engaged")
         self.grit(self.geo["register_mm"] - sensor - to_grit, ramp=False)
         self.report["driven_overlap_mm"] = self.lead - self.s["grit"]
-        self.wait("relay raised", 0.15, self.fault == "relay-held")
+        self.wait("relay raised", 0.5, self.fault == "relay-held")
         self.report["origin_error_mm"] = self.lead - self.geo["register_mm"]
         if abs(self.report["origin_error_mm"]) > 0.5:
             raise Hold("registration error")
@@ -324,8 +324,8 @@ class Sheet:
             or self.lead - f.LENGTH + half_skew > self.s["grit"]
         ):
             raise Hold("incomplete grit to exit overlap")
-        self.wait("exit engaged", 0.15)
-        self.wait("grit raised", 0.15, self.fault == "grit-held")
+        self.wait("exit engaged", 0.6)
+        self.wait("grit raised", 1.0, self.fault == "grit-held")
         stop = self.s["grit"] - tray.EXIT_Y + f.LENGTH
         remaining = spot + f.LENGTH - self.lead
         if self.fault == "jam" or remaining <= 0:
@@ -345,7 +345,7 @@ class Sheet:
         )
         if self.report["rim_margin_mm"] <= 0 or rear > self.geo["detector_y"] + 1e-8:
             raise Hold("sheet outside receiver")
-        self.wait("exit raised", 0.15, self.fault == "exit-held")
+        self.wait("exit raised", 0.6, self.fault == "exit-held")
         self.report["release_residual_mm"] = max(0, rear - tray.EXIT_Y)
         self.report["guaranteed_throw_mm"] = 0.0
         if self.geo["open_width_mm"] <= f.WIDTH + 2 * abs(self.slope) * f.LENGTH:
@@ -382,7 +382,7 @@ def simulate(
     diameter_difference_mm=0.0,
     skew_mm=0.0,
     latency_s=0.005,
-    relay_delay_s=0.15,
+    relay_delay_s=0.5,
     load_timeout_s=25.0,
     runout_mm=5.5,
     dry_s=15.0,
@@ -482,7 +482,7 @@ def main():
         "diameter_difference_mm": 0.0,
         "skew_mm": 0.0,
         "latency_s": 0.005,
-        "relay_delay_s": 0.15,
+        "relay_delay_s": 0.5,
         "load_timeout_s": 25.0,
         "runout_mm": 5.5,
         "dry_s": 15.0,

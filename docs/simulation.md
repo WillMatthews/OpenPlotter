@@ -8,7 +8,7 @@ Press **Play** to follow the nib and the two rollers on the sheet. Scrub backwar
 
 ## What ran
 
-Two copies of **Landfall**, a one-pen test drawing with 16.79 m of inked line, 11,013 motion and dwell blocks and 100,091 mechanical samples per page. The linked run estimates 1,955.41 s including 15 s drying per page. That drying interval is an assumption. A separate [native FluidNC run](firmware-sim.md) accepted all 11,016 command lines at original size and returned to park. No physical page was fed.
+Two copies of **Landfall**, a one-pen test drawing with 16.79 m of inked line, 11,013 motion and dwell blocks and 100,091 mechanical samples per page. The linked run estimates 1,959.61 s including 15 s drying per page. That drying interval is an assumption. A separate [native FluidNC run](firmware-sim.md) accepted all 11,016 command lines at original size and returned to park. No physical page was fed.
 
 The example deliberately shows a potential problem. Its assumed 5 ppm one-way creep fails a separate 72 m tracking exercise even though both pages complete in the model. A successful software run cannot prove paper grip or pen accuracy.
 

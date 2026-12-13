@@ -67,7 +67,7 @@
     }
   ],
   "dry_s": 15,
-  "seconds": 1955.4051362121334,
+  "seconds": 1959.6051362121332,
   "completed": 2,
   "events": [
     {
@@ -92,115 +92,115 @@
       "sheet": 1,
       "phase": "register",
       "event": "registered",
-      "t_s": 15.940338986007562
+      "t_s": 16.290338986007562
     },
     {
       "sheet": 1,
       "phase": "plot",
       "event": "idle_pen_up_parked",
-      "t_s": 947.8112014478835
+      "t_s": 948.1612014478835
     },
     {
       "sheet": 1,
       "phase": "dry",
       "event": "dwell_elapsed",
-      "t_s": 962.8112014478835
+      "t_s": 963.1612014478835
     },
     {
       "sheet": 1,
       "phase": "eject",
       "event": "exit_occupied",
-      "t_s": 972.6612014478835
+      "t_s": 973.0112014478835
     },
     {
       "sheet": 1,
       "phase": "clear",
       "event": "exit_clear",
-      "t_s": 975.8562014478836
+      "t_s": 977.5062014478835
     },
     {
       "sheet": 1,
       "phase": "drop",
       "event": "supports_open",
-      "t_s": 976.6812014478836
+      "t_s": 978.7812014478835
     },
     {
       "sheet": 1,
       "phase": "settle",
       "event": "stack_settled",
-      "t_s": 977.3026101014552
+      "t_s": 979.4026101014551
     },
     {
       "sheet": 1,
       "phase": "close",
       "event": "supports_closed",
-      "t_s": 977.7026101014552
+      "t_s": 979.8026101014551
     },
     {
       "sheet": 2,
       "phase": "inspect",
       "event": "input_ready_path_clear_tray_free",
-      "t_s": 977.7026101014552
+      "t_s": 979.8026101014551
     },
     {
       "sheet": 2,
       "phase": "support",
       "event": "supports_closed",
-      "t_s": 977.7026101014552
+      "t_s": 979.8026101014551
     },
     {
       "sheet": 2,
       "phase": "pickup",
       "event": "single_sheet",
-      "t_s": 983.337790541723
+      "t_s": 985.437790541723
     },
     {
       "sheet": 2,
       "phase": "register",
       "event": "registered",
-      "t_s": 993.6429490874627
+      "t_s": 996.0929490874627
     },
     {
       "sheet": 2,
       "phase": "plot",
       "event": "idle_pen_up_parked",
-      "t_s": 1925.5138115493387
+      "t_s": 1927.9638115493385
     },
     {
       "sheet": 2,
       "phase": "dry",
       "event": "dwell_elapsed",
-      "t_s": 1940.5138115493387
+      "t_s": 1942.9638115493385
     },
     {
       "sheet": 2,
       "phase": "eject",
       "event": "exit_occupied",
-      "t_s": 1950.3638115493386
+      "t_s": 1952.8138115493384
     },
     {
       "sheet": 2,
       "phase": "clear",
       "event": "exit_clear",
-      "t_s": 1953.5588115493385
+      "t_s": 1957.3088115493383
     },
     {
       "sheet": 2,
       "phase": "drop",
       "event": "supports_open",
-      "t_s": 1954.3838115493386
+      "t_s": 1958.5838115493384
     },
     {
       "sheet": 2,
       "phase": "settle",
       "event": "stack_settled",
-      "t_s": 1955.0051362121333
+      "t_s": 1959.205136212133
     },
     {
       "sheet": 2,
       "phase": "close",
       "event": "supports_closed",
-      "t_s": 1955.4051362121334
+      "t_s": 1959.6051362121332
     }
   ],
   "failures": [
@@ -210,7 +210,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "pickup: hold (pad not reached)",
-      "at_s": 980.3206039794467,
+      "at_s": 982.4206039794466,
       "phase": "pickup"
     },
     {
@@ -219,7 +219,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "pickup: hold (double sheet)",
-      "at_s": 983.337790541723,
+      "at_s": 985.437790541723,
       "phase": "pickup"
     },
     {
@@ -228,7 +228,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "pickup: hold (rest_blocked)",
-      "at_s": 977.7026101014552,
+      "at_s": 979.8026101014551,
       "phase": "pickup"
     },
     {
@@ -237,7 +237,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "pickup: hold (picker did not park)",
-      "at_s": 980.844202755045,
+      "at_s": 982.9442027550449,
       "phase": "pickup"
     },
     {
@@ -246,7 +246,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "register: hold (lost pad before relay)",
-      "at_s": 989.4262088770535,
+      "at_s": 991.5262088770534,
       "phase": "register"
     },
     {
@@ -255,7 +255,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "register: hold (missing second edge)",
-      "at_s": 992.8379490874627,
+      "at_s": 994.9379490874626,
       "phase": "register"
     },
     {
@@ -264,7 +264,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "register: hold (skew at registration)",
-      "at_s": 992.4029490874627,
+      "at_s": 994.5029490874626,
       "phase": "register"
     },
     {
@@ -273,7 +273,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "register: hold (relay raised timeout)",
-      "at_s": 994.4929490874628,
+      "at_s": 996.5929490874627,
       "phase": "register"
     },
     {
@@ -282,7 +282,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "plot: hold (scale error)",
-      "at_s": 1003.4929490874628,
+      "at_s": 1005.9429490874627,
       "phase": "plot"
     },
     {
@@ -291,7 +291,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "plot: hold (grit differential exceeds 0.2 mm)",
-      "at_s": 1003.4929490874628,
+      "at_s": 1005.9429490874627,
       "phase": "plot"
     },
     {
@@ -300,7 +300,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "clear: hold (exit clear timeout)",
-      "at_s": 1955.6638115493386,
+      "at_s": 1959.4138115493383,
       "phase": "clear"
     },
     {
@@ -309,7 +309,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "eject: hold (exit did not become occupied)",
-      "at_s": 1950.3638115493386,
+      "at_s": 1952.8138115493384,
       "phase": "eject"
     },
     {
@@ -318,7 +318,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "clear: hold (grit raised timeout)",
-      "at_s": 1951.5138115493387,
+      "at_s": 1955.4138115493383,
       "phase": "clear"
     },
     {
@@ -327,7 +327,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "drop: hold (exit raised timeout)",
-      "at_s": 1954.8338115493386,
+      "at_s": 1958.7838115493382,
       "phase": "drop"
     },
     {
@@ -336,7 +336,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "drop: hold (wings open timeout)",
-      "at_s": 1954.9838115493385,
+      "at_s": 1959.1838115493383,
       "phase": "drop"
     },
     {
@@ -345,7 +345,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "settle: hold (drop confirmed timeout)",
-      "at_s": 1955.626460874928,
+      "at_s": 1959.8264608749278,
       "phase": "settle"
     },
     {
@@ -354,7 +354,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "register: timeout",
-      "at_s": 1002.7026101014552,
+      "at_s": 1004.8026101014551,
       "phase": "register"
     },
     {
@@ -363,7 +363,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "plot: hold (ALARM:2)",
-      "at_s": 993.6429490874627,
+      "at_s": 996.0929490874627,
       "phase": "plot"
     },
     {
@@ -372,7 +372,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "plot: hold (Grbl 3.0 [FluidNC])",
-      "at_s": 993.6429490874627,
+      "at_s": 996.0929490874627,
       "phase": "plot"
     },
     {
@@ -381,7 +381,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "plot: hold (error:9)",
-      "at_s": 993.6429490874627,
+      "at_s": 996.0929490874627,
       "phase": "plot"
     },
     {
@@ -390,7 +390,7 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "plot: hold (controller disconnected or sent an incomplete response)",
-      "at_s": 993.6429490874627,
+      "at_s": 996.0929490874627,
       "phase": "plot"
     },
     {
@@ -399,86 +399,86 @@
       "confirmed": 1,
       "trigger": 2,
       "reason": "plot: hold (missing controller response)",
-      "at_s": 1003.6429490874627,
+      "at_s": 1006.0929490874627,
       "phase": "plot"
     }
   ],
   "thermal": {
-    "duration_s": 1955.4051,
+    "duration_s": 1959.6051,
     "peak_c": {
-      "x_winding": 43.8091,
-      "y_winding": 45.3667,
-      "x_shell": 40.8754,
-      "y_shell": 42.465,
-      "x_mount": 37.5446,
-      "y_mount": 39.2489,
-      "x_driver": 60.3384,
-      "y_driver": 60.3384,
-      "x_carrier": 55.1332,
-      "y_carrier": 55.1332,
-      "board": 45.5324,
-      "esp32": 49.2069,
-      "buck": 31.2334,
-      "pen": 29.1032,
-      "transport": 26.7977,
-      "beam": 25.4359,
-      "lower_air": 29.5301,
-      "upper_air": 26.3407,
-      "cover": 24.2156,
-      "base": 25.5657
+      "x_winding": 43.83,
+      "y_winding": 45.3917,
+      "x_shell": 40.8943,
+      "y_shell": 42.4884,
+      "x_mount": 37.5627,
+      "y_mount": 39.2718,
+      "x_driver": 60.347,
+      "y_driver": 60.347,
+      "x_carrier": 55.1416,
+      "y_carrier": 55.1416,
+      "board": 45.54,
+      "esp32": 49.2119,
+      "buck": 31.2675,
+      "pen": 29.1067,
+      "transport": 26.824,
+      "beam": 25.4423,
+      "lower_air": 29.537,
+      "upper_air": 26.3463,
+      "cover": 24.2181,
+      "base": 25.5716
     },
     "end_c": {
-      "x_winding": 43.8091,
-      "y_winding": 45.3667,
-      "x_shell": 40.8754,
-      "y_shell": 42.465,
-      "x_mount": 37.5446,
-      "y_mount": 39.2489,
-      "x_driver": 60.3384,
-      "y_driver": 60.3384,
-      "x_carrier": 55.1332,
-      "y_carrier": 55.1332,
-      "board": 45.5324,
-      "esp32": 48.8886,
-      "buck": 31.2334,
-      "pen": 29.0148,
-      "transport": 26.7977,
-      "beam": 25.4359,
-      "lower_air": 29.5301,
-      "upper_air": 26.3407,
-      "cover": 24.2156,
-      "base": 25.5657
+      "x_winding": 43.83,
+      "y_winding": 45.3917,
+      "x_shell": 40.8943,
+      "y_shell": 42.4884,
+      "x_mount": 37.5627,
+      "y_mount": 39.2718,
+      "x_driver": 60.347,
+      "y_driver": 60.347,
+      "x_carrier": 55.1416,
+      "y_carrier": 55.1416,
+      "board": 45.54,
+      "esp32": 48.8872,
+      "buck": 31.2675,
+      "pen": 29.0139,
+      "transport": 26.824,
+      "beam": 25.4423,
+      "lower_air": 29.537,
+      "upper_air": 26.3463,
+      "cover": 24.2181,
+      "base": 25.5716
     },
     "mean_load_steady_c": {
-      "x_winding": 55.2354,
-      "y_winding": 60.7094,
-      "x_shell": 51.8969,
-      "y_shell": 57.3078,
-      "x_mount": 47.5619,
-      "y_mount": 53.0392,
-      "x_driver": 65.4797,
-      "y_driver": 65.4797,
-      "x_carrier": 60.1794,
-      "y_carrier": 60.1794,
-      "board": 50.5192,
-      "esp32": 54.1712,
-      "buck": 35.5295,
-      "pen": 33.651,
-      "transport": 27.7377,
+      "x_winding": 55.2324,
+      "y_winding": 60.7062,
+      "x_shell": 51.894,
+      "y_shell": 57.3047,
+      "x_mount": 47.5597,
+      "y_mount": 53.0366,
+      "x_driver": 65.4793,
+      "y_driver": 65.4793,
+      "x_carrier": 60.179,
+      "y_carrier": 60.179,
+      "board": 50.5186,
+      "esp32": 54.1696,
+      "buck": 35.5363,
+      "pen": 33.6496,
+      "transport": 27.7518,
       "beam": 30.7354,
       "lower_air": 33.6157,
-      "upper_air": 29.4519,
-      "cover": 25.8078,
+      "upper_air": 29.4524,
+      "cover": 25.8079,
       "base": 29.7759
     },
-    "steady_flow_l_s": 0.100911,
+    "steady_flow_l_s": 0.100913,
     "review_crossings_s": {},
-    "mean_heat_w": 8.1667,
+    "mean_heat_w": 8.1691,
     "energy_j": {
-      "input": 15969.244705,
-      "structure_to_room": 3292.554661,
-      "ventilation": 297.959118,
-      "stored": 12378.730926,
+      "input": 16008.18236,
+      "structure_to_room": 3309.159406,
+      "ventilation": 299.316911,
+      "stored": 12399.706043,
       "residual": -0.0
     }
   },

@@ -1,0 +1,560 @@
+"""Offline transport logic. Integer milliseconds and normalised samples only.
+
+No I/O, threads, sleeps, automatic startup or recovery. A request describes a
+desired state in a model. It must never be connected directly to a driver.
+"""
+
+MOTORS = ("picker", "separator", "relay", "exit")
+COUNTERS = tuple(m + "_count" for m in MOTORS)
+PAIRS = (
+    ("relay_up", "relay_down"),
+    ("exit_up", "exit_down"),
+    ("left_open", "left_closed"),
+    ("right_open", "right_closed"),
+    ("grit_left_up", "grit_left_down"),
+    ("grit_right_up", "grit_right_down"),
+)
+SWITCHES = (
+    "stock",
+    "index",
+    "pad",
+    "at_relay",
+    "edge_left",
+    "edge_right",
+    "exit_beam",
+    "drop",
+    "drive_a_ok",
+    "drive_b_ok",
+    "stop_ok",
+) + tuple(name for pair in PAIRS for name in pair)
+BASE_HIGH = (
+    "index",
+    "relay_up",
+    "exit_up",
+    "left_closed",
+    "right_closed",
+    "grit_left_down",
+    "grit_right_down",
+    "drive_a_ok",
+    "drive_b_ok",
+    "stop_ok",
+)
+
+DEBOUNCE = 4
+MAX_GAP = 2
+HEARTBEAT = 250
+SKEW_WINDOW = 8  # +2 ms sampling uncertainty at 20 mm/s = 0.20 mm
+PULSES_PER_REV = 256
+REGISTER = 89  # 21.84 mm on a 20 mm tyre, plus sensing and stopping delay
+RUNOUT = 28  # nominal 16 mm exit tyre, 5.50 mm
+# A non-zero request calls for forward travel at a nominal tread speed.
+DRIVES = {
+    "unindex": ("picker", "separator"),
+    "pad": ("picker", "separator"),
+    "index": ("picker", "separator"),
+    "single": ("separator",),
+    "transfer": ("separator",),
+    "lower_relay": ("separator", "relay"),
+    "pad_clear": ("separator", "relay"),
+    "edges": ("relay",),
+    "register": ("relay",),
+    "outfeed": ("exit",),
+    "runout": ("exit",),
+}
+# Minimum throw budgets in addition to stable end switch checks. These do not
+# imply that an actuator of adequate torque or range has been selected.
+MINIMUM = {
+    "lower_relay": 500,
+    "raise_relay": 500,
+    "lower_exit": 600,
+    "raise_exit": 600,
+    "load_release": 1000,
+    "load_grip": 1000,
+    "release": 1000,
+    "grip": 1000,
+}
+# Per-step deadlines are trial settings. No sensor can be replaced by a timeout.
+DEADLINES = {
+    "prepare": 6000,
+    "support": 100,
+    "load_release": 1800,
+    "unindex": 900,
+    "pad": 2000,
+    "index": 3100,
+    "single": 3800,
+    "transfer": 3400,
+    "lower_relay": 1100,
+    "pad_clear": 4800,
+    "edges": 4000,
+    "register": 1800,
+    "load_grip": 1800,
+    "raise_relay": 1100,
+    "datum": 40000,
+    "eject": 11500,
+    "lower_exit": 1200,
+    "release": 1800,
+    "outfeed": 4200,
+    "runout": 500,
+    "raise_exit": 1200,
+    "open": 1000,
+    "fall": 1000,
+    "land": 1000,
+    "settle": 1000,
+    "close": 1000,
+    "grip": 1800,
+    "repark": 8000,
+}
+# Request -> required acknowledgement. Each has a new in-memory ticket.
+REPLIES = {
+    "prepare": "idle_centred_pen_up",
+    "datum": "registered_pen_up",
+    "plot": "idle_pen_up_parked",
+    "eject": "idle_centred_pen_up_y195",
+    "repark": "idle_pen_up_parked",
+}
+RELAY_DOWN = ("lower_relay", "pad_clear", "edges", "register", "load_grip")
+EXIT_DOWN = ("lower_exit", "release", "outfeed", "runout")
+GRIT_UP = (
+    "load_release",
+    "unindex",
+    "pad",
+    "index",
+    "single",
+    "transfer",
+    "lower_relay",
+    "pad_clear",
+    "edges",
+    "register",
+    "release",
+    "outfeed",
+    "runout",
+    "raise_exit",
+    "open",
+    "fall",
+    "land",
+    "settle",
+    "close",
+)
+WINGS_OPEN = ("open", "fall", "land", "settle")
+
+
+class Transport:
+    """Call tick with a complete frame every 1–2 ms, including while disarmed."""
+
+    def __init__(self, counts_per_rev=256):
+        if type(counts_per_rev) is not int or counts_per_rev not in (256, 4096):
+            raise ValueError("expected 256 pulse or 4096 angle counts per turn")
+        self.scale = counts_per_rev // PULSES_PER_REV
+        self.state = "disarmed"
+        self.fault = None
+        self.confirmation = None
+        self.request = None
+        self.completed = 0
+        self.serial = 0
+        self.last = None
+        self.beat = -1
+        self.beat_at = None
+        self.raw = {}
+        self.changed = {}
+        self.counts = {}
+        self.running = {}
+
+    @property
+    def active(self):
+        return self.state not in ("disarmed", "held")
+
+    def intents(self):
+        """No requests at boot, after completion or while held. No PWM values."""
+        if not self.active or self.state == "prepare":
+            return {}
+        s = self.state
+        return {
+            "forward": DRIVES.get(s, ()),
+            "relay": "down" if s in RELAY_DOWN else "up",
+            "exit": "down" if s in EXIT_DOWN else "up",
+            "grit": "up" if s in GRIT_UP else "down",
+            "wings": "open" if s in WINGS_OPEN else "closed",
+        }
+
+    def _stable(self, key, value=True):
+        return self.raw.get(key) == value and self.last - self.changed[key] >= DEBOUNCE
+
+    def _base(self):
+        return self._stable("thickness", 0) and all(
+            self._stable(k, k in BASE_HIGH) for k in SWITCHES if k != "stock"
+        )
+
+    def start(self, now, *, path_clear, tray_free, dry_ms, plot_ms):
+        if self.state != "disarmed" or self.last != now or self.beat_at is None:
+            raise RuntimeError("fresh disarmed scan required")
+        if now - self.beat_at > HEARTBEAT or not self._base():
+            raise RuntimeError("heartbeat or rest positions missing")
+        if path_clear is not True or tray_free is not True or not self._stable("stock"):
+            raise RuntimeError("clear path, stock and tray space required")
+        if not all(type(n) is int and n >= 0 for n in (dry_ms, plot_ms)):
+            raise ValueError("expected integer millisecond budgets")
+        self.dry_ms = dry_ms
+        self.plot_ms = plot_ms
+        self.confirmation = None
+        self._enter("prepare")
+
+    def reset(self, now, *, path_clear, pen_up, homed, suspect_sheet_removed):
+        if self.state != "held" or not all(
+            v is True for v in (path_clear, pen_up, homed, suspect_sheet_removed)
+        ):
+            raise RuntimeError("manual inspection required")
+        if (
+            self.last != now
+            or self.beat_at is None
+            or now - self.beat_at > HEARTBEAT
+            or not self._base()
+        ):
+            raise RuntimeError("restore heartbeat and stable clear mechanism")
+        self.state = "disarmed"
+        self.fault = None
+
+    def stop(self, reason):
+        if self.state != "held":
+            self.fault = self.state + ": " + reason
+            self.state = "held"
+            self.request = None
+            self.confirmation = None
+            self.running.clear()
+            self.raw.clear()
+            self.beat_at = None
+
+    def _enter(self, state, confirmation=None):
+        self.state = state
+        if state == "datum":
+            self.stationary = self.counts.copy()
+        self.since = self.last
+        self.confirmation = confirmation
+        self.request = None
+        if state in REPLIES:
+            self.serial += 1
+            self.request = (self.serial, state)
+        for motor in MOTORS:
+            if motor not in DRIVES.get(state, ()):
+                self.running.pop(motor, None)
+            elif motor not in self.running:
+                self.running[motor] = (self.last, self.counts[motor + "_count"])
+
+    def _sample(self, now, frame, beat):
+        if (
+            type(now) is not int
+            or now < 0
+            or self.last is not None
+            and now <= self.last
+        ):
+            return "invalid clock"
+        if self.last is not None and now - self.last > MAX_GAP:
+            self.raw.clear()
+            if self.active:
+                return "scan timeout"
+        self.last = now
+        if type(beat) is not int or beat < self.beat:
+            return "invalid heartbeat"
+        if self.active and (self.beat_at is None or now - self.beat_at > HEARTBEAT):
+            return "heartbeat timeout"
+        if beat > self.beat:
+            self.beat = beat
+            self.beat_at = now
+        if not isinstance(frame, dict) or any(
+            type(frame.get(k)) is not bool for k in SWITCHES
+        ):
+            return "missing digital input"
+        if any(not frame[k] for k in ("drive_a_ok", "drive_b_ok", "stop_ok")):
+            return "drive or stop fault"
+        if any(frame[a] and frame[b] for a, b in PAIRS):
+            return "contradictory switches"
+        if type(frame.get("thickness")) is not int or frame["thickness"] not in (0, 1):
+            return "double or ambiguous sheet"
+        for key in COUNTERS:
+            count = frame.get(key)
+            if type(count) is not int or count < self.counts.get(key, 0):
+                return "missing or reversed counter"
+            if self.active and count - self.counts[key] > self.scale:
+                return "counter jump"
+            if (
+                self.state in ("datum", "plot", "dry")
+                and count - self.stationary[key] > self.scale // 2
+            ):
+                return "unexpected shaft motion"
+            self.counts[key] = count
+        for key in SWITCHES + ("thickness",):
+            if self.raw.get(key) != frame[key]:
+                self.raw[key] = frame[key]
+                self.changed[key] = now
+        for motor, (then, previous) in self.running.items():
+            elapsed = now - then
+            if elapsed >= 200:
+                count = self.counts[motor + "_count"]
+                # 20 mm/s at 256 counts/rev. Generous trial speed window.
+                rate = (102 if motor == "exit" else 81) * self.scale
+                if (
+                    not 7 * rate * elapsed
+                    <= 10000 * (count - previous)
+                    <= 13 * rate * elapsed
+                ):
+                    return motor + " speed"
+                self.running[motor] = (now, count)
+        return None
+
+    def _interlock(self):
+        s = self.state
+        # Loss of required feedback takes effect on the first raw sample.
+        if s in ("prepare", "support") and (not self._base() or not self.raw["stock"]):
+            return "lost rest position or stock"
+        if s == "load_release" and not self.raw["stock"]:
+            return "empty hopper"
+        if s == "pad" and self.raw["index"]:
+            return "picker returned before pad"
+        if s not in ("unindex", "pad", "index") and not self.raw["index"]:
+            return "picker left home"
+        if (
+            s == "index"
+            and self.counts["picker_count"] - self.pick_count
+            > (PULSES_PER_REV + 12) * self.scale
+        ):
+            return "picker overrun"
+        if (
+            s in ("load_grip", "raise_relay")
+            and self.counts["relay_count"] - self.edge_count
+            > (REGISTER + 1) * self.scale
+        ):
+            return "registration overrun"
+        if (
+            s in ("raise_exit", "open", "fall", "land", "settle", "close")
+            and self.counts["exit_count"] - self.runout_count
+            > (RUNOUT + 1) * self.scale
+        ):
+            return "exit overrun"
+        if (
+            s not in ("lower_relay", "raise_relay")
+            and not self.raw["relay_down" if s in RELAY_DOWN else "relay_up"]
+        ):
+            return "relay position"
+        if (
+            s not in ("lower_exit", "raise_exit")
+            and not self.raw["exit_down" if s in EXIT_DOWN else "exit_up"]
+        ):
+            return "exit position"
+        for side in ("left", "right"):
+            if (
+                s not in ("release", "grip", "load_release", "load_grip")
+                and not self.raw["grit_" + side + ("_up" if s in GRIT_UP else "_down")]
+            ):
+                return "grit position"
+            if (
+                s not in ("open", "close")
+                and not self.raw[side + ("_open" if s in WINGS_OPEN else "_closed")]
+            ):
+                return "wing position"
+        if s not in ("fall", "land") and self.raw["drop"]:
+            return "unexpected drop"
+        if s in ("load_release", "unindex", "pad", "index") and self.raw["thickness"]:
+            return "early thickness reading"
+        if (
+            s in ("load_release", "unindex", "pad", "index", "single")
+            and self.raw["at_relay"]
+        ):
+            return "early relay entry"
+        if s in ("transfer", "lower_relay", "pad_clear") and not self.raw["thickness"]:
+            return "lost single sheet"
+        if s in ("lower_exit", "release") and not self.raw["exit_beam"]:
+            return "exit lost during handoff"
+        if (
+            s not in ("plot", "eject", "lower_exit", "release", "outfeed")
+            and self.raw["exit_beam"]
+        ):
+            return "unexpected exit obstruction"
+        if s in ("index", "single", "transfer", "lower_relay") and not self.raw["pad"]:
+            return "lost separator grip"
+        if s in RELAY_DOWN and not self.raw["at_relay"]:
+            return "lost relay sheet"
+        if (
+            s
+            not in (
+                "unindex",
+                "pad",
+                "index",
+                "single",
+                "transfer",
+                "lower_relay",
+                "pad_clear",
+            )
+            and self.raw["pad"]
+        ):
+            return "second pickup"
+        if s in (
+            "load_release",
+            "unindex",
+            "pad",
+            "index",
+            "single",
+            "transfer",
+            "lower_relay",
+            "pad_clear",
+        ) and (self.raw["edge_left"] or self.raw["edge_right"]):
+            return "early registration"
+        if s in ("load_grip", "raise_relay", "datum", "dry") and not (
+            self.raw["edge_left"] and self.raw["edge_right"]
+        ):
+            return "lost registration"
+        if s in (
+            "lower_exit",
+            "release",
+            "outfeed",
+            "runout",
+            "raise_exit",
+            "open",
+            "fall",
+            "land",
+            "settle",
+            "close",
+            "grip",
+            "repark",
+        ) and any(
+            self.raw[k] for k in ("edge_left", "edge_right", "at_relay", "thickness")
+        ):
+            return "paper still in path"
+        return None
+
+    def tick(self, now, frame, heartbeat, reply=None):
+        self.confirmation = None
+        error = self._sample(now, frame, heartbeat)
+        if error:
+            self.raw.clear()
+            return self.stop(error)
+        if not self.active:
+            return
+        s = self.state
+        elapsed = now - self.since
+        limit = DEADLINES.get(s)
+        if s == "plot":
+            limit = 2 * self.plot_ms + 10000
+        elif s == "dry":
+            limit = self.dry_ms + MAX_GAP
+        if elapsed > limit:
+            return self.stop("timeout")
+        error = self._interlock()
+        if error:
+            return self.stop(error)
+        if reply is not None and (
+            not self.request
+            or type(reply) is not tuple
+            or len(reply) != 2
+            or type(reply[0]) is not int
+            or reply != (self.serial, REPLIES[s])
+        ):
+            return self.stop("unexpected host response")
+        if elapsed >= MINIMUM.get(s, 0):
+            self._step(s, elapsed, reply)
+
+    def _step(self, s, elapsed, reply):
+        on = self._stable
+        enter = self._enter
+        if s == "prepare" and reply:
+            enter("support", "input_ready_path_clear_tray_free")
+        elif s == "support":
+            enter("load_release", "supports_closed")
+        elif s == "load_release" and on("grit_left_up") and on("grit_right_up"):
+            self.pick_count = self.counts["picker_count"]
+            enter("unindex")
+        elif s == "unindex" and on("index", False):
+            enter("pad")
+        elif s == "pad" and on("pad"):
+            enter("index")
+        elif s == "index" and on("index"):
+            if (
+                abs(
+                    (self.counts["picker_count"] - self.pick_count)
+                    - PULSES_PER_REV * self.scale
+                )
+                > 12 * self.scale
+            ):
+                return self.stop("picker revolution")
+            enter("single")
+        elif s == "single" and on("thickness", 1):
+            enter("transfer", "single_sheet")
+        elif s == "transfer" and on("at_relay"):
+            enter("lower_relay")
+        elif s == "lower_relay" and on("relay_down"):
+            enter("pad_clear")
+        elif s == "pad_clear" and on("pad", False):
+            enter("edges")
+        elif s == "edges" and (on("edge_left") or on("edge_right")):
+            self.edge_count = self.counts["relay_count"]
+            enter("register")
+        elif s == "register":
+            both = on("edge_left") and on("edge_right")
+            if not both and elapsed >= SKEW_WINDOW:
+                return self.stop("missing edge")
+            if (
+                both
+                and abs(self.changed["edge_left"] - self.changed["edge_right"])
+                > SKEW_WINDOW
+            ):
+                return self.stop("skew")
+            if (
+                both
+                and self.counts["relay_count"] - self.edge_count
+                >= REGISTER * self.scale
+            ):
+                enter("load_grip")
+        elif s == "load_grip" and on("grit_left_down") and on("grit_right_down"):
+            enter("raise_relay")
+        elif s == "raise_relay" and on("relay_up"):
+            enter("datum")
+        elif s == "datum" and reply:
+            enter("plot", "registered")
+        elif s == "plot" and reply:
+            if not (on("edge_left") and on("edge_right") and on("exit_beam", False)):
+                return self.stop("invalid sheet at park")
+            enter("dry", "idle_pen_up_parked")
+        elif s == "dry" and elapsed >= self.dry_ms:
+            self.seen_exit = False
+            enter("eject", "dwell_elapsed")
+        elif s == "eject":
+            self.seen_exit |= on("exit_beam")
+            if self.seen_exit and not self.raw["exit_beam"]:
+                return self.stop("early exit clearance")
+            if reply:
+                if not (
+                    self.seen_exit
+                    and on("edge_left", False)
+                    and on("edge_right", False)
+                ):
+                    return self.stop("missing exit occupancy or tail")
+                enter("lower_exit", "exit_occupied")
+        elif s == "lower_exit" and on("exit_down"):
+            enter("release")
+        elif s == "release" and on("grit_left_up") and on("grit_right_up"):
+            enter("outfeed")
+        elif s == "outfeed" and on("exit_beam", False):
+            self.runout_count = self.counts["exit_count"]
+            enter("runout", "exit_clear")
+        elif (
+            s == "runout"
+            and self.counts["exit_count"] - self.runout_count >= RUNOUT * self.scale
+        ):
+            enter("raise_exit")
+        elif s == "raise_exit" and on("exit_up"):
+            enter("open")
+        elif s == "open" and on("left_open") and on("right_open"):
+            enter("fall", "supports_open")
+        elif s == "fall" and on("drop"):
+            enter("land")
+        elif s == "land" and on("drop", False):
+            enter("settle")
+        elif s == "settle" and elapsed >= 500:
+            enter("close", "stack_settled")
+        elif s == "close" and on("left_closed") and on("right_closed"):
+            enter("grip")
+        elif s == "grip" and on("grit_left_down") and on("grit_right_down"):
+            enter("repark")
+        elif s == "repark" and reply:
+            if not self._base():
+                return self.stop("path not clear")
+            self.completed += 1
+            enter("disarmed", "supports_closed")
