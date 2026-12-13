@@ -1,6 +1,6 @@
 # A4 sheet transport simulation
 
-This [event-driven model](../cad/transport.py) traces a sheet from the magazine to the catch tray. Run it with the [CAD environment](../README.md). It is separate from the [queue rehearsal](../host/BATCH.md). Queue events validate the order of operations. This model tests whether the sheet can reach the next set of rollers in time, how far it slips, and what happens if a detector or lift fails. Nothing connects to the controller.
+This [event-driven model](../cad/transport.py) traces a sheet from the magazine to the catch tray. Run it with the [CAD environment](../README.md). Use the [batch replay](../host/BATCH.md#replay-cad-transport-with-the-actual-drawings) to check its events against the queue and substitute virtual plotting time for each successful shuttle. This model tests whether the sheet can reach the next set of rollers in time, how far it slips, and what happens if a detector or lift fails. Nothing connects to the controller.
 
 ```sh
 .cad-env/bin/python cad/transport.py > /tmp/ten-sheets.json

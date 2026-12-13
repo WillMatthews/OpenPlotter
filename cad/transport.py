@@ -185,6 +185,7 @@ class Sheet:
 
     def pick(self):
         self.event("path clear")
+        self.event("supports closed")
         failed = self.run["feed_limit"]
         if failed or self.fault == "gate-jam":
             raise Hold(failed or "rest_blocked")

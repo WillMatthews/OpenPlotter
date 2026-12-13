@@ -46,3 +46,30 @@ Use `--fault` with `failed-pickup`, `double-feed`, `skew`, `jam`, `timeout` or `
 There is no automatic retry. The in-memory coordinator's retry test requires explicit confirmation that the suspect sheet is removed, the path is clear, the pen is raised and the machine has been homed. It starts that sheet again at inspection. A new CLI invocation always starts from the beginning. After a failure, check the output stack before preparing a queue of outstanding sheets, especially if the supports failed after the drop.
 
 Physical automation needs independent evidence for the confirmations above, including double-feed detection, support position, a clear exit and successful stacking. The current registration sensor alone cannot provide this evidence. Never use the virtual clock to trigger a feeder.
+
+## Replay CAD transport with the actual drawings
+
+Generate a [transport report](../docs/transport.md) with the same sheet count and drying delay as the queue. Run each step from the repository root. The host reads JSON, so the CAD dependencies can stay in their own environment.
+
+```sh
+.cad-env/bin/python cad/transport.py --sheets 3 --dry-s 15 > /tmp/transport.json
+.venv/bin/python -m openplotter.replay examples/batch.json /tmp/transport.json
+.venv/bin/python -m openplotter.replay examples/batch.json /tmp/transport.json --stream-fault disconnect --fault-sheet 2 --fault-at 5
+```
+
+The first replay should finish three sheets in about 311 simulated seconds. The second should hold on page two with one confirmed sheet. Replay prints a JSON timeline of coordinator confirmations and exits with 0 on success, 1 on hold and 2 for invalid input. To try a transport failure, add `--fault no-drop --fault-sheet 2` to the CAD command. That command writes a partial report and exits with 1. Replay it without a stream fault.
+
+Every sheet starts with path clearance and a closed-support confirmation. The bridge checks intermediate CAD events in order, including the single-sheet check, transfer release, exit engagement and both roller releases. After registration it checks every shuttle reversal and return for transport failures. On a successful shuttle it substitutes the [virtual controller](../docs/virtual.md) time for the drawing in place of the shuttle time. The real host sender runs only against an in-memory link, beginning and ending at Idle and machine position 2,0,4. An interrupted stream blocks drying and ejection. A completed stream still needs the full drying delay, an occupied then clear exit, a confirmed drop and closed supports.
+
+The drawing controls plot time. The CAD shuttle still determines simulated slip and tracking. The two models do not measure the slip caused by that particular drawing. Event times in the replay are cumulative and can differ from the original CAD clock. The coordinator's existing phase deadlines apply, so a deliberately slow transport can time out even if CAD alone would finish. Very old reports missing the initial support check will hold. Generate a fresh report with the current version.
+
+### Recovery and integration tests
+
+In Python, `openplotter.replay.replay(queue, report)` returns a coordinator with `timeline`, `elapsed`, `completed`, `phase` and `fault`. Optional `stock` and `space` limit the available inputs and tray positions. After a hold, `play()` refuses further events. Reconcile the last confirmed sheet and remove any unconfirmed output, even if the last event was a successful drop. Empty the tray to match the next CAD run's initial stack height. Use the four explicit `retry()` checks described above. Pass a new transport report to `play(report)` for **only the remaining sheets**, with CAD numbering restarted at one. The combined timeline retains original page numbers, including the repeated inspection of the failed sheet. Recovery is in memory only. Starting the CLI again replays the entire manifest.
+
+The host tests include single-sheet and ten-sheet cases, missing transitions, timeouts, stream failures and restart checks. To also exercise all 17 CAD fault injections, run the same tests in a Python environment with both the host and CAD requirements installed. For example, on a POSIX system with both virtual environments using the same Python version, run
+
+```sh
+HOST_PACKAGES=$(.venv/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+PYTHONPATH="host:cad:$HOST_PACKAGES" .cad-env/bin/python -m unittest discover -s host/tests -p test_replay.py
+```
