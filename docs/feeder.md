@@ -8,6 +8,8 @@ The removable magazine holds A4 landscape with **297 mm across the machine**. Fo
 
 This is a mechanical layout and test plan. The rollers and three drive packages reserve space. They still need matching to donor hardware. The release linkage, sensors and electronics are outstanding. Leave automatic operation disabled until the feeder and tray have passed physical tests together.
 
+The [spring follower and gate trial](../cad/pick_trial/) adds two adjustable pressure shoes and a real overlap at the throat. The original platen has no defined preload. Check one sheet passes and two are blocked across the full width before operating the picker.
+
 ## Reserve space on the shelf
 
 | Measurement | Planning value |
