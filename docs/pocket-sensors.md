@@ -1,5 +1,7 @@
 # Has the drawing settled?
 
+[Independent weighing stand, three corner checks and diagnostic firmware](../electronics/seat/)
+
 **Check both top corners by hand on the first supervised rig.** A centre beam can register a drop. Weighing the whole pocket can confirm a new load. Both can pass while a sheet hangs high enough to touch the next drawing. Keep unattended feeding disabled.
 
 ![Side section locating an internal beam, front section showing a tilted page that clears the centre and timing for an 80 Hz load test](pocket-sensors.svg)

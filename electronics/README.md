@@ -2,7 +2,7 @@
 
 [Interactive copper and pin viewer](viewer/) · [Open the 77-page drawing book](boards.pdf) · [Installed optics](paper/locations.svg) · [Cabinet drill guide](transport/mount/base.svg) · [Parts, assembly costs and stock risks](assembly/)
 
-[Assembled plotter and service drawings](installed/) · [Wire labels and connectors](loom/) · [Temperature study and probe map](heat/) · [Encoder cable lengths and fit](routes/)
+[Assembled plotter and service drawings](installed/) · [Wire labels and connectors](loom/) · [Pocket seating trial](seat/) · [Temperature study and probe map](heat/) · [Encoder cable lengths and fit](routes/)
 
 [![Inside the controller bay with all three custom base boards](installed/cutaway.png)](installed/)
 
