@@ -24,7 +24,7 @@ The current print area is **260 × 195 mm** on 297 × 210 mm A4. This keeps the 
 
 See the [plotter community research](docs/community.md), [pen selection and fit](docs/pens.md), [flexure alternative](docs/flexure.md), [pen trial](docs/pen-trial.md), [paper sag study](docs/sag.md), [moving clearances](docs/sweep.md) and [virtual plotter](docs/virtual.md) before choosing stock and pens.
 
-[Motor and roller selection](docs/drivetrain.md) · [Tracking and tolerances](docs/mechanics.md) · [Removable controller](docs/electrics.md) · [Common pinch release](docs/release.md) · [Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Feed drives and tyres](docs/auxiliary.md) · [Roller lift](docs/relay-lift.md) · [Transport control](docs/transport-control.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
+[Motor and roller selection](docs/drivetrain.md) · [Tracking and tolerances](docs/mechanics.md) · [Removable controller](docs/electrics.md) · [Common pinch release](docs/release.md) · [Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Feed drives and tyres](docs/auxiliary.md) · [Roller lift](docs/relay-lift.md) · [Shaft feedback](docs/feedback.md) · [Assisted mechanism](docs/assisted.md) · [Record a bench trial](docs/measurements.md) · [Transport control](docs/transport-control.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
 
 The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access and **247 mm of supported projection in front** for the detachable tray. Check a cardboard mock-up before installing the shelf.
 
@@ -72,6 +72,10 @@ python3.12 -m venv .cad-env
 .cad-env/bin/python cad/basket.py
 .cad-env/bin/python cad/release.py
 .cad-env/bin/python cad/electrics.py
+.cad-env/bin/python cad/exit_lift.py
+.cad-env/bin/python cad/exit_load.py
+.cad-env/bin/python cad/feedback.py
+.cad-env/bin/python cad/integration.py
 .cad-env/bin/python cad/verify.py
 ```
 

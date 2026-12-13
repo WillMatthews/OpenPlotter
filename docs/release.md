@@ -1,5 +1,7 @@
 # One lever for both grit wheels
 
+The assisted version uses a revised [lever](../cad/out/release/lever.stl). Its grip starts 24° below horizontal so the raised end clears the exit dial. Keep the same 30° sweep, hex indexing and 54 mm hand radius. Replace the earlier straight lever when adding the exit lift.
+
 Lift the short lever on the **left side** to open the two pinch wheels together. Lower it to restore independent spring pressure. A single M6 threaded rod runs under the deck. Two small cams push up on the heads of the existing spring screws, so the release needs no linkage across the moving paper. This is an optional hand-operated bench prototype for the [batch handoff](transport.md).
 
 ![Cam and arm from the side in the two handle positions](../cad/out/release/positions.svg)

@@ -85,7 +85,7 @@ def cam():
 def handle():
     x, w = -214.35, 8.7
     p = block(x, Y - 27, Z, w, 54, 16).union(round_x(x, Y - 54, Z, w, 16))
-    p = p.union(round_x(x, Y, Z, w, 22))
+    p = twist(p, -24).union(round_x(x, Y, Z, w, 22))
 
     # An annular sector and two round ends form the stop slot.
     def sector(width, r):

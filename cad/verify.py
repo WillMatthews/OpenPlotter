@@ -44,6 +44,9 @@ def verify():
         "auxiliary/magazine": 45,
         "treads/tyres": 16,
         "relay_lift/relay_lift": 54,
+        "feedback/feedback": 67,
+        "exit_lift/exit": 55,
+        "assisted": 384,
         "relay_lift/horn_envelope": 5,
         "flexure/lift_0": 11,
         "flexure/lift_4": 11,
@@ -71,6 +74,8 @@ def verify():
         "auxiliary": 5,
         "treads": 3,
         "relay_lift": 10,
+        "feedback": 5,
+        "exit_lift": 7,
         "flexure": 2,
     }.items():
         files = list((OUT / folder).glob("*.stl"))

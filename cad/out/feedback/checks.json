@@ -1,0 +1,66 @@
+{
+  "field_mt_by_die_spacing_mm": {
+    "1.5": 55.156,
+    "1.75": 49.359,
+    "2.0": 43.739,
+    "2.25": 38.493,
+    "2.5": 33.723,
+    "2.75": 29.463,
+    "3.0": 25.706
+  },
+  "stations": {
+    "16": {
+      "mm_per_raw": 0.012272,
+      "mm_per_256_count": 0.19635,
+      "equivalent_counts_per_200ms_at_20_mm_s": 20.3718,
+      "two_degree_error_mm": 0.2793,
+      "two_ms_at_20_mm_s": 0.04
+    },
+    "20": {
+      "mm_per_raw": 0.01534,
+      "mm_per_256_count": 0.245437,
+      "equivalent_counts_per_200ms_at_20_mm_s": 16.2975,
+      "two_degree_error_mm": 0.3491,
+      "two_ms_at_20_mm_s": 0.04
+    }
+  },
+  "transfer": [
+    {
+      "lift_mm": 0.0,
+      "rod_gap_mm": 9.5
+    },
+    {
+      "lift_mm": 3.2568,
+      "rod_gap_mm": 6.2432
+    },
+    {
+      "lift_mm": 3.2,
+      "rod_gap_mm": 6.3
+    }
+  ],
+  "exit": [
+    {
+      "lift_mm": 0,
+      "exit_rod_gap_mm": 6.7,
+      "tray_floorL_gap_mm": 0.4123,
+      "exit_coverL_gap_mm": 11.15,
+      "exit_camL_gap_mm": 2.01
+    },
+    {
+      "lift_mm": 2.5,
+      "exit_rod_gap_mm": 4.2,
+      "tray_floorL_gap_mm": 0.4123,
+      "exit_coverL_gap_mm": 11.15,
+      "exit_camL_gap_mm": 2.1541
+    },
+    {
+      "lift_mm": 5,
+      "exit_rod_gap_mm": 1.7,
+      "tray_floorL_gap_mm": 0.4123,
+      "exit_coverL_gap_mm": 11.15,
+      "exit_camL_gap_mm": 2.1541
+    }
+  ],
+  "nominal_air_gap_mm": 1.5,
+  "nominal_total_endplay_mm": 0.4
+}
