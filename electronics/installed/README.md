@@ -6,7 +6,7 @@
 
 ![Cutaway with the motion board, encoder mux and transport controller on the base](cutaway.png)
 
-The cutaway hides the deck, upper assemblies and front support to show the three base boards at their installed coordinates. It uses the actual KiCad body models, copper and silkscreen artwork. Colours, metal finishes, wood grain and small rendering bevels are illustrative. Cables are omitted. The physical arrangement is still untested.
+The drawing uses [Motion A3](../motion/) and [Transport A2](../transport/) with the A1 encoder multiplexer. The cutaway hides the deck, upper assemblies and front support to show the three base boards at their installed coordinates. It uses the actual KiCad body models, copper and silkscreen artwork. Colours, metal finishes, wood grain and small rendering bevels are illustrative. Cables are omitted. The physical arrangement is still untested.
 
 ![Plan, elevation, control positions and sensor station key](layout.svg)
 
