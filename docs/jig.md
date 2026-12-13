@@ -1,5 +1,7 @@
 # Test one grit wheel on a scrap strip
 
+[Which grit wheels fit and how to match a pair](grit-sourcing.md)
+
 ![Bearing coupon, with the index hole at the 22.0 mm end and a loose bearing above the middle pocket](hardware/fit.jpg)
 
 ![Hand-driven jig with a split orange wheel, a white strip and a blue spring adjuster](../cad/out/jig/jig.png)

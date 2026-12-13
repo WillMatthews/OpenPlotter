@@ -1,5 +1,7 @@
 # M1 bench notes
 
+[Which grit wheels fit and how to match a pair](grit-sourcing.md)
+
 ## Shelf and paper travel
 
 Use a 300 mm deep adjustable shelf as a planning size. Reserve **250 mm of unobstructed depth** in front of the wall rails, 420 mm of width and space above to load a pen. Leave the front of the base flush with the shelf. The sheet may hang over the desk. No rear slot or gap behind the shelf is needed.

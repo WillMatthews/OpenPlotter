@@ -1,5 +1,7 @@
 # Motor, pulley and roller choices
 
+[Which grit wheels fit and how to match a pair](grit-sourcing.md)
+
 ![Economy 20-tooth paper drive and 60-tooth reduction compared at the same angle](hardware/ratios.jpg)
 
 **Trial one 17HS15-1504S-X1 and one BIGTREETECH TMC2209 V1.3 on the Y rig.** Check the pulley screw lands on the shaft flat, the controller socket matches the module and the paper reverses reliably at low current. If those checks pass, a second identical pair keeps spares simple. This combination matches the [thermal study](thermal.md). It has yet to run in this machine.

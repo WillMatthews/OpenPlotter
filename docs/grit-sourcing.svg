@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 748" width="1080" height="748" role="img" aria-labelledby="title desc">
+<title id="title">Grit drive dimensions and film cut plan</title>
+<desc id="desc">At X 143 on the right, an 11 mm pinch reaches the sheet edge. Its 8 mm lower collar ends 1.5 mm inside the page. A nominal 16.6 mm finished diameter places the crown 0.2 mm above the deck. Trim two 52 by 8 mm trial blanks to a butt joint on the actual wheels.</desc>
+<defs>
+  <pattern id="grain" width="10" height="9" patternUnits="userSpaceOnUse">
+    <rect width="10" height="9" fill="#ffbd59"/>
+    <path d="M0 2l3 2 1-3M6 5l1 2 2-1" fill="none" stroke="#b35326" stroke-width="1.25"/>
+  </pattern>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><path d="M0 0L8 3 0 6Z" fill="#126c76"/></marker>
+</defs>
+<style>
+text{font:17px 'DejaVu Sans',sans-serif;fill:#183546}.big{font-weight:bold;font-size:31px}.h{font-weight:bold;font-size:21px}
+.k{font-size:14px;font-weight:bold;letter-spacing:1.5px}.sm{font-size:15px}.light{fill:white}.dim{stroke:#126c76;fill:none;stroke-width:1.4;marker-start:url(#arrow);marker-end:url(#arrow)}
+.l{stroke:#126c76;fill:none;stroke-width:1.2}.n{font-weight:bold;fill:#126c76}.ax{stroke:#718793;stroke-dasharray:7 4 1 4;fill:none}
+</style>
+<rect width="1080" height="748" fill="#f1f3ef"/>
+<rect width="1080" height="86" fill="#183546"/>
+<text x="30" y="41" class="big light">Where the paper meets the drive</text>
+<text x="30" y="67" class="light">A4 landscape   /   right nip shown   /   mirror about X 0 for the left</text>
+<text x="1050" y="48" text-anchor="end" class="k" style="fill:#ffc470">M1   •   mm   •   SCHEMATIC</text>
+<g fill="#fff"><rect x="24" y="106" width="490" height="420" rx="10"/><rect x="532" y="106" width="524" height="420" rx="10"/><rect x="24" y="544" width="1032" height="182" rx="10"/></g>
+<text x="45" y="140" class="h">01   Across the sheet</text>
+<text x="552" y="140" class="h">02   Along the feed</text>
+<!-- Looking along paper travel, 8 px per mm -->
+<rect x="226" y="202" width="88" height="128" fill="#304e5d" rx="5"/>
+<rect x="187" y="250" width="169" height="32" rx="3" fill="#abbec8" stroke="#688596"/>
+<path class="ax" d="M172 266H375"/>
+<rect x="52" y="330" width="262" height="3" fill="#1d9c96"/>
+<rect x="238" y="333" width="64" height="133" fill="url(#grain)"/>
+<rect x="238" y="336" width="64" height="127" fill="#e7b474"/>
+<rect x="61" y="367" width="422" height="64" fill="#d4e1e6" stroke="#688596"/>
+<path class="ax" d="M48 399H495M270 186V480"/>
+<path class="l" d="M226 194V162M314 194V162M238 473V500M302 473V500"/>
+<path class="dim" d="M226 177H314M238 485H302"/>
+<text x="270" y="171" class="n" text-anchor="middle">11</text><text x="270" y="508" class="n" text-anchor="middle">8</text>
+<text x="51" y="227">Ø16 free</text><path class="l" d="M140 221H223"/>
+<text x="381" y="272">Ø4 axle</text>
+<text x="53" y="317" class="n">A4  ·  297 wide</text>
+<text x="328" y="311" class="sm">X +148.5</text>
+<path class="l" d="M314 333V305H324M302 337V353H325"/>
+<text x="331" y="358" class="sm">X +147</text>
+<text x="88" y="390" class="n">Ø8 shaft</text><text x="326" y="421" class="sm">400 overall</text>
+<text x="47" y="469" class="sm">Nip at X +143</text><text x="47" y="493" class="n">286 centres</text>
+<text x="328" y="470" class="n">1.5 to edge</text><text x="328" y="493" class="sm">at grit face</text>
+<!-- Transverse section. Separation enlarged to explain adjacent deck height -->
+<path d="M553 254H1033" stroke="#1d9c96" stroke-width="4"/>
+<g fill="#ccdce2" stroke="#688596"><rect x="554" y="263" width="95" height="22"/><rect x="914" y="263" width="119" height="22"/></g>
+<text x="554" y="237" class="sm">Sheet</text><text x="935" y="299" class="sm">Deck</text>
+<circle cx="782" cy="349" r="93" fill="url(#grain)"/>
+<circle cx="782" cy="349" r="87" fill="#f3d8b0" stroke="#ba7d41"/>
+<path d="M761 265H803V311H761Z" fill="#aa895c"/><path d="M773 262H791V278H773Z" fill="white"/>
+<circle cx="782" cy="349" r="44" fill="#d4e1e6" stroke="#688596"/>
+<path class="ax" d="M782 239V451M668 349H895"/>
+<path class="dim" d="M738 349H826"/>
+<text x="782" y="372" class="n" text-anchor="middle">Ø8</text>
+<path class="l" d="M682 256H643V442H782M682 442H643"/>
+<path class="dim" d="M657 256V442"/>
+<text class="n" x="631" y="349" text-anchor="middle" transform="rotate(-90 631 349)">Ø16.60 trial</text>
+<path class="l" d="M782 277L731 200H556M912 264H893V199H1033M861 389L926 406H1033M783 442L842 464H1034"/>
+<text x="556" y="190" class="sm">M4 socket under film</text>
+<text x="1029" y="189" class="n" text-anchor="end">0.20 proud</text>
+<text x="1029" y="216" class="sm" text-anchor="end">at Ø16.60</text>
+<text x="929" y="396" class="sm">Ø16 core</text>
+<text x="850" y="455" class="sm">0.30 layer assumed</text>
+<text x="552" y="501" class="sm">Film, paper and gap enlarged. Measure the actual crown.</text>
+<text x="45" y="579" class="h">03   Cut adjacent blanks from the same sheet</text>
+<rect x="60" y="622" width="260" height="80" fill="url(#grain)" stroke="#b35326"/>
+<path d="M60 662H320" stroke="#183546" stroke-width="2"/>
+<path class="l" d="M60 616V595M320 616V595M328 622H362M328 662H362M328 702H362"/>
+<path class="dim" d="M60 608H320M342 622V662M342 662V702"/>
+<text x="190" y="602" class="n" text-anchor="middle">52 rough</text><text x="352" y="648" class="n">8</text><text x="352" y="687" class="n">8</text>
+<text x="403" y="619" class="n">Trim to one butt joint on each fitted core.</text>
+<text x="403" y="646">Bare circumference at Ø16 is 50.27. Allow for the film.</text>
+<text x="403" y="673">Keep both joints in phase, away from the screw sockets.</text>
+<text x="403" y="700">Reject overlap, lifted edges and unsupported dents.</text>
+</svg>
