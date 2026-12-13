@@ -154,10 +154,50 @@ GRIT_UP = (
 WINGS_OPEN = ("open", "fall", "land", "settle")
 
 
+class EdgeBounds:
+    """Limits for one qualified paper and speed. All distances in micrometres.
+
+    The offset on each side is signed paper advance beyond its detector
+    centre when the raw signal changes. Include alignment, sensor delay and
+    measurement uncertainty. No minimum feed speed is assumed.
+    """
+
+    def __init__(self, left, right, *, max_mm_s):
+        for pair in (left, right):
+            if (
+                type(pair) is not tuple
+                or len(pair) != 2
+                or any(type(v) is not int for v in pair)
+                or pair[0] > pair[1]
+            ):
+                raise ValueError("expected ordered integer edge offsets in um")
+        if type(max_mm_s) is not int or max_mm_s <= 0:
+            raise ValueError("expected positive integer speed ceiling")
+        self.left, self.right = left, right
+        self.speed = max_mm_s
+
+    def skew_um(self, difference_ms):
+        """Bound right lag using asynchronous crossing within each scan."""
+        lo = min(0, difference_ms - MAX_GAP) * self.speed
+        hi = max(0, difference_ms + MAX_GAP) * self.speed
+        return (lo + self.left[0] - self.right[1], hi + self.left[1] - self.right[0])
+
+    def accepts(self, difference_ms):
+        # A separate conservative offset screen protects the fixed 89-count
+        # advance against a common early/late trigger. Measure final stop too.
+        return (
+            max(map(abs, self.left + self.right)) <= 50
+            and max(map(abs, self.skew_um(difference_ms))) <= 200
+        )
+
+
 class Transport:
     """Call tick with a complete frame every 1–2 ms, including while disarmed."""
 
-    def __init__(self, counts_per_rev=256, *, receiver="wings"):
+    def __init__(self, counts_per_rev=256, *, receiver="wings", edge_bounds=None):
+        if edge_bounds is not None and type(edge_bounds) is not EdgeBounds:
+            raise ValueError("expected EdgeBounds")
+        self.edge_bounds = edge_bounds
         if receiver not in ("wings", "pocket"):
             raise ValueError("unknown receiver")
         self.receiver = receiver
@@ -555,10 +595,18 @@ class Transport:
         elif s == "pad_clear" and on("pad", False):
             enter("edges")
         elif s == "edges" and (on("edge_left") or on("edge_right")):
+            self.latched_edges = {key for key in ("edge_left", "edge_right") if on(key)}
             self.edge_count = self.counts["relay_count"]
             enter("register")
         elif s == "register":
+            if any(not self.raw[key] for key in self.latched_edges):
+                return self.stop("lost edge during advance")
             both = on("edge_left") and on("edge_right")
+            if both:
+                self.latched_edges.update(("edge_left", "edge_right"))
+                delta = self.changed["edge_right"] - self.changed["edge_left"]
+                if self.edge_bounds is not None and not self.edge_bounds.accepts(delta):
+                    return self.stop("uncertain registration")
             if not both and elapsed >= SKEW_WINDOW:
                 return self.stop("missing edge")
             if (

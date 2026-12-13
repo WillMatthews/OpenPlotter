@@ -25,8 +25,10 @@ def rest(receiver="wings"):
 class Bench:
     """Move an imaginary sheet and supply fresh switch, encoder and host data."""
 
-    def __init__(self, counts_per_rev=256, *, receiver="wings"):
-        self.unit = Transport(counts_per_rev, receiver=receiver)
+    def __init__(self, counts_per_rev=256, *, receiver="wings", edge_bounds=None):
+        self.unit = Transport(
+            counts_per_rev, receiver=receiver, edge_bounds=edge_bounds
+        )
         self.counts_per_rev = counts_per_rev
         self.frame = rest(receiver)
         self.now = 0
