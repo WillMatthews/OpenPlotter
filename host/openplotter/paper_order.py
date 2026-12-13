@@ -101,3 +101,83 @@ def exchange(layer: Layer, window=12, passes=2):
         if not changed:
             break
     return replace(layer, paths=paths)
+
+
+def _options(path, samples):
+    """Keep closed curves continuous and open a seam only at an existing vertex."""
+    if path[0] != path[-1]:
+        yield 0, False
+        yield 0, True
+        return
+    n = len(path) - 1
+    for i in range(min(n, samples)):
+        yield i * n // min(n, samples), False
+
+
+def _start(path, shift, reverse):
+    if reverse:
+        return path[::-1]
+    if shift:
+        return path[shift:] + path[1 : shift + 1]
+    return path
+
+
+def _sign(delta):
+    return 1 if delta > 0 else -1 if delta < 0 else 0
+
+
+def _profile(path):
+    first = last = turns = 0
+    for p, q in pairwise(path):
+        sign = _sign(q[1] - p[1])
+        if sign:
+            first = first or sign
+            turns += last * sign < 0
+            last = sign
+    return first, last, turns
+
+
+def orient(layer: Layer, *, turn_mm=3.0, air_weight=0.25, samples=12):
+    """Exact direction choice for fixed order and sampled closed-path starts.
+
+    State is the current XY position and most recent nonzero feed direction.
+    All paths retain the same internal Y travel, so only pen-up moves add
+    variable feed distance. Include internal turns, which can change when a
+    closed stroke starts at a different vertex. Charge park at both ends.
+    """
+    if samples < 1:
+        raise ValueError("need at least one seam sample")
+    states = {(PARK, 0): (0.0, None)}
+    for path in layer.paths:
+        next_states = {}
+        for choice in _options(path, samples):
+            line = _start(path, *choice)
+            first, last, turns = _profile(line)
+            for (end, previous), (cost, node) in states.items():
+                dy = line[0][1] - end[1]
+                step = _sign(dy)
+                entered = step or previous
+                changes = turns + (step * previous < 0) + (first * entered < 0)
+                score = (
+                    cost + abs(dy) + air_weight * dist(end, line[0]) + turn_mm * changes
+                )
+                state = line[-1], last or entered
+                if state not in next_states or score < next_states[state][0]:
+                    next_states[state] = (score, (node, choice))
+        states = next_states
+
+    def finish(item):
+        (end, previous), (cost, _) = item
+        return (
+            cost
+            + abs(end[1])
+            + air_weight * dist(end, PARK)
+            + turn_mm * (previous * end[1] > 0)
+        )
+
+    _, (_, node) = min(states.items(), key=finish)
+    paths = []
+    for path in reversed(layer.paths):
+        node, choice = node
+        paths.append(_start(path, *choice))
+    return replace(layer, paths=paths[::-1])

@@ -53,3 +53,22 @@ The final comparison uses the simulated G-code. **Feed** adds up absolute Y trav
 | [Landfall](../examples/landfall.svg) | 6,694.3 → 6,689.9 mm | 453 → 451 | 880.0 → 530.3 mm | 1,019.0 → 1,010.2 |
 
 On the scattered example this saves about **641 mm of feed and 18 changes of direction** across both colours. Landfall saves almost no feed despite a large reduction in raised XY travel. Its drawn lines account for much of the paper movement. These are nominal commands. Driver microstep rounding, grit engagement and actual [sheet movement](witness.md) require separate checks. The estimates cannot predict whether a drawing slips.
+
+## Choose stroke directions together
+
+Use this for a non-directional pen after checking a proof. This option also enables paper ordering. It can reverse open strokes and move the start of a closed loop to another existing vertex. The line segments stay intact, including duplicate passes. Ink can pool at a different point on a ring.
+
+```sh
+.venv/bin/python -m openplotter.optimise --directions --two-opt
+.venv/bin/python -m openplotter.optimise examples/landfall.svg --directions --two-opt
+```
+
+| Example | Standard feed → selected | Reversals | Raised XY travel | Simulated seconds |
+|---|---:|---:|---:|---:|
+| Scattered blue strokes | 1,909.6 → 1,494.0 mm | 95 → 55 | 2,425.2 → 2,341.7 mm | 193.2 → 190.9 |
+| Scattered orange strokes | 1,981.2 → 1,534.9 mm | 97 → 61 | 2,487.1 → 1,851.9 mm | 193.4 → 177.5 |
+| Landfall | 6,694.3 → 6,680.7 mm | 453 → 449 | 880.0 → 526.2 mm | 1,019.0 → 1,009.5 |
+
+With the order fixed, the solver retains the cheapest prefix for each combination of endpoint and incoming paper direction. A horizontal stroke carries the previous direction through it. It considers both open ends or up to 12 evenly spaced vertex indices on a loop. It includes departure from park, the return and turns within the path.
+
+The search score adds Y travel in mm, 3 per reversal and 0.25 per mm of raised XY movement. These are tuning weights, not measured wear. The final virtual run must keep time and raised travel within the standard plan and keep both feed and reversals at or below the previous paper candidate. The scattered example gives up about 1.7 s against the earlier paper plan to save another 58 reversals. Long continuous landscapes have fewer opportunities. The [tests](../host/tests/test_directions.py) compare the solver with exhaustive enumeration on small drawings.

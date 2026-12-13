@@ -11,7 +11,7 @@ import vpype as vp
 from vpype_cli import execute
 
 from .job import Layer, prepare, preview, program
-from .paper_order import exchange, feed
+from .paper_order import exchange, feed, orient
 from .virtual import run
 
 MAX_TWO_OPT = 1000
@@ -74,7 +74,7 @@ def two_opt(layer: Layer) -> Layer:
     return replace(layer, paths=ordered)
 
 
-def compare(layer: Layer, *, allow_flip=False, paper=False):
+def compare(layer: Layer, *, allow_flip=False, paper=False, directions=False):
     """Keep default order on ties and whenever candidates cost more time."""
     baseline = measure("default", layer)
     best = baseline
@@ -101,6 +101,21 @@ def compare(layer: Layer, *, allow_flip=False, paper=False):
                     best = trial
             elif (
                 trial.seconds < best.seconds - 1e-6 and trial.travel <= baseline.travel
+            ):
+                best = trial
+    if directions:
+        # Optimise the whole stroke chain in one pass. Always compare the
+        # emitted motion with the original before accepting the change.
+        candidate = orient(best.layer)
+        if candidate.paths != best.layer.paths:
+            trial = measure(best.name + "+directions", candidate)
+            if (
+                trial.seconds <= baseline.seconds + 1e-6
+                and trial.travel <= baseline.travel + 1e-6
+                and trial.turns <= best.turns
+                and trial.paper <= best.paper
+                and (trial.paper, trial.turns, trial.seconds)
+                < (best.paper, best.turns, best.seconds)
             ):
                 best = trial
     return baseline, best
@@ -134,6 +149,11 @@ def main():
         action="store_true",
         help="prioritise less paper travel with no extra reversals",
     )
+    parser.add_argument(
+        "--directions",
+        action="store_true",
+        help="permit reversing strokes and moving the start of closed loops to reduce feed",
+    )
     parser.add_argument("--out", type=Path, help="export to a new directory")
     args = parser.parse_args()
     try:
@@ -149,7 +169,10 @@ def main():
                 if args.two_opt and len(layer.paths) > MAX_TWO_OPT:
                     print(f"  two-opt skipped above {MAX_TWO_OPT} paths")
                 baseline, best = compare(
-                    layer, allow_flip=args.two_opt, paper=args.paper
+                    layer,
+                    allow_flip=args.two_opt,
+                    paper=args.paper or args.directions,
+                    directions=args.directions,
                 )
                 for trial in (
                     measure("before sort", before),
