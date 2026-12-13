@@ -6,6 +6,8 @@
 
 [Phone workflow with lens calibration, A4 grid and annotated examples](../sim/registration_camera/)
 
+For continuous motion between camera readings, see the [twin mouse experiment](paper-encoder/). Two missed reports can imitate a slip. Keep the camera as the independent return reference.
+
 This is an optional supervised **M1 bench test**. Use it on the open paper drive before fitting the pen bridge, magazine or lid. The two dots return with the sheet. The six other dots stay on the base. A roller can turn perfectly and still lose its grip.
 
 ## Set up
