@@ -31,3 +31,5 @@ Omit `--render` and the Blender command for just STEP and STL. The CAD script ch
 ## Offline SVG workflow
 
 [Install the plot command](host/README.md) and try `plot examples/two-pens.svg --preview`. The sender is opt-in. Physical commissioning is still required before streaming.
+
+[Controller profile and commissioning](firmware/README.md) covers the proposed MKS DLC32 V2.1 with RC servo and manually registered paper.
