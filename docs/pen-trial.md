@@ -1,5 +1,7 @@
 # Choose a pen, speed and drying delay
 
+[Print the three-page ink and stock trial and record transfer after stacking](../host/ink/)
+
 Use one manually registered A4 sheet per speed. Keep the pen, ink, paper face, mounting height and downforce fixed across the set. Start with a fine black pen and fresh 80 gsm copy paper. Repeat on the stock you plan to use. The [community notes](community.md) explain why results can change with the drawing and paper.
 
 ![A4 trial at 20 mm/s](../examples/pen-20.svg)

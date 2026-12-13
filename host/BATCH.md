@@ -1,5 +1,7 @@
 # Prepare an A4 batch
 
+[Ink, transfer and delay trial for a ten-page batch](ink/)
+
 ## Prepare files for manual loading
 
 After [installing the host package](README.md), run the following from the repository root.
