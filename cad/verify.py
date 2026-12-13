@@ -43,6 +43,8 @@ def verify():
         "electrics/electrics": 27,
         "auxiliary/magazine": 45,
         "treads/tyres": 16,
+        "relay_lift/relay_lift": 54,
+        "relay_lift/horn_envelope": 5,
         "flexure/lift_0": 11,
         "flexure/lift_4": 11,
     }
@@ -68,6 +70,7 @@ def verify():
         "electrics": 2,
         "auxiliary": 5,
         "treads": 3,
+        "relay_lift": 10,
         "flexure": 2,
     }.items():
         files = list((OUT / folder).glob("*.stl"))

@@ -4,7 +4,7 @@ import json
 from math import acos, cos, pi, sin, sqrt
 
 import cadquery as cq
-from rig import OUT, check, round_x
+from rig import OUT, check, round_x, tube
 from scipy.optimize import brentq
 from verify import check_stl
 
@@ -13,7 +13,7 @@ FILLET = 2.0
 BORE = 8.15
 
 
-def fit(flat=5.0, fillet=FILLET, id_mm=14.0, section=2.0):
+def fit(flat=7.6, fillet=FILLET, id_mm=15.0, section=2.0):
     def profile(d):
         r = 10 - d
         y = flat - d - fillet
@@ -111,7 +111,7 @@ def export():
         [("picker", ()), ("round", (False,)), ("exit", (False, 16, 3, 10))]
     ):
         pieces = wheel(*args)
-        check(pieces)
+        check({**pieces, "shaft": (tube(0, 0, 0, 22, 8, 6), "grey", False)})
         for n, (wp, _, printed) in pieces.items():
             model.add(wp.translate((0, 0, i * 25)), name=name + "_" + n)
             if printed:

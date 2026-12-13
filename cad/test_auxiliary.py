@@ -10,7 +10,7 @@ class Drives(unittest.TestCase):
     def test_picker_wrap(self):
         p = treads.fit()
         self.assertAlmostEqual(
-            p["centreline_mm"] * p["section_mm"] ** 2, pi * 16 * 4, places=6
+            p["centreline_mm"] * p["section_mm"] ** 2, pi * 17 * 4, places=6
         )
         self.assertAlmostEqual(p["core_mm"] + p["section_mm"], 10.0)
         self.assertTrue(0 < p["stretch"] < 0.04)
@@ -21,11 +21,11 @@ class Drives(unittest.TestCase):
         first = transport.simulate(1)
         ring = transport.simulate(10, ring_picker=True)
         self.assertTrue(ring["ok"])
-        self.assertLess(
+        self.assertGreater(
             ring["geometry"]["pickup_live_mm"], first["geometry"]["pickup_live_mm"]
         )
         self.assertEqual(transport.simulate(1)["geometry"], first["geometry"])
-        miss = transport.simulate(1, ring_picker=True, feed_slip=0.61)
+        miss = transport.simulate(1, ring_picker=True, feed_slip=0.7)
         self.assertEqual(miss["fault"], "pad not reached")
 
     def test_load(self):

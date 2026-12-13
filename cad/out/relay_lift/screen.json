@@ -1,0 +1,76 @@
+{
+  "travel": {
+    "settled_mm": 3.2,
+    "peak_mm": 3.2568162380920995,
+    "free_down_mm": 0.44199124243371557,
+    "slot_side_mm": 0.30000000000000027,
+    "slot_bottom_mm": 1.2011925194741764,
+    "roof_mm": 0.7999999999999998,
+    "minimum_spring_mm": 8.400000000000006,
+    "peak_spring_N": 1.346399999999998
+  },
+  "moving_mass_g": 77.61305172685411,
+  "stock": {
+    "total_N": 1.921730191727281,
+    "left_N": 0.7674485186383325,
+    "right_N": 1.1542816730889485
+  },
+  "trimmed": {
+    "total_N": 2.101730191727281,
+    "left_N": 1.0357610186383326,
+    "right_N": 1.0659691730889485
+  },
+  "with_15g_left_no_trim": {
+    "total_N": 2.068880191727281,
+    "left_N": 0.9982900811383326,
+    "right_N": 1.0705901105889486
+  },
+  "nominal": {
+    "peak_Nmm": 13.398584192934434,
+    "hand_N": 0.6380278187111635,
+    "twist_deg": 0.233113294579748,
+    "key_half_play_deg": 1.449618380773373,
+    "angle_reserve_deg": 8.867649943873506,
+    "max_difference_mm": 0.14212381128955087,
+    "settled_difference_mm": 0.02573859433251169
+  },
+  "sticky": {
+    "peak_Nmm": 24.129022306895777,
+    "hand_N": 1.1490010622331321,
+    "twist_deg": 0.41980524240127304,
+    "key_half_play_deg": 1.449618380773373,
+    "angle_reserve_deg": 8.680957996051982,
+    "max_difference_mm": 0.15059225310749014,
+    "settled_difference_mm": 0.027030906137258448
+  },
+  "faults": {
+    "normal": {
+      "lift_mm": [
+        3.2,
+        3.2
+      ],
+      "ready": true
+    },
+    "under_rotated": {
+      "lift_mm": [
+        3.2,
+        3.255232388341753
+      ],
+      "ready": false
+    },
+    "stuck_down": {
+      "lift_mm": [
+        0.0,
+        3.2
+      ],
+      "ready": false
+    },
+    "obstruction": {
+      "lift_mm": [
+        3.2,
+        2.85
+      ],
+      "ready": false
+    }
+  }
+}

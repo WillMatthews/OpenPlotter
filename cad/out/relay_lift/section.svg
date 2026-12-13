@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="636" viewBox="0 0 640 424">
+    <rect width="640" height="424" fill="#faf8f2"/>
+    <g font-family="sans-serif" fill="#193743">
+    <text x="25" y="33" font-size="20" font-weight="bold">OpenPlotter   /   Transfer lift</text>
+    <text x="25" y="57" font-size="13">Right side, front to the left. The motor and covers are hidden.</text><g transform="translate(161 601) scale(4.7 -4.7)">
+        <path d="M-27 54.15H27" stroke="#28937b" stroke-width=".45"/>
+        <rect x="-21" y="104" width="42" height="3.2" fill="#587383"/>
+        <path d="M-21 55V104H-13.45V55Z M21 55V104H13.45V55Z" fill="#9babb0"/>
+        <rect x="-13.2" y="54.20" width="26.4" height="40.54" fill="#dfd3b9"/>
+        <rect x="-11.1" y="74.20" width="22.2" height="18.04" fill="#faf8f2"/>
+        <circle cx="2.36" cy="83.60" r="8.2" fill="#d36a43"/>
+        <circle cy="84.7" r="3.5" fill="#faf8f2"/>
+        <circle cy="84.7" r="2" fill="#193743"/>
+        <circle cy="64.20" r="10" stroke="#193743" stroke-width=".45" stroke-dasharray=".8 .5" fill="none"/>
+        <circle cy="64.20" r="8" fill="#627d84"/>
+        <circle cy="64.20" r="4" fill="#193743"/>
+        <circle cy="64.20" r="3" fill="#faf8f2"/><polyline stroke="#193743" stroke-width=".55" fill="none" points="2.2,94.74 -2.2,95.67 2.2,96.59 -2.2,97.52 2.2,98.45 -2.2,99.37 2.2,100.30 -2.2,101.22 2.2,102.15 -2.2,103.07 2.2,104.00"/></g><text x="161" y="379" font-size="14" text-anchor="middle" font-weight="bold">FEED   /   0° dial   /   0.0 mm lift</text><g transform="translate(479 601) scale(4.7 -4.7)">
+        <path d="M-27 54.15H27" stroke="#28937b" stroke-width=".45"/>
+        <rect x="-21" y="104" width="42" height="3.2" fill="#587383"/>
+        <path d="M-21 55V104H-13.45V55Z M21 55V104H13.45V55Z" fill="#9babb0"/>
+        <rect x="-13.2" y="57.40" width="26.4" height="40.54" fill="#dfd3b9"/>
+        <rect x="-11.1" y="77.40" width="22.2" height="18.04" fill="#faf8f2"/>
+        <circle cx="-0.54" cy="87.24" r="8.2" fill="#d36a43"/>
+        <circle cy="84.7" r="3.5" fill="#faf8f2"/>
+        <circle cy="84.7" r="2" fill="#193743"/>
+        <circle cy="67.40" r="10" stroke="#193743" stroke-width=".45" stroke-dasharray=".8 .5" fill="none"/>
+        <circle cy="67.40" r="8" fill="#627d84"/>
+        <circle cy="67.40" r="4" fill="#193743"/>
+        <circle cy="67.40" r="3" fill="#faf8f2"/><polyline stroke="#193743" stroke-width=".55" fill="none" points="2.2,97.94 -2.2,98.55 2.2,99.15 -2.2,99.76 2.2,100.37 -2.2,100.97 2.2,101.58 -2.2,102.18 2.2,102.79 -2.2,103.39 2.2,104.00"/></g><text x="479" y="379" font-size="14" text-anchor="middle" font-weight="bold">RELEASE   /   127° dial   /   3.2 mm lift</text><text x="320" y="406" font-size="12" text-anchor="middle">Orange eccentric lifts the slider. The dashed tyre outline shows the gap to paper.</text></g></svg>
