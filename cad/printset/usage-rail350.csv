@@ -1,0 +1,9 @@
+bed,parts,grams,seconds,edge_mm,support
+rail350-01-shell.3mf,3,118.20,41729,3.20,0
+rail350-02-shell.3mf,1,89.00,31812,3.20,0
+rail350-03-shell.3mf,2,118.79,44225,17.20,0
+rail350-04-shell.3mf,2,105.44,36460,26.30,0
+rail350-05-graphite.3mf,24,170.32,63371,2.30,1
+rail350-06-graphite.3mf,9,110.59,39243,4.87,1
+rail350-07-tall.3mf,1,15.50,6611,92.68,1
+rail350-08-orange.3mf,2,18.30,6882,88.00,0

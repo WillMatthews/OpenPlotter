@@ -9,6 +9,9 @@ import bpy
 concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
+hand = concept == "hand"
+if hand:
+    concept = ""
 square = concept == "square"
 if square:
     concept = ""
@@ -21,6 +24,8 @@ root = Path(__file__).resolve().parent
 folder = root / "mesh" / ("basket" if pocket else "batch" if batch else "case")
 if square:
     folder = root / "mesh" / "square"
+if hand:
+    folder = root / "mesh" / "hand"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -176,9 +181,17 @@ if not concept:
             1.1,
         )
     label(-73, 76.8, "A4   /   01", 5, "slate")
-    for i, word in enumerate(["LOAD", "PAUSE", "PEN"]):
+    if hand:
+        label(153, 77, "350   /   HAND", 5.5, "bone")
+        for x in range(105, 136, 5):
+            stroke(
+                [(x, -40.15, 74), (x, -40.15, 80 if x % 10 == 0 else 77)],
+                "sun" if x == 120 else "slate",
+                0.45,
+            )
+    for i, word in enumerate([] if hand else ["LOAD", "PAUSE", "PEN"]):
         label(112 + 29 * i, 67.8, word, 3.9)
-    for i in range(3):
+    for i in range(0 if hand else 3):
         box((111 + i * 29, -42.6, 79), (6, 0.15, 0.85), "bone")
     if batch:
         for obj in set(bpy.data.objects) - before:
@@ -352,6 +365,10 @@ elif pocket:
         sew(finish, stroke)
     box((0, -85, -285), (297, 0.8, 210), "paper")
 else:
+    if hand:
+        scene.cycles.samples = 28
+        scene.render.resolution_x = 1500
+        scene.render.resolution_y = 975
     if batch:
         box((0, 85, -21.5), (418, 250, 9), "wood")
         box((0, -190, -24), (359, 190, 4), "wood")
@@ -407,6 +424,11 @@ cam.data.clip_end = 5000
 cam.data.lens = 62
 for name, focus, offset in (
     [
+        ("rail350", (0, 37, 68), (371, -834, 425)),
+        ("return", (117, -14, 84), (125, -283, 190)),
+    ]
+    if hand
+    else [
         ("ready", (0, 86, 62), (450, -675, 555)),
         ("section", (120, 193, 88), (187, -113, 81)),
     ]
@@ -436,6 +458,12 @@ for name, focus, offset in (
     cam.location = Vector(focus) + Vector(offset)
     cam.rotation_euler = (-Vector(offset)).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = str(root.parent / "docs" / f"{name}.png")
+    if hand:
+        scene.render.filepath = str(root / "hand" / f"{name}.png")
+        if name == "return":
+            bpy.data.objects["frontR"].hide_render = True
+            bpy.data.objects["lipR"].hide_render = True
+            bpy.data.objects["frontL"].hide_render = True
     if square:
         scene.render.filepath = str(root / "square" / f"{name}.png")
         if name == "section":

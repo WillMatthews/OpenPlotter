@@ -9,7 +9,7 @@ from selection import CHANGES
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("variant", nargs="?", choices=CHANGES)
+    parser.add_argument("variant", nargs="?", choices=[*CHANGES, "rail350"])
     kind = parser.parse_args().variant
     for variant in [kind] if kind else CHANGES:
         build(variant)

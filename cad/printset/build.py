@@ -120,9 +120,14 @@ def build(kind):
     source = kit(kind)
     if (
         len(source)
-        != {**CHANGES, "hand": 39, "pocket": 129, "hand-cut": 21, "pocket-cut": 111}[
-            kind
-        ]
+        != {
+            **CHANGES,
+            "rail350": 44,
+            "hand": 39,
+            "pocket": 129,
+            "hand-cut": 21,
+            "pocket-cut": 111,
+        }[kind]
     ):
         raise ValueError("check print list")
     meshes = {k: OUT / (v + ".stl") for k, v in source.items()}

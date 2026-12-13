@@ -160,7 +160,47 @@ def changes(kind):
     return parts
 
 
+def rail350():
+    """Standalone DLC32 hand build, including the removable loading keys."""
+    parts = selection(False)
+    for name in (
+        "apronL",
+        "apronR",
+        "throatL",
+        "throatR",
+        "endL",
+        "endR",
+        "fasciaL",
+        "fasciaR",
+        "key0",
+        "key1",
+        "key2",
+        "carriage",
+    ):
+        del parts[name]
+    return (
+        parts
+        | changes("glazing")
+        | changes("square")
+        | {
+            k: "../hand/" + k
+            for k in ("frontL", "frontR", "sillL", "sillR", "lipR", "sideR")
+        }
+        | {
+            "moving_seat": "pen_drive/seat",
+            "moving_support": "../pen_wire/mast",
+            "moving_rack": "../pen_wire/rack",
+            "moving_tab": "../pen_wire/tab",
+            "moving_cap": "../pen_wire/cap",
+            "fixed_cap": "../pen_wire/cap",
+            "home_carrier": "../hand_home/carrier",
+        }
+    )
+
+
 def kit(kind):
+    if kind == "rail350":
+        return rail350()
     if kind in CHANGES:
         return changes(kind)
     option = kind.removesuffix("-cut")

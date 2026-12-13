@@ -17,6 +17,7 @@ DISCOVER = (
     "docs/lean",
     "docs/paper-encoder",
     "docs/paper-climate",
+    "docs/hand-order",
     "docs/exit-grip",
     "cad",
     "cad/pen_wire",
@@ -32,6 +33,7 @@ SOURCES = (
     "cad/square",
     "cad/glazing",
     "cad/hand_home",
+    "cad/hand",
     "sim",
 )
 

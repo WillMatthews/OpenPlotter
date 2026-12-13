@@ -1,5 +1,7 @@
 # Cabinet print packs
 
+[Matched 350 mm hand machine](../hand/) · [Eight beds with FS90, raised window, loading keys and home switch](rail350.pdf). Use its complete archive on its own.
+
 Choose **one** row. Each zip includes one copy of every bed and a part list. Match numbers on the illustrated pages to the installed names before removing similar pieces from the plate.
 
 | Prototype | 3MF files | Illustrated maps | Installed names and source meshes |

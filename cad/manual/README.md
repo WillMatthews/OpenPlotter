@@ -1,5 +1,7 @@
 # Hand-feed assembly · 350 mm rail
 
+[Integrated 350 mm build with FS90, contact switch and removable face](../hand/) · [Matched 3MF beds](../printset/rail350.zip)
+
 [Raised window with clearance study](../glazing/) · [Six-button cover assembly drawing](../glazing/assembly.pdf)
 
 [Download cabinet, base and deck STEP files](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/manual/manual.zip) · [Full-size A4 base templates](base.pdf) · [Hole coordinates](holes.csv) · [Assembly sequence](../../docs/assembly.pdf) · [Two-key loading stop](../square/)

@@ -1,0 +1,81 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 1188 840" font-family="DejaVu Sans,sans-serif" fill="#123143">
+<defs>
+ <g id="wheel">
+  <rect x="-26" y="0" width="52" height="18" rx="4" fill="#157765"/>
+  <rect x="-17" y="25" width="34" height="22" rx="2" fill="#152F42"/>
+  <path d="M-16 28H16 M-16 44H16" stroke="#FCB256" stroke-width="2"/>
+ </g>
+ <g id="box"><rect x="0" y="-13" width="14" height="14" rx="2" fill="#fff" stroke="#557075" stroke-width="1.7"/></g>
+ <g id="board">
+  <rect width="62" height="42" rx="3" fill="#157765"/>
+  <path d="M7 4V38 M55 4V38" stroke="white" stroke-width="4" stroke-dasharray="3 3"/>
+  <rect x="15" y="9" width="14" height="23" fill="#153347"/>
+  <rect x="33" y="9" width="14" height="23" fill="#153347"/>
+ </g>
+</defs>
+<rect width="1188" height="840" fill="#F1F3EF"/>
+<rect width="1188" height="110" fill="#123143"/>
+<text x="35" y="37" font-size="16" font-weight="bold" letter-spacing="1.4" fill="#97E0C3">OPENPLOTTER   /   A4 LANDSCAPE     +     SINGLE SHEET</text>
+<text x="35" y="85" font-size="36" font-weight="bold" fill="white">Hand-feed buying checklist</text>
+<text x="804" y="43" font-size="17" fill="white">Choose one column. Tick after checking.</text>
+<text x="804" y="79" font-size="17" fill="#97E0C3">All prices exclude unresolved purchases.</text>
+<rect x="25" y="128" width="558" height="440" rx="12" fill="white"/>
+<rect x="605" y="128" width="558" height="440" rx="12" fill="white"/>
+<g font-size="24" font-weight="bold">
+ <text x="45" y="169">Rail   /   350 mm</text>
+ <text x="625" y="169">Lean   /   400 mm</text>
+</g>
+<g font-size="19" fill="#157765" text-anchor="end" font-weight="bold">
+ <text x="558" y="169">£222.18 parts</text>
+ <text x="1140" y="169">£153.71 parts</text>
+</g>
+<rect x="93" y="194" width="420" height="25" rx="3" fill="#5A6974"/>
+<rect x="93" y="214" width="420" height="10" fill="#AEBDC4"/>
+<rect x="644" y="194" width="55" height="25" fill="#157765"/>
+<rect x="1069" y="194" width="55" height="25" fill="#157765"/>
+<rect x="644" y="214" width="480" height="10" fill="#AEBDC4"/>
+<g fill="#F7AA48">
+ <rect x="274" y="205" width="57" height="29" rx="3"/>
+ <rect x="856" y="205" width="57" height="29" rx="3"/>
+</g>
+<g text-anchor="middle" font-size="17">
+ <text x="303" y="261">350 guide on 350 extrusion. Fit one H block.</text>
+ <text x="884" y="261">400 guide on printed ends. Fit one H block.</text>
+</g>
+<g stroke="#D9E1DF" stroke-width="2">
+ <path d="M45 278H563 M625 278H1143 M45 362H563 M625 362H1143"/>
+</g>
+<use xlink:href="#wheel" x="77" y="295"/>
+<use xlink:href="#wheel" x="656" y="295"/>
+<use xlink:href="#board" x="46" y="382"/>
+<use xlink:href="#board" x="625" y="382"/>
+<g font-size="17">
+ <text x="127" y="310" font-weight="bold">Two 4 × 11 × 16 free wheels</text>
+ <text x="127" y="338">3.5 spacer. Y motor hub faces outwards.</text>
+ <text x="707" y="310" font-weight="bold">Four 624ZZs and two silicone bands</text>
+ <text x="707" y="338">4 spacer. Four 3 mm Y shims, hub inwards.</text>
+ <text x="127" y="397" font-weight="bold">MKS DLC32 V2.1   /   two TMC2209 V1.3</text>
+ <text x="127" y="424">Normally open home. GPIO36 goes low.</text>
+ <text x="707" y="397" font-weight="bold">ESP32   /   two DRV8825 modules</text>
+ <text x="707" y="424">Socket A1 home opens. GPIO34 goes high.</text>
+ <use xlink:href="#box" x="48" y="467"/><text x="75" y="467">Cut beam stock only. Check paired slot nuts.</text>
+ <use xlink:href="#box" x="48" y="502"/><text x="75" y="502">Short sled. F1 (62, 87.5) and F2 (20, 149).</text>
+ <use xlink:href="#box" x="48" y="537"/><text x="75" y="537">Price the home mount, protected inlet and leads.</text>
+ <use xlink:href="#box" x="628" y="467"/><text x="655" y="467">Select a carrier. Price includes bare perfboard.</text>
+ <use xlink:href="#box" x="628" y="502"/><text x="655" y="502">Socket A1 replaces £1.38. Quote 24 extra lines.</text>
+ <use xlink:href="#box" x="628" y="537"/><text x="655" y="537">A1 long sled. F1 (92.5, 220) and F2 (23.5, 178).</text>
+</g>
+<rect x="25" y="586" width="1138" height="207" fill="#DDECE7" rx="10"/>
+<text x="45" y="619" font-size="21" font-weight="bold">Both machines    /    check before buying the next group</text>
+<g font-size="16.6">
+ <use xlink:href="#box" x="47" y="656"/><text x="73" y="656">One Ø8 × 400 shaft, two 608s, four collars.</text>
+ <use xlink:href="#box" x="47" y="689"/><text x="73" y="689">Wrap two collars. Match crown and test tracking.</text>
+ <use xlink:href="#box" x="47" y="722"/><text x="73" y="722">Check both motor flats. Fit one 20T to each.</text>
+ <use xlink:href="#box" x="47" y="755"/><text x="73" y="755">Y 60T + 220 loop. X idler + 1 m open belt.</text>
+ <use xlink:href="#box" x="628" y="656"/><text x="655" y="656">Trial the pen horn, moving leads and return.</text>
+ <use xlink:href="#box" x="628" y="689"/><text x="655" y="689">Match window dimensions to the chosen lips.</text>
+ <use xlink:href="#box" x="628" y="722"/><text x="655" y="722">Verify DC cutoff, rails under load and homing.</text>
+ <use xlink:href="#box" x="628" y="755"/><text x="655" y="755">Add freight and replace allowances with quotes.</text>
+</g>
+<text x="34" y="821" font-size="14">Planning card   /   mm from front left for F holes   /   Never drill from this card   /   See docs/hand-order for quantities and exclusions.</text>
+</svg>
