@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1130" width="1440" height="1130" role="img"><title>Detector placement on the pocket shelf</title><desc>Grit arms use offset contact plungers. A cam and wear strip mark pickup home. A spring compensates for the exit sensor load. The time bars show the unchecked travel between each pair of switches.</desc><g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1440" height="1130" rx="0" fill="#f5f3ed"/>
+<text x="42" y="44" fill="#067b73" font-size="17" font-weight="700" text-anchor="start">OPENPLOTTER    /    POCKET SHELF</text>
+<text x="1398" y="44" fill="#067b73" font-size="17" font-weight="700" text-anchor="end">POSITION TRIAL     •     ALL DIMENSIONS IN mm</text>
+<text x="42" y="98" fill="#172f42" font-size="40" font-weight="700" text-anchor="start">Nine switches for the paper path</text>
+<text x="42" y="134" fill="#486274" font-size="20" font-weight="400" text-anchor="start">Gold marks the plungers. Teal marks the printed carriers. Each contact closes to ground when pressed.</text>
+<rect x="40" y="160" width="670" height="350" rx="19" fill="#fff"/>
+<text x="66" y="201" fill="#172f42" font-size="23" font-weight="700" text-anchor="start">01   One pair on each grip arm</text>
+<rect x="730" y="160" width="670" height="350" rx="19" fill="#fff"/>
+<text x="756" y="201" fill="#172f42" font-size="23" font-weight="700" text-anchor="start">02   Pickup index</text>
+<rect x="139.0" y="300.5" width="442.0" height="91.0" rx="26.0" fill="#d8e8e5"/>
+<polyline points="165.0,272.2380852567801 555.0,301.84961320480255" stroke="#067b73" fill="none" stroke-width="3" stroke-dasharray="8 4" stroke-linejoin="round"/>
+<circle cx="360.0" cy="346" r="22.75" fill="#486274"/>
+<circle cx="360.0" cy="346" r="11.83" fill="#fff"/>
+<circle cx="535.5" cy="346" r="27.625" fill="#486274"/>
+<circle cx="535.5" cy="346" r="14.365" fill="#fff"/>
+<circle cx="197.5" cy="346" r="17.875" fill="#486274"/>
+<circle cx="197.5" cy="346" r="9.295000000000002" fill="#fff"/>
+<rect x="242.1225" y="229.52715357928486" width="8.255" height="55.25" rx="1.5" fill="#ecaa35"/>
+<rect x="240.075" y="229.52715357928486" width="12.35" height="38.35" rx="1.5" fill="#172f42"/>
+<rect x="232.275" y="229.52715357928486" width="27.95" height="31.85" rx="1.5" fill="#172f42"/>
+<rect x="224.475" y="219.12715357928485" width="43.550000000000004" height="-10.4" rx="1.5" fill="#067b73"/>
+<rect x="233.575" y="211.97715357928485" width="3.9" height="-7.15" rx="1.5" fill="#ecaa35"/>
+<rect x="255.025" y="211.97715357928485" width="3.9" height="-7.15" rx="1.5" fill="#ecaa35"/>
+<rect x="425.7475" y="391.5" width="8.255" height="48.879999999999995" rx="1.5" fill="#ecaa35"/>
+<rect x="423.7" y="402.03" width="12.35" height="38.35" rx="1.5" fill="#172f42"/>
+<rect x="415.9" y="408.53" width="27.95" height="31.85" rx="1.5" fill="#172f42"/>
+<rect x="408.1" y="440.38" width="43.550000000000004" height="-10.4" rx="1.5" fill="#067b73"/>
+<rect x="417.2" y="450.78" width="3.9" height="-7.15" rx="1.5" fill="#ecaa35"/>
+<rect x="438.65" y="450.78" width="3.9" height="-7.15" rx="1.5" fill="#ecaa35"/>
+<text x="74" y="252" fill="#067b73" font-size="17" font-weight="700" text-anchor="start">UP   Y −17.5</text>
+<polyline points="190,247 235,247" stroke="#067b73" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="364" y="251" fill="#067b73" font-size="17" font-weight="700" text-anchor="start">Raised upper face</text>
+<polyline points="348,246 323,246 309,278" stroke="#067b73" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="478" y="437" fill="#067b73" font-size="17" font-weight="700" text-anchor="start">DOWN   Y +10.75</text>
+<polyline points="455,431 471,431" stroke="#067b73" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="357" y="385" fill="#486274" font-size="15" font-weight="700" text-anchor="middle">Axle</text>
+<text x="539" y="385" fill="#486274" font-size="15" font-weight="700" text-anchor="middle">Pivot</text>
+<text x="68" y="485" fill="#486274" font-size="17" font-weight="400" text-anchor="start">Side view   /   J12 left   •   J13 right   •   arm shown down</text>
+<circle cx="929.7640561013395" cy="372.5541071628945" r="54.449999999999996" fill="#067b73"/>
+<circle cx="935" cy="382" r="36" fill="#172f42"/>
+<circle cx="935" cy="382" r="27" fill="#fff"/>
+<circle cx="935" cy="382" r="3" fill="#172f42"/>
+<rect x="810.8" y="232.87" width="124.2" height="14.4" rx="0" fill="#067b73"/>
+<rect x="810.8" y="247.27" width="34.199999999999996" height="76.37999999999997" rx="0" fill="#067b73"/>
+<polyline points="810.8,326.65 845,326.65 917,318.10410716289454 971,318.10410716289454" stroke="#b3432b" fill="none" stroke-width="3" stroke-dasharray="none" stroke-linejoin="round"/>
+<rect x="929.285" y="247.27" width="11.43" height="69.03410716289453" rx="1.5" fill="#ecaa35"/>
+<rect x="926.45" y="247.27" width="17.099999999999998" height="53.1" rx="1.5" fill="#172f42"/>
+<rect x="915.65" y="247.27" width="38.699999999999996" height="44.1" rx="1.5" fill="#172f42"/>
+<rect x="904.85" y="232.87" width="60.300000000000004" height="-14.4" rx="1.5" fill="#067b73"/>
+<rect x="917.45" y="222.97" width="5.3999999999999995" height="-9.9" rx="1.5" fill="#ecaa35"/>
+<rect x="947.15" y="222.97" width="5.3999999999999995" height="-9.9" rx="1.5" fill="#ecaa35"/>
+<text x="1080" y="255" fill="#172f42" font-size="18" font-weight="700" text-anchor="start">ESE-11SV1</text>
+<text x="1080" y="291" fill="#b3432b" font-size="18" font-weight="700" text-anchor="start">0.20 PET strip</text>
+<text x="1080" y="327" fill="#172f42" font-size="18" font-weight="700" text-anchor="start">1.20 offset</text>
+<text x="1080" y="363" fill="#172f42" font-size="18" font-weight="700" text-anchor="start">Ø8 pickup tube</text>
+<polyline points="980,254 1065,249" stroke="#486274" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="964,318.10410716289454 1000,285 1065,285" stroke="#b3432b" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="973,335 1065,321" stroke="#486274" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="964,382 1065,357" stroke="#486274" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="1080" y="408" fill="#067b73" font-size="17" font-weight="700" text-anchor="start">X +142   /   J15</text>
+<text x="758" y="485" fill="#486274" font-size="17" font-weight="400" text-anchor="start">At park   /   cam peak follows 29° later in the feed direction</text>
+<rect x="40" y="528" width="1360" height="268" rx="19" fill="#fff"/>
+<text x="66" y="571" fill="#172f42" font-size="23" font-weight="700" text-anchor="start">03   Lift feedback on the moving motor and cradle</text>
+<rect x="108" y="652" width="180" height="50" rx="6" fill="#486274"/>
+<rect x="96" y="702" width="201" height="15" rx="0" fill="#067b73"/>
+<rect x="96" y="652" width="12" height="54" rx="0" fill="#067b73"/>
+<rect x="52" y="668" width="44" height="14" rx="0" fill="#486274"/>
+<rect x="195.46" y="599" width="5.08" height="34.0" rx="1.5" fill="#ecaa35"/>
+<rect x="194.2" y="599" width="7.6" height="23.6" rx="1.5" fill="#172f42"/>
+<rect x="189.4" y="599" width="17.2" height="19.6" rx="1.5" fill="#172f42"/>
+<rect x="184.6" y="592.6" width="26.8" height="-6.4" rx="1.5" fill="#067b73"/>
+<rect x="190.2" y="588.2" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<rect x="203.4" y="588.2" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<rect x="195.46" y="716.92" width="5.08" height="30.08" rx="1.5" fill="#ecaa35"/>
+<rect x="194.2" y="723.4" width="7.6" height="23.6" rx="1.5" fill="#172f42"/>
+<rect x="189.4" y="727.4" width="17.2" height="19.6" rx="1.5" fill="#172f42"/>
+<rect x="184.6" y="747" width="26.8" height="-6.4" rx="1.5" fill="#067b73"/>
+<rect x="190.2" y="753.4" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<rect x="203.4" y="753.4" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<text x="198" y="683" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">Transfer</text>
+<rect x="764" y="652" width="180" height="50" rx="6" fill="#486274"/>
+<rect x="752" y="702" width="201" height="15" rx="0" fill="#067b73"/>
+<rect x="752" y="652" width="12" height="54" rx="0" fill="#067b73"/>
+<rect x="708" y="668" width="44" height="14" rx="0" fill="#486274"/>
+<rect x="804.46" y="599" width="5.08" height="34.0" rx="1.5" fill="#ecaa35"/>
+<rect x="803.2" y="599" width="7.6" height="23.6" rx="1.5" fill="#172f42"/>
+<rect x="798.4" y="599" width="17.2" height="19.6" rx="1.5" fill="#172f42"/>
+<rect x="793.6" y="592.6" width="26.8" height="-6.4" rx="1.5" fill="#067b73"/>
+<rect x="799.2" y="588.2" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<rect x="812.4" y="588.2" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<rect x="876.46" y="716.92" width="5.08" height="30.08" rx="1.5" fill="#ecaa35"/>
+<rect x="875.2" y="723.4" width="7.6" height="23.6" rx="1.5" fill="#172f42"/>
+<rect x="870.4" y="727.4" width="17.2" height="19.6" rx="1.5" fill="#172f42"/>
+<rect x="865.6" y="747" width="26.8" height="-6.4" rx="1.5" fill="#067b73"/>
+<rect x="871.2" y="753.4" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<rect x="884.4" y="753.4" width="2.4" height="-4.4" rx="1.5" fill="#ecaa35"/>
+<text x="854" y="683" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">Exit</text>
+<rect x="868" y="594" width="36" height="10" rx="0" fill="#067b73"/>
+<rect x="872" y="643" width="28" height="9" rx="0" fill="#067b73"/>
+<polyline points="896,605.0 876,608.45 896,611.9 876,615.35 896,618.8 876,622.25 896,625.7 876,629.15 896,632.6 876,636.05 896,639.5 876,642.95" stroke="#ecaa35" fill="none" stroke-width="3.2" stroke-dasharray="none" stroke-linejoin="round"/>
+<polyline points="908,617 981,617" stroke="#486274" fill="none" stroke-width="2" stroke-dasharray="none" stroke-linejoin="round"/>
+<text x="341" y="622" fill="#067b73" font-size="18" font-weight="700" text-anchor="start">J8   /   3.2 travel</text>
+<text x="341" y="662" fill="#486274" font-size="18" font-weight="400" text-anchor="start">X +182, Y +145</text>
+<text x="341" y="692" fill="#486274" font-size="18" font-weight="400" text-anchor="start">Check both tyres.</text>
+<text x="341" y="721" fill="#486274" font-size="18" font-weight="400" text-anchor="start">Check both cam marks.</text>
+<text x="1005" y="622" fill="#067b73" font-size="18" font-weight="700" text-anchor="start">J9   /   5.0 travel</text>
+<text x="1005" y="662" fill="#486274" font-size="18" font-weight="400" text-anchor="start">Spring balances the lower</text>
+<text x="1005" y="692" fill="#486274" font-size="18" font-weight="400" text-anchor="start">plunger at the feed stop.</text>
+<text x="1005" y="721" fill="#486274" font-size="18" font-weight="400" text-anchor="start">Measure roller pressure.</text>
+<text x="66" y="776" fill="#486274" font-size="17" font-weight="400" text-anchor="start">Front views, schematic   /   both lifts shown down   •   no pressure measurement from the contacts</text>
+<rect x="40" y="814" width="1360" height="280" rx="19" fill="#172f42"/>
+<text x="68" y="856" fill="#fff" font-size="23" font-weight="700" text-anchor="start">04   Raw contacts during opening</text>
+<text x="1372" y="855" fill="#d8e8e5" font-size="17" font-weight="400" text-anchor="end">Constant cam speed    /    milliseconds</text>
+<text x="70" y="909" fill="#fff" font-size="18" font-weight="700" text-anchor="start">Grit</text>
+<rect x="212" y="890" width="805" height="23" rx="4" fill="#486274"/>
+<rect x="212" y="890" width="176.295" height="23" rx="4" fill="#ecaa35"/>
+<rect x="652.335" y="890" width="364.665" height="23" rx="4" fill="#067b73"/>
+<text x="1050" y="908" fill="#fff" font-size="18" font-weight="700" text-anchor="start">219  /  547  /  1000 ms</text>
+<text x="70" y="963" fill="#fff" font-size="18" font-weight="700" text-anchor="start">Relay</text>
+<rect x="212" y="944" width="805" height="23" rx="4" fill="#486274"/>
+<rect x="212" y="944" width="99.82" height="23" rx="4" fill="#ecaa35"/>
+<rect x="769.06" y="944" width="247.94" height="23" rx="4" fill="#067b73"/>
+<text x="1050" y="962" fill="#fff" font-size="18" font-weight="700" text-anchor="start">62  /  346  /  500 ms</text>
+<text x="70" y="1017" fill="#fff" font-size="18" font-weight="700" text-anchor="start">Exit</text>
+<rect x="212" y="998" width="805" height="23" rx="4" fill="#486274"/>
+<rect x="212" y="998" width="202.59166666666667" height="23" rx="4" fill="#ecaa35"/>
+<rect x="913.6916666666667" y="998" width="103.30833333333334" height="23" rx="4" fill="#067b73"/>
+<text x="1050" y="1016" fill="#fff" font-size="18" font-weight="700" text-anchor="start">151  /  523  /  600 ms</text>
+<rect x="212" y="1054" width="20" height="14" rx="2" fill="#ecaa35"/>
+<text x="242" y="1068" fill="#fff" font-size="17" font-weight="400" text-anchor="start">Down</text>
+<rect x="340" y="1054" width="20" height="14" rx="2" fill="#486274"/>
+<text x="370" y="1068" fill="#fff" font-size="17" font-weight="400" text-anchor="start">Neither</text>
+<rect x="493" y="1054" width="20" height="14" rx="2" fill="#067b73"/>
+<text x="523" y="1068" fill="#fff" font-size="17" font-weight="400" text-anchor="start">Up</text>
+<text x="1370" y="1068" fill="#d8e8e5" font-size="17" font-weight="400" text-anchor="end">Down clears   /   up asserts   /   stop</text>
+</g></svg>
