@@ -1,0 +1,5 @@
+bed,id,installed_part,source_stl,x_mm,y_mm,width_mm,depth_mm,height_mm,solid_cm3
+square-01-shell.3mf,1,roofL,../square/roofL.stl,26.100,29.600,203.800,95.400,4.000,66.840
+square-01-shell.3mf,2,roofR,../square/roofR.stl,26.100,131.000,203.800,95.400,4.000,66.840
+square-02-orange.3mf,1,stopL,../square/stop.stl,87.800,101.000,80.400,24.000,14.000,10.177
+square-02-orange.3mf,2,stopR,../square/stop.stl,87.800,131.000,80.400,24.000,14.000,10.177

@@ -1,6 +1,6 @@
 # Hand-feed assembly · 350 mm rail
 
-[Download cabinet, base and deck STEP files](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/manual/manual.zip) · [Full-size A4 base templates](base.pdf) · [Hole coordinates](holes.csv) · [Assembly sequence](../../docs/assembly.pdf)
+[Download cabinet, base and deck STEP files](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/manual/manual.zip) · [Full-size A4 base templates](base.pdf) · [Hole coordinates](holes.csv) · [Assembly sequence](../../docs/assembly.pdf) · [Two-key loading stop](../square/)
 
 ![Left-hand template with labelled fasteners, cable pilots and scale checks](drilling.png)
 

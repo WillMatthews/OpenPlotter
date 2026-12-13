@@ -13,7 +13,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from plate import read
-from selection import OUT, color, kit
+from selection import CHANGES, OUT, color, kit
 from verify import check_stl
 
 BED = 256
@@ -120,7 +120,9 @@ def build(kind):
     source = kit(kind)
     if (
         len(source)
-        != {"hand": 39, "pocket": 129, "hand-cut": 21, "pocket-cut": 111}[kind]
+        != {**CHANGES, "hand": 39, "pocket": 129, "hand-cut": 21, "pocket-cut": 111}[
+            kind
+        ]
     ):
         raise ValueError("check print list")
     meshes = {k: OUT / (v + ".stl") for k, v in source.items()}

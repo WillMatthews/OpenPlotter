@@ -65,3 +65,15 @@ The cut-panel option saves over 50 hours for either machine. It saves cash only 
 ```sh
 python cad/printset/cost.py --kg 20 --watt 100 --rate 0.25 --quote 15
 ```
+
+## Optional hand-feed changes
+
+These are small addition or replacement packs. Start with the matching hand pack. The archive contains the named beds and an inventory. [Slicing results](usage-changes.csv) use the same settings as above.
+
+| Module | Use | Download | Map |
+|---|---|---|---|
+| [Two removable registration keys](../square/) | Replace roofL and roofR only. Keep apronL on hand bed 04. For sheet panels order the [notched DXF](../square/roof.dxf) in place of the usual roof and print only the orange pair. | [Square](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/square.zip) | [Two beds](square.pdf) |
+| [400 mm guide on printed ends](../../docs/lean/) | Add both rail ends and four motor shims. Use the corresponding rail, pulley orientation, spacers and roller sleeves. Omit the original 350 mm guide and beam. | [Lean](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/lean.zip) | [One bed](lean.pdf) |
+| [Lean A1 controller](../../docs/lean/controller/) | Use the Lean changes above. Replace the DLC32 sled with this longer part. Preserve the two cable saddles. Use the alternate riser and base details. | [Socket](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/socket.zip) | [One bed](socket.pdf) |
+
+Rebuild these packs with `PYTHONPATH=cad python cad/printset/changes.py` then run `python cad/printset/slice.py --changes`. In each manifest the source STL paths start at `cad/out`. The changed sled on hand bed 06 shares space with other parts. Delete just the original sled and slice the rest again.

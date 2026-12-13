@@ -1,0 +1,7 @@
+bed,id,installed_part,source_stl,x_mm,y_mm,width_mm,depth_mm,height_mm,solid_cm3
+lean-01-graphite.3mf,1,rail_endL,../../docs/lean/endL.stl,98.501,105.000,46.000,20.000,20.000,17.857
+lean-01-graphite.3mf,2,rail_endR,../../docs/lean/endR.stl,98.501,131.000,46.000,20.000,20.000,17.857
+lean-01-graphite.3mf,3,motor_shim0,../../docs/lean/shim.stl,150.501,105.000,6.998,7.000,3.000,0.087
+lean-01-graphite.3mf,4,motor_shim1,../../docs/lean/shim.stl,150.501,118.000,6.998,7.000,3.000,0.087
+lean-01-graphite.3mf,5,motor_shim2,../../docs/lean/shim.stl,150.501,131.000,6.998,7.000,3.000,0.087
+lean-01-graphite.3mf,6,motor_shim3,../../docs/lean/shim.stl,150.501,144.000,6.998,7.000,3.000,0.087

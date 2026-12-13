@@ -1,0 +1,2 @@
+bed,id,installed_part,source_stl,x_mm,y_mm,width_mm,depth_mm,height_mm,solid_cm3
+socket-01-graphite.3mf,1,sled,../../cad/lean/sled.stl,70.000,55.500,116.000,145.000,11.000,43.808

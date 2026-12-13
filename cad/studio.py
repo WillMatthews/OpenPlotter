@@ -9,6 +9,9 @@ import bpy
 concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
+square = concept == "square"
+if square:
+    concept = ""
 fabric = concept == "fabric"
 pocket = concept == "basket" or fabric
 batch = concept == "batch" or pocket
@@ -16,6 +19,8 @@ if batch:
     concept = ""
 root = Path(__file__).resolve().parent
 folder = root / "mesh" / ("basket" if pocket else "batch" if batch else "case")
+if square:
+    folder = root / "mesh" / "square"
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -287,7 +292,17 @@ else:
                 0.15,
             )
     box((0, 86, -9), (385, 222, 16), "black", 6)
-if pocket:
+if square:
+    box((0, 0, -19), (5000, 5000, 4), "desk")
+    scene.cycles.samples = 96
+    scene.render.resolution_x = 1250
+    scene.render.resolution_y = 850
+    for side in ("L", "R"):
+        obj = bpy.data.objects["stop" + side]
+        finish_edge = obj.modifiers.new("Break edge", "BEVEL")
+        finish_edge.width = 0.35
+        finish_edge.segments = 3
+elif pocket:
     import json
 
     # Context only. Shelf and receiver are the CAD parts. Vertical wall
@@ -392,6 +407,11 @@ cam.data.clip_end = 5000
 cam.data.lens = 62
 for name, focus, offset in (
     [
+        ("ready", (0, 86, 62), (450, -675, 555)),
+        ("section", (120, 193, 88), (187, -113, 81)),
+    ]
+    if square
+    else [
         ("fabric", (0, 10, -12), (670, -1360, 275)),
         ("fabric-detail", (65, -138, -225), (392, -543, 167)),
     ]
@@ -416,4 +436,10 @@ for name, focus, offset in (
     cam.location = Vector(focus) + Vector(offset)
     cam.rotation_euler = (-Vector(offset)).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = str(root.parent / "docs" / f"{name}.png")
+    if square:
+        scene.render.filepath = str(root / "square" / f"{name}.png")
+        if name == "section":
+            for key in ("sideR", "roofR", "roofL", "window", "lipR"):
+                bpy.data.objects[key].hide_render = True
+            bpy.data.objects["sheet"].data.materials[0] = bpy.data.materials["teal"]
     bpy.ops.render.render(write_still=True)

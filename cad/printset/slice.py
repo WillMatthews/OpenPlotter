@@ -101,11 +101,15 @@ def estimate(path, exe, objects):
     )
 
 
-def run(exe, workers, cut=False):
+def run(exe, workers, cut=False, changes=False):
+    kinds = ("lean", "socket", "square") if changes else ("hand", "pocket")
+    usage = (
+        "usage-changes.csv" if changes else ("usage-cut.csv" if cut else "usage.csv")
+    )
     results = []
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(workers) as pool:
         tasks = []
-        for kind in ("hand", "pocket"):
+        for kind in kinds:
             if cut:
                 kind += "-cut"
             with ZipFile(HERE / (kind + ".zip")) as archive:
@@ -129,7 +133,7 @@ def run(exe, workers, cut=False):
                 print(err, flush=True)
         if len(results) != len(tasks):
             raise ValueError("slicing failed")
-    with (HERE / ("usage-cut.csv" if cut else "usage.csv")).open("w", newline="") as f:
+    with (HERE / usage).open("w", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["bed", "parts", "grams", "seconds", "edge_mm", "support"])
         writer.writerows(results)
@@ -139,6 +143,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", default="prusa-slicer")
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--cut", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--changes", action="store_true")
+    group.add_argument("--cut", action="store_true")
     args = parser.parse_args()
-    run(args.exe, args.workers, args.cut)
+    run(args.exe, args.workers, args.cut, args.changes)

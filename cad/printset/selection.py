@@ -1,5 +1,6 @@
 """MKS shelf prototypes. Keys are installed CAD names, values are relative STL stems."""
 
+import csv
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[1] / "out"
@@ -72,7 +73,7 @@ def selection(pocket):
 
 
 def color(name):
-    if name.startswith(("key0", "lever", "exit_knob", "relay_dial")):
+    if name.startswith(("stopL", "stopR", "key0", "lever", "exit_knob", "relay_dial")):
         return "orange"
     if name.startswith(
         (
@@ -93,7 +94,32 @@ def color(name):
     return "graphite"
 
 
+CHANGES = {"lean": 6, "socket": 1, "square": 4}
+
+
+def changes(kind):
+    if kind == "square":
+        return {
+            "stopL": "../square/stop",
+            "stopR": "../square/stop",
+            "roofL": "../square/roofL",
+            "roofR": "../square/roofR",
+        }
+    parts = {}
+    with (OUT.parent / "lean/print-changes.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            if row["fit"] != ("both" if kind == "lean" else "socket"):
+                continue
+            path = Path(row["mesh_from_root"])
+            if path.is_absolute() or ".." in path.parts or path.suffix != ".stl":
+                raise ValueError(path)
+            parts[row["installed_part"]] = "../../" + path.with_suffix("").as_posix()
+    return parts
+
+
 def kit(kind):
+    if kind in CHANGES:
+        return changes(kind)
     option = kind.removesuffix("-cut")
     if option not in ("hand", "pocket"):
         raise ValueError(kind)

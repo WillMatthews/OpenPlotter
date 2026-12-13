@@ -44,6 +44,11 @@ def footprint(stl):
 def book(kind):
     w, h = landscape(A4)
     c = Canvas(str(HERE / (kind + ".pdf")), pagesize=(w, h), invariant=1)
+    family = (
+        "MKS + " + kind.upper()
+        if kind.startswith(("pocket", "hand"))
+        else "CHANGE SET   /   " + kind.upper()
+    )
     c.setTitle("OpenPlotter / " + kind + " prototype plates")
 
     def text(x, y, s, size=9, bold=False, col=DARK):
@@ -63,7 +68,7 @@ def book(kind):
         text(
             30,
             556,
-            "OPENPLOTTER    /    MKS   +   " + kind.upper() + "    /    PROTOTYPE",
+            "OPENPLOTTER    /    " + family + "    /    PROTOTYPE",
             10,
             True,
             TEAL,
