@@ -9,6 +9,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from selection import CHANGES
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -101,18 +103,17 @@ def estimate(path, exe, objects):
     )
 
 
-def run(exe, workers, cut=False, changes=False, rail350=False):
-    kinds = (
-        ("lean", "socket", "square", "glazing", "wire", "cam", "passive")
-        if changes
-        else ("hand", "pocket")
-    )
+def run(exe, workers, cut=False, changes=False, rail350=False, rail350_cut=False):
+    kinds = tuple(CHANGES) if changes else ("hand", "pocket")
     usage = (
         "usage-changes.csv" if changes else ("usage-cut.csv" if cut else "usage.csv")
     )
     if rail350:
         kinds = ("rail350",)
         usage = "usage-rail350.csv"
+    if rail350_cut:
+        kinds = ("rail350-cut",)
+        usage = "usage-rail350-cut.csv"
     results = []
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(workers) as pool:
         tasks = []
@@ -154,5 +155,6 @@ if __name__ == "__main__":
     group.add_argument("--changes", action="store_true")
     group.add_argument("--cut", action="store_true")
     group.add_argument("--rail350", action="store_true")
+    group.add_argument("--rail350-cut", action="store_true")
     args = parser.parse_args()
-    run(args.exe, args.workers, args.cut, args.changes, args.rail350)
+    run(args.exe, args.workers, args.cut, args.changes, args.rail350, args.rail350_cut)

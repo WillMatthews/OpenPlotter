@@ -34,6 +34,9 @@ SOURCES = (
     "cad/glazing",
     "cad/hand_home",
     "cad/hand",
+    "cad/visor",
+    "cad/hand_lever",
+    "cad/panels",
     "sim",
 )
 

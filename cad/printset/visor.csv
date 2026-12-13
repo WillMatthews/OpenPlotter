@@ -1,0 +1,3 @@
+bed,id,installed_part,source_stl,x_mm,y_mm,width_mm,depth_mm,height_mm,solid_cm3
+visor-01-graphite.3mf,1,socketL,../visor/socketL.stl,94.750,69.215,66.500,55.785,28.500,8.925
+visor-01-graphite.3mf,2,socketR,../visor/socketR.stl,94.750,131.000,66.500,55.785,28.500,8.925

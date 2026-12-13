@@ -1,5 +1,7 @@
 # Full-width cabinet panels
 
+For the **350 mm hand machine** use the [five Rail profiles and matching print set](rail350/). The earlier versions below use different moving parts and panel joints.
+
 [![Pocket version with the removable apron, control openings, vents and shaft holes](profiles.png)](profiles.pdf)
 
 Order one of each DXF from **one row**. Each archive includes a stock list with thickness, number of internal cuts and cut length. The profile book shows both sets. Use the DXF for quoting and the PDF as a visual check.

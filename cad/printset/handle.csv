@@ -1,0 +1,12 @@
+bed,id,installed_part,source_stl,x_mm,y_mm,width_mm,depth_mm,height_mm,solid_cm3
+handle-01-shell.3mf,1,sideL,release/sideL.stl,66.000,3.000,124.000,250.000,5.000,145.277
+handle-02-graphite.3mf,1,right_cheek,release/right_cheek.stl,51.000,64.000,74.000,128.000,10.000,52.540
+handle-02-graphite.3mf,2,left_cheek,release/left_cheek.stl,131.000,64.000,74.000,56.000,10.000,37.014
+handle-02-graphite.3mf,3,key_coupon,release/key_coupon.stl,131.000,126.000,66.000,18.000,4.000,3.328
+handle-02-graphite.3mf,4,camL,release/camL.stl,131.000,150.000,27.250,26.724,5.350,1.317
+handle-02-graphite.3mf,5,camR,release/camR.stl,164.250,150.000,27.250,26.724,5.350,1.317
+handle-02-graphite.3mf,6,journalL,release/journalL.stl,131.000,182.724,7.998,8.000,10.000,0.191
+handle-02-graphite.3mf,7,journalR,release/journalR.stl,144.998,182.724,7.998,8.000,10.000,0.191
+handle-02-graphite.3mf,8,stop_sleeve,release/stop_sleeve.stl,158.995,182.724,5.998,6.000,9.000,0.127
+handle-03-orange.3mf,1,pusher,../hand_lever/pusher.stl,13.000,52.334,230.000,54.000,11.000,24.143
+handle-03-orange.3mf,2,lever,release/lever.stl,13.000,112.334,50.962,91.331,8.700,13.240

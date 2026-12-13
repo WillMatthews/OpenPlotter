@@ -10,7 +10,8 @@ concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
 wiring = concept == "wiring"
-hand = concept == "hand" or wiring
+visor = concept == "visor"
+hand = concept == "hand" or wiring or visor
 if hand:
     concept = ""
 square = concept == "square"
@@ -134,6 +135,18 @@ for path in [] if concept else (folder / "manifest.txt").read_text().splitlines(
         if color in ("ink", "bone", "smoke", "slate")
         else 0,
     )
+
+
+if visor:
+    for key in ("turnL2", "turnR2"):
+        bpy.data.objects[key].hide_render = True
+    for key in ("ink-socketL", "ink-socketR", "smoke-visor"):
+        path = root / "mesh" / "visor" / (key + ".stl")
+        bpy.ops.wm.stl_import(filepath=str(path))
+        colour, name = key.split("-")
+        obj = bpy.context.object
+        obj.name = name
+        finish(obj, colour, 0.3)
 
 
 def box(pos, size, color, bevel=0):
@@ -452,6 +465,8 @@ for name, focus, offset in (
         ]
     )
 ):
+    if visor and name == "return":
+        continue
     if wiring and name != "return":
         continue
     if name == "fabric-detail":
@@ -463,6 +478,8 @@ for name, focus, offset in (
     scene.render.filepath = str(root.parent / "docs" / f"{name}.png")
     if hand:
         scene.render.filepath = str(root / "hand" / f"{name}.png")
+        if visor:
+            scene.render.filepath = str(root / "visor" / "covered.png")
         if name == "return":
             bpy.data.objects["frontR"].hide_render = True
             bpy.data.objects["lipR"].hide_render = True

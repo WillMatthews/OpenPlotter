@@ -73,7 +73,9 @@ def selection(pocket):
 
 
 def color(name):
-    if name.startswith(("stopL", "stopR", "key0", "lever", "exit_knob", "relay_dial")):
+    if name.startswith(
+        ("stopL", "stopR", "pusher", "key0", "lever", "exit_knob", "relay_dial")
+    ):
         return "orange"
     if name.startswith(
         (
@@ -102,10 +104,32 @@ CHANGES = {
     "wire": 15,
     "cam": 7,
     "passive": 1,
+    "visor": 2,
+    "handle": 11,
 }
 
 
 def changes(kind):
+    if kind == "visor":
+        return {k: "../visor/" + k for k in ("socketL", "socketR")}
+    if kind == "handle":
+        parts = {
+            k: "release/" + k
+            for k in (
+                "sideL",
+                "left_cheek",
+                "right_cheek",
+                "lever",
+                "camL",
+                "camR",
+                "journalL",
+                "journalR",
+                "stop_sleeve",
+                "key_coupon",
+            )
+        }
+        parts["pusher"] = "../hand_lever/pusher"
+        return parts
     if kind == "passive":
         return {"left_switch_shoe": "../../electronics/far_exit/shoe"}
     if kind == "cam":
@@ -199,6 +223,12 @@ def rail350():
 
 
 def kit(kind):
+    if kind == "rail350-cut":
+        parts = rail350()
+        for stem in ("front", "side", "roof", "back"):
+            for suffix in "LR":
+                del parts[stem + suffix]
+        return {**parts, "buck_tab": "../panels/buck_tab"}
     if kind == "rail350":
         return rail350()
     if kind in CHANGES:

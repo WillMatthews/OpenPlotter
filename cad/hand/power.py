@@ -16,13 +16,17 @@ FEED = [
 ]
 
 
-def panel(side):
+def tab():
     # Front faces -Y. The wall grows straight up with the outside face down.
     tab = w.box(180, 204, -25.5, -23.5, 13, 58)
     for x in (182.5, 201.5):
         for z in (23, 48):
             tab = tab.cut(block(x, -24.5, z, 1.8, 4, 3))
-    return side.union(tab)
+    return tab
+
+
+def panel(side):
+    return side.union(tab())
 
 
 def mount(items):

@@ -64,6 +64,10 @@ def install(data):
 def make(kind):
     data = case.cabinet_frame() if kind == "hand" else shelf.build()
     cut = install(data)
+    return profiles(kind, cut)
+
+
+def profiles(kind, cut):
     folder = HERE / kind
     folder.mkdir(exist_ok=True)
     rows = []

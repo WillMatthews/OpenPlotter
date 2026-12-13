@@ -123,6 +123,7 @@ def build(kind):
         != {
             **CHANGES,
             "rail350": 44,
+            "rail350-cut": 37,
             "hand": 39,
             "pocket": 129,
             "hand-cut": 21,

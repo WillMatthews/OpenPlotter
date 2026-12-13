@@ -1,5 +1,7 @@
 # Square the sheet before the first stroke
 
+For a closed Rail 350 cabinet, see the [paired release and forked pusher](../hand_lever/) for reaching both stops through the slot.
+
 ![Two orange keys above the back edge of the hand-feed cabinet](ready.png)
 
 These removable keys set the **rear edge of a landscape sheet at Y198 mm** in the [350 mm rail cabinet](../manual/). Each key drops through a small notch in the roof and rests on the deck. The two reference faces are 240 mm apart. Bright handles make it easy to count both keys before homing. This is for hand loading only. The batch machine needs the rear opening clear for incoming paper.

@@ -1,5 +1,7 @@
 # Cabinet print packs
 
+For Rail 350, choose the [printed shell](rail350.zip) or [five cut panels](../panels/rail350/) with [reduced print pack](rail350-cut.zip). For the [manual release](../hand_lever/) replace the two cheeks and left side. Keep the two ledges sharing bed 01. Use [handle beds](handle.zip) with [these maps](handle.pdf), skipping handle bed 01 if cutting the left side. The [front screen](../visor/) replaces buttons turnL2 and turnR2 with [two sockets](visor.zip) on [one bed](visor.pdf).
+
 [Matched 350 mm hand machine](../hand/) · [Eight beds with FS90, raised window, loading keys and home switch](rail350.pdf). Use its complete archive on its own.
 
 Choose **one** row. Each zip includes one copy of every bed and a part list. Match numbers on the illustrated pages to the installed names before removing similar pieces from the plate.

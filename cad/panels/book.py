@@ -18,6 +18,7 @@ layout = {
     "endR": (466, 88),
     "roof": (35, 350),
     "back": (35, 213),
+    "front": (35, 86),
     "apron": (35, 133),
     "throat": (35, 96),
     "fascia": (35, 37),
@@ -40,14 +41,29 @@ def page(c, kind):
     label(
         35, 553, "OPENPLOTTER     /     01      +      CABINET     /     MKS", 10, TEAL
     )
-    label(35, 513, "Hand feed" if kind == "hand" else "Pocket   /   top feed", 25)
+    label(
+        35,
+        513,
+        {
+            "hand": "Hand feed",
+            "pocket": "Pocket   /   top feed",
+            "rail350": "Rail 350    /    FS90 and DLC32",
+        }[kind],
+        25,
+    )
     label(
         35,
         490,
         "Full-width parts     /     Perimeters from the cut files     /     Dimensions in mm     /     Reference only",
         10,
     )
-    label(550, 553, "04     /     FRONT, ROOF, REAR AND LIPS", 10, TEAL)
+    label(
+        550,
+        553,
+        "04     /     FRONT, ROOF, REAR" + ("" if kind == "rail350" else " AND LIPS"),
+        10,
+        TEAL,
+    )
     label(550, 533, "05     /     SIDE WALLS ONLY", 10, TEAL)
     with (folder / "stock.csv").open() as f:
         rows = list(csv.DictReader(f))

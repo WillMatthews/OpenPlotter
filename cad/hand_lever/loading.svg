@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="600" viewBox="0 0 1140 600" role="img" aria-labelledby="title">
+<title id="title">Lift the left handle, slide in A4 against both rear keys, lower the handle and remove pusher and keys.</title>
+<style>
+text{font:20px 'DejaVu Sans',sans-serif;fill:#173644}
+.label{font-weight:bold;font-size:17px;letter-spacing:2px;fill:#19625f}
+.big{font-size:28px;font-weight:bold}
+.small{font-size:17px}
+</style>
+<defs><marker id="a" orient="auto-start-reverse" markerWidth="7" markerHeight="7" refX="5" refY="3"><path fill="#177570" d="M0 0L6 3 0 6Z"/></marker></defs>
+<rect width="1140" height="600" rx="20" fill="#f8f7f2"/>
+<path d="M539 30V567" stroke="#ccdadb" stroke-width="2"/>
+<text x="36" y="46" class="label">LEFT SIDE   /   FRONT TO RIGHT</text>
+<text x="36" y="96" class="big">1   Lift to the upper stop</text>
+<path d="M37 155H288V427H37" fill="#dbe7e6"/>
+<path d="M288 155V427" stroke="#607b80" stroke-width="3"/>
+<path d="M177.75 225L399.75 324" stroke="#627f8c" stroke-width="72" stroke-linecap="round"/>
+<path d="M178 225H463" stroke="#fff" stroke-dasharray="6 4" stroke-width="2"/>
+<g transform="translate(177.75 225)">
+<path d="M0 0L-117 0" stroke="#e8a33b" stroke-width="58"/>
+<path d="M-101 58.5A117 117 0 0 1 -117 0" stroke="#e8a33b" stroke-width="62" fill="none" stroke-linecap="round"/>
+<path d="M-101 58.5A117 117 0 0 1 -117 0" stroke="#f8f7f2" stroke-width="28" fill="none" stroke-linecap="round"/>
+<circle cx="-117" r="13" fill="#173644"/>
+<path d="M0 0L241.67 -25.4" stroke="#e8a33b" stroke-width="72" stroke-linecap="round"/>
+<circle r="49.5" fill="#e8a33b"/>
+<path d="M-26 0L-13 -22.5H13L26 0 13 22.5H-13Z" fill="#173644" transform="rotate(-30)"/>
+<circle r="13" fill="#c7dbdf"/>
+</g>
+<path d="M459 325Q490 270 481 205" stroke="#177570" stroke-width="5" fill="none" marker-end="url(#a)"/>
+<text x="315" y="145" class="label">OPEN  +6°</text>
+<text x="321" y="398" class="label">GRIP  −24°</text>
+<text x="48" y="368" class="small">30° of travel</text>
+<text x="48" y="395" class="small">Check both cams</text>
+<path d="M37 451H506" stroke="#9f8068" stroke-width="9"/>
+<text x="36" y="497" class="big">3   Lower gently to grip</text>
+<text x="36" y="538">Pull out the tool, then lift both keys.</text>
+<text x="36" y="569">Count all three before moving an axis.</text>
+<text x="576" y="46" class="label">TOP VIEW   /   FRONT AT BOTTOM</text>
+<text x="576" y="96" class="big">2   Seat at both rear keys</text>
+<rect x="582" y="123" width="514" height="349" rx="10" fill="#dbe7e6"/>
+<path d="M669 124V151M1009 124V151" stroke="#177570" stroke-width="22"/>
+<path d="M628 151H1050V449H628Z" fill="#fff" stroke="#678793" stroke-width="2"/>
+<path d="M653 432H1025" stroke="#678793" stroke-dasharray="6 6"/>
+<path d="M642 427V437M1036 427V437" stroke="#173644" stroke-width="13"/>
+<text x="839" y="194" text-anchor="middle" class="small">Rear datum   •   Y198</text>
+<text x="839" y="267" class="big" text-anchor="middle">297 × 210 mm</text>
+<path d="M690 393V311M988 393V311" stroke="#177570" stroke-width="5" marker-end="url(#a)"/>
+<text x="839" y="359" text-anchor="middle">Slide flat</text>
+<text x="839" y="415" text-anchor="middle" class="small">Grit shaft</text>
+<path d="M690 449V517M988 449V517" stroke="#e8a33b" stroke-width="28.4"/>
+<path d="M582 485H1096" stroke="#173644" stroke-width="7"/>
+<rect x="676" y="514" width="326" height="12" rx="3" fill="#e8a33b"/>
+<path d="M839 474V547" stroke="#177570" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M725 449V487M719 449H731M719 487H731" stroke="#173644" stroke-width="2"/>
+<text x="736" y="474" class="small">28 mm</text>
+<text x="839" y="570" text-anchor="middle">Centre notch on the front seam</text>
+</svg>

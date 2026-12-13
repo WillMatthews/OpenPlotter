@@ -1,0 +1,6 @@
+part,colour,width_mm,height_mm,stock_mm,internal_cuts,length_mm
+front,ink,408.0,94.0,4,17,2368.3
+back,bone,408.0,108.0,4,0,1032.0
+roof,bone,408.0,95.4,4,38,4669.7
+sideL,bone,124.0,250.0,5,6,897.5
+sideR,bone,124.0,250.0,5,5,788.7

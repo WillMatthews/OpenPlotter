@@ -1,5 +1,7 @@
 # Buying for one hand-fed A4 plotter
 
+The Rail estimate covers the basic bench build. For closed-front loading add [release hardware](../../cad/hand_lever/) at £6–10 plus print changes and delivery. [Cut panels](../../cad/panels/rail350/) and the [smoked screen](../../cad/visor/) need separate quotes. These extras and unresolved lines may take the build over £300.
+
 **Start with the grip test.** For a first full build I would use **Rail**. The 350 mm guide, switch, pen lift, cable return and cover have one matching print set. Lean saves on parts but requires more fitting and electrical work. Neither has passed a physical endurance test.
 
 [![Two-column hand-feed parts and compatibility checklist](card.svg)](card.pdf)
