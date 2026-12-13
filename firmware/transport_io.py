@@ -87,6 +87,6 @@ POCKET_GPIO = {pin: name for pin, name in GPIO.items() if pin not in (10, 11)}
 POCKET_GPIO[10] = "seat"
 POCKET_EXPANDER = (
     EXPANDER[:5]
-    + ("pocket_fitted", "stack_clear", "stop_ok", None, None)
+    + ("pocket_fitted", "stack_clear", "stop_ok", "cam_left_locked", "cam_right_locked")
     + EXPANDER[10:]
 )

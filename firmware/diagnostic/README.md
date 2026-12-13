@@ -64,7 +64,7 @@ Core 1 samples on absolute slots. Core 0 reports roughly ten snapshots per secon
 | GP13–15 | ENABLE must stay low. Bridge nFAULT A/B are nominally high when healthy. With J3 absent these do not establish bridge health. |
 | J17, J18, J19, J20, J15, J21, J22 | GP16, 17, 18, 19, 22, 27, 28 respectively. Left, right, exit beam, drop, index, pad and transfer presence are active low. Both registration inputs use one GPIO snapshot. |
 | TCA9535 P0 | `frame.contacts` bits 0–7 are stock J16, transfer up/down J8, exit up/down J9, pocket fitted and stack clear J10, stop closed J14. A set bit means grounded. |
-| TCA9535 P1 | Bits 10–13 are left grit up/down J12 and right grit up/down J13. J11 and unused inputs are masked. |
+| TCA9535 P1 | Bits 8 and 9 are independent left and right cam locks at J11 in the pocket trial. Bits 10–13 are left grit up/down J12 and right grit up/down J13. Bits 14–15 are masked. |
 
 `gpio` preserves physical levels at their GP bit positions. `changed` and `contacts_changed` mark observed transitions since the previous queued report. Shorter-than-scan pulses can disappear. `us` timestamps the direct inputs and `age_us` measures time until USB reporting starts. Each `heads` triplet is status, raw angle and completion offset in µs from `start_us`. The viewer shows status/raw/signed count instead. `contacts_us` uses the same origin. `scan_us` covers acquisition, `late_us` is start lateness, `max_us` is worst scan duration and `max_gap_us` is the longest gap between reads of the same head or contact pair. Times are firmware observations including transfer overhead.
 

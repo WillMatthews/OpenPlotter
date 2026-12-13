@@ -22,6 +22,8 @@ CONTACTS = {
     5: "pocket",
     6: "stack_clear",
     7: "stop_closed",
+    8: "cam_L_locked",
+    9: "cam_R_locked",
     10: "grit_L_up",
     11: "grit_L_down",
     12: "grit_R_up",

@@ -194,9 +194,9 @@ static void sensors_test(void) {
     assert(d.fault == (MAGNET | INVALID_RAW) && d.axis_errors == 15);
     assert(d.fresh && !d.tracking && !d.halted && d.scan_us > 2000);
     m = initial();
-    m.contacts = 0xc360; // ignored bits plus fitted and stack clear, stop open
+    m.contacts = 0xc360; // ignored bits plus both cam locks, fitted and stack clear, stop open
     run(&d, &m, STATIC_US * 2);
-    assert(d.fault == STOP_OPEN && d.contacts == 0x60 && d.ever_axes == 15);
+    assert(d.fault == STOP_OPEN && d.contacts == 0x360 && d.ever_axes == 15);
     m.contacts = 0x80;
     run(&d, &m, STATIC_US * 3);
     assert(!d.fault && d.bad_scans == 2 && d.tracking);

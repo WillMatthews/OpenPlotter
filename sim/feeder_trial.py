@@ -78,6 +78,10 @@ class Bench:
                     "wings": ("left", "right"),
                 }.get(name, (name,))
                 for stem in stems:
+                    if name == "grit" and unit.pocket:
+                        f["cam_" + stem.removeprefix("grit_") + "_locked"] = (
+                            target == "up"
+                        )
                     for end in (
                         ("open", "closed") if name == "wings" else ("up", "down")
                     ):

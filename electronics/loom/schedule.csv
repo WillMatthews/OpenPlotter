@@ -18,7 +18,7 @@ SEAT,trial,B,J7,XHP-4,seat pulse adapter,,,GND / V3V3 / SEAT_DT / SEAT_CLK,26-da
 LIFT-R,fit,B,J8,XHP-3,lift r,,,GND / R_UP / R_DOWN,26-contact,measure
 LIFT-E,fit,B,J9,XHP-3,lift e,,,GND / E_UP / E_DOWN,26-contact,measure
 POCKET,fit,B,J10,XHP-3,pocket,,,GND / LEFT_OP / LEFT_CL,26-contact,measure
-OPEN-B.11,open,B,J11,XHP-3,wing only,,,GND / RIGHT_OP / RIGHT_CL,none,none
+CAMS,fit,B,J11,XHP-3,cams,,,GND / RIGHT_OP / RIGHT_CL,26-contact,measure
 GRIT-L,fit,B,J12,XHP-3,grit l,,,GND / GL_UP / GL_DOWN,26-contact,measure
 GRIT-R,fit,B,J13,XHP-3,grit r,,,GND / GR_UP / GR_DOWN,26-contact,measure
 STOP,fit,B,J14,XHP-2,isolated stop status,,,GND / STOP_OK,26-contact,measure

@@ -68,6 +68,11 @@ def simulate(inject=None, drop=230, durations=None):
             for name in ("grit_left", "grit_right") if axis == "grit" else (axis,):
                 rig.frame[name + "_up"] = up
                 rig.frame[name + "_down"] = down
+                if axis == "grit":
+                    # Simulate a separate contact on each keyed cam.
+                    rig.frame[name.replace("grit_", "cam_") + "_locked"] = (
+                        30 * frac >= 28.5
+                    )
         rig.frame["index"] = picker(rig.frame["picker_count"] * 360 / 4096)
         if rig.unit.state == "raise_exit" or rig.unit.state in (
             "fall",

@@ -46,6 +46,9 @@ LIFT-E,LIFT-E-3,B.J9,3,E_DOWN,lift e,down,,26-contact
 POCKET,POCKET-1,B.J10,1,GND,pocket,common,,26-contact
 POCKET,POCKET-2,B.J10,2,LEFT_OP,pocket,fitted,,26-contact
 POCKET,POCKET-3,B.J10,3,LEFT_CL,pocket,stack-clear,,26-contact
+CAMS,CAMS-1,B.J11,1,GND,cams,common,,26-contact
+CAMS,CAMS-2,B.J11,2,RIGHT_OP,cams,left-lock,,26-contact
+CAMS,CAMS-3,B.J11,3,RIGHT_CL,cams,right-lock,,26-contact
 GRIT-L,GRIT-L-1,B.J12,1,GND,grit l,common,,26-contact
 GRIT-L,GRIT-L-2,B.J12,2,GL_UP,grit l,up,,26-contact
 GRIT-L,GRIT-L-3,B.J12,3,GL_DOWN,grit l,down,,26-contact

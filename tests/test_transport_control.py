@@ -366,13 +366,59 @@ class Pocket(unittest.TestCase):
         self.assertNotIn(11, POCKET_GPIO)
         with self.assertRaises(ValueError):
             Bench(receiver="automatic")
-        for k in ("pocket_fitted", "stack_clear", "seat"):
+        for k in (
+            "pocket_fitted",
+            "stack_clear",
+            "seat",
+            "cam_left_locked",
+            "cam_right_locked",
+        ):
             with self.subTest(missing=k):
                 b = Bench(receiver="pocket")
                 del b.frame[k]
                 b.scan()
                 self.assertEqual(b.unit.state, "held")
                 self.assertEqual(b.unit.intents(), {})
+
+    def test_cam_feedback(self):
+        from firmware.transport_io import POCKET_EXPANDER
+
+        self.assertEqual(POCKET_EXPANDER[8:10], ("cam_left_locked", "cam_right_locked"))
+        for name in POCKET_EXPANDER[8:10]:
+            for stage in ("load_release", "release"):
+                b = self.stage(stage)
+
+                def missing(rig, beat, reply, key=name):
+                    rig.frame[key] = False
+                    return beat, reply
+
+                while b.unit.active and b.unit.state == stage:
+                    b.scan(missing)
+                self.assertEqual(b.unit.fault, stage + ": timeout")
+                self.assertFalse(b.unit.intents())
+            for stage in (
+                "unindex",
+                "transfer",
+                "register",
+                "outfeed",
+                "runout",
+                "raise_exit",
+                "settle",
+                "plot",
+            ):
+                b = self.stage(stage)
+
+                def loss(rig, beat, reply, key=name, level=stage == "plot"):
+                    rig.frame[key] = level
+                    return beat, reply
+
+                b.scan(loss)
+                self.assertEqual(b.unit.state, "held", stage)
+                self.assertFalse(b.unit.intents())
+            b = self.stage("load_release")
+            b.frame[name] = True
+            b.scan()
+            self.assertIn("cam without raised arm", b.unit.fault)
 
     def test_fresh_receiver_before_start_and_during_plot(self):
         for key in ("pocket_fitted", "stack_clear", "drop", "seat"):

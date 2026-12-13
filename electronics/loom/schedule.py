@@ -199,11 +199,12 @@ states(
         (8, "LIFT-R", "R_UP R_DOWN", "up down"),
         (9, "LIFT-E", "E_UP E_DOWN", "up down"),
         (10, "POCKET", "LEFT_OP LEFT_CL", "fitted stack-clear"),
+        (11, "CAMS", "RIGHT_OP RIGHT_CL", "left-lock right-lock"),
         (12, "GRIT-L", "GL_UP GL_DOWN", "up down"),
         (13, "GRIT-R", "GR_UP GR_DOWN", "up down"),
     ],
 )
-unused("B.11", X3, "GND RIGHT_OP RIGHT_CL", "wing only")
+
 cable(
     "STOP",
     "B.14",
@@ -471,7 +472,7 @@ def build():
         ["USB-B", "host", "Pico WH Micro-B", "USB data + power", "measure"],
         ["USB-A", "host", "UART adapter", "USB service", "measure"],
     ]
-    if (len(bundles), len(wires), len(extras)) != (48, 117, 15):
+    if (len(bundles), len(wires), len(extras)) != (48, 120, 17):
         raise ValueError("review schedule counts and update loom card")
     return {"schedule.csv": bundles, "wires.csv": wires, "breakouts.csv": extras}
 

@@ -33,8 +33,8 @@ text{font:17px 'DejaVu Sans',sans-serif;fill:#17364a}
 <rect x="189" y="440" width="137" height="47" rx="6" fill="#fce6c7"/>
 <text class="id" x="60" y="470">1 B2   2 B1</text>
 <text class="id" x="205" y="470">3 A1   4 A2</text>
-<text class="id" x="380" y="188">J1/2<tspan x="380" dy="25">J3</tspan><tspan x="380" dy="25">J5</tspan><tspan x="380" dy="25">J6</tspan><tspan x="380" dy="25">J7</tspan><tspan x="380" dy="25">J8/9</tspan><tspan x="380" dy="25">J10</tspan><tspan x="380" dy="25">J12/13</tspan><tspan x="380" dy="25">J14/15</tspan><tspan x="380" dy="25">J16–25</tspan><tspan x="380" dy="25">J26–29</tspan><tspan x="380" dy="25">J30/31</tspan><tspan x="380" dy="25">J34</tspan></text>
-<text x="461" y="188">Pico WH · USB<tspan x="461" dy="25">5.1 V actuators</tspan><tspan x="461" dy="25">C.J1   Trunk · SH4</tspan><tspan x="461" dy="25">7R   Optical density</tspan><tspan x="461" dy="25">Seat pulse · pin 4 vacant</tspan><tspan x="461" dy="25">Transfer / exit limits</tspan><tspan x="461" dy="25">Fitted / stack clear</tspan><tspan x="461" dy="25">Grit limits · left / right</tspan><tspan x="461" dy="25">Stop status / index</tspan><tspan x="461" dy="25">Optics · see right</tspan><tspan x="461" dy="25">DC · encoder order</tspan><tspan x="461" dy="25">Lift servos · transfer / exit</tspan><tspan x="461" dy="25">Grip · pin 2 vacant</tspan></text>
+<text class="id" x="380" y="188">J1/2<tspan x="380" dy="25">J3</tspan><tspan x="380" dy="25">J5</tspan><tspan x="380" dy="25">J6</tspan><tspan x="380" dy="25">J7</tspan><tspan x="380" dy="25">J8/9</tspan><tspan x="380" dy="25">J10/11</tspan><tspan x="380" dy="25">J12/13</tspan><tspan x="380" dy="25">J14/15</tspan><tspan x="380" dy="25">J16–25</tspan><tspan x="380" dy="25">J26–29</tspan><tspan x="380" dy="25">J30/31</tspan><tspan x="380" dy="25">J34</tspan></text>
+<text x="461" y="188">Pico WH · USB<tspan x="461" dy="25">5.1 V actuators</tspan><tspan x="461" dy="25">C.J1   Trunk · SH4</tspan><tspan x="461" dy="25">7R   Optical density</tspan><tspan x="461" dy="25">Seat pulse · pin 4 vacant</tspan><tspan x="461" dy="25">Transfer / exit limits</tspan><tspan x="461" dy="25">Pocket / cam locks</tspan><tspan x="461" dy="25">Grit limits · left / right</tspan><tspan x="461" dy="25">Stop status / index</tspan><tspan x="461" dy="25">Optics · see right</tspan><tspan x="461" dy="25">DC · encoder order</tspan><tspan x="461" dy="25">Lift servos · transfer / exit</tspan><tspan x="461" dy="25">Grip · pin 2 vacant</tspan></text>
 <text class="id" x="762" y="188">J1</text>
 <text x="810" y="188">GND   3V3   SDA   SCL</text>
 <path d="M772 200v100h23m-23 -25h23m-23 -25h23m-23 -25h23" fill="none" stroke="#159197" stroke-width="3"/>
@@ -46,7 +46,7 @@ text{font:17px 'DejaVu Sans',sans-serif;fill:#17364a}
 <text class="small" x="762" y="488">In ascending connector order</text>
 <rect x="24" y="531" width="1032" height="186" rx="10" fill="#17364a"/>
 <text class="tag gold" x="44" y="566">SAME SHELL   /   CHECK BOTH ENDS</text>
-<text class="tag white" x="1036" y="566" text-anchor="end">LEAVE B.J4, J11, J32, J33 OPEN</text>
+<text class="tag white" x="1036" y="566" text-anchor="end">LEAVE B.J4, J32, J33 OPEN</text>
 <path d="M44 581h992M520 597v98" stroke="#527082"/>
 <text class="white" x="44" y="612">XH2   Switch<tspan x="44" dy="34">XH2   Emitter</tspan><tspan x="44" dy="34">XH2   DC motor</tspan></text>
 <text class="white" x="238" y="612">1   GND<tspan x="238" dy="34">1   GND</tspan><tspan x="238" dy="34">1   OUT A</tspan></text>

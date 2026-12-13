@@ -133,8 +133,8 @@ static bool read_frame(Scan *s) {
         return false;
     interval(d, d->contact_at, s->now);
     d->contact_at = s->now;
-    // Pocket wiring. Ignore unused J11 and floating P1.6/P1.7.
-    d->contacts = (uint16_t)~(buf[0] | (buf[1] << 8)) & 0x3cff;
+    // Pocket wiring. Ignore floating P1.6/P1.7.
+    d->contacts = (uint16_t)~(buf[0] | (buf[1] << 8)) & 0x3fff;
     if (!(d->contacts & 0x80))
         d->fault |= STOP_OPEN;
     if ((d->contacts & (d->contacts >> 1)) & 0x140a)

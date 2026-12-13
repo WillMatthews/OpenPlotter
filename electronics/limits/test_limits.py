@@ -86,11 +86,23 @@ class Limits(unittest.TestCase):
     def test_slow_grip_false_permissive(self):
         # This is a counterexample to unattended operation. The controller
         # can pass with the arms up before either cam has passed its peak.
-        result = simulate(durations={"grit": 1600})
+        def copy_arm_contacts(rig):
+            for side in ("left", "right"):
+                rig.frame["cam_" + side + "_locked"] = rig.frame["grit_" + side + "_up"]
+
+        # Recreate the old information content by duplicating the arm contacts.
+        result = simulate(inject=copy_arm_contacts, durations={"grit": 1600})
         edges = {state: t for t, state in result.transitions}
         cam = 30 * (edges["unindex"] - edges["load_release"] - 2) / 1600
         self.assertTrue(switches("grit", cam / 30)[0])
         self.assertFalse(f.release.release_state(cam, cam)["clearance_screen"])
+        self.assertEqual(result.unit.completed, 1)
+
+    def test_slow_cams(self):
+        result = simulate(durations={"grit": 1600})
+        edges = {state: t for t, state in result.transitions}
+        for start, end in (("load_release", "unindex"), ("release", "outfeed")):
+            self.assertGreaterEqual(edges[end] - edges[start], 1524)
         self.assertEqual(result.unit.completed, 1)
 
     def test_actuators(self):

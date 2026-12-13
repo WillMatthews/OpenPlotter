@@ -28,7 +28,7 @@ All pin numbers refer to PCB pads viewed from the component side. Use the pin 1 
 | J7 | Pocket seat adapter only. 1 ground, 2 3.3 V, 3 data to GP10, 4 clock from GP11 via 1 kΩ. A pulse-only adapter can leave pin 4 open. |
 | J8, J9 | Relay lift, exit lift. 1 ground, 2 up, 3 down. |
 | J10 | Pocket mode uses 1 ground, 2 pocket fitted, 3 stack clear. Wing mode uses 1 ground, 2 left open, 3 left closed. |
-| J11 | Right wing only. 1 ground, 2 open, 3 closed. Leave empty for the pocket. |
+| J11 | Pocket uses 1 ground, 2 left cam locked, 3 right cam locked. Wing variant only uses 2 and 3 for right open and closed. See [position contacts](../limits/). |
 | J12, J13 | Left and right grit arms. 1 ground, 2 up, 3 down. |
 | J14, J15 | External stop-chain healthy indication, picker index. 1 ground, 2 contact. J14 reports status only. |
 | J16–J22 | Stock, left registration, right registration, exit, drop, pad and relay presence respectively. 1 ground, 2 3.3 V, 3 open-drain signal. |

@@ -50,6 +50,8 @@ POCKET_SWITCHES = tuple(k for k in SWITCHES if k not in WING_CONTACTS) + (
     "pocket_fitted",
     "stack_clear",
     "seat",
+    "cam_left_locked",
+    "cam_right_locked",
 )
 POCKET_HIGH = tuple(k for k in BASE_HIGH if k not in WING_CONTACTS) + (
     "pocket_fitted",
@@ -243,6 +245,14 @@ class Transport:
 
     def _stable(self, key, value=True):
         return self.raw.get(key) == value and self.last - self.changed[key] >= DEBOUNCE
+
+    def _grit_ready(self, lifted):
+        for side in ("left", "right"):
+            if not self._stable("grit_" + side + ("_up" if lifted else "_down")):
+                return False
+            if self.pocket and not self._stable("cam_" + side + "_locked", lifted):
+                return False
+        return True
 
     def _base(self):
         return self._stable("thickness", 0) and all(
@@ -438,6 +448,17 @@ class Transport:
         ):
             return "exit position"
         for side in ("left", "right"):
+            if self.pocket:
+                locked = self.raw["cam_" + side + "_locked"]
+                if locked and not self.raw["grit_" + side + "_up"]:
+                    return side + " cam without raised arm"
+                if s not in (
+                    "release",
+                    "load_release",
+                    "grip",
+                    "load_grip",
+                ) and locked != (s in GRIT_UP):
+                    return side + " cam position"
             if (
                 s not in ("release", "grip", "load_release", "load_grip")
                 and not self.raw["grit_" + side + ("_up" if s in GRIT_UP else "_down")]
@@ -569,7 +590,7 @@ class Transport:
                 "load_release",
                 "pocket_fitted_stack_clear" if self.pocket else "supports_closed",
             )
-        elif s == "load_release" and on("grit_left_up") and on("grit_right_up"):
+        elif s == "load_release" and self._grit_ready(True):
             self.pick_count = self.counts["picker_count"]
             enter("unindex")
         elif s == "unindex" and on("index", False):
@@ -621,7 +642,7 @@ class Transport:
                 >= REGISTER * self.scale
             ):
                 enter("load_grip")
-        elif s == "load_grip" and on("grit_left_down") and on("grit_right_down"):
+        elif s == "load_grip" and self._grit_ready(False):
             enter("raise_relay")
         elif s == "raise_relay" and on("relay_up"):
             enter("datum")
@@ -648,7 +669,7 @@ class Transport:
                 enter("lower_exit", "exit_occupied")
         elif s == "lower_exit" and on("exit_down"):
             enter("release")
-        elif s == "release" and on("grit_left_up") and on("grit_right_up"):
+        elif s == "release" and self._grit_ready(True):
             enter("outfeed")
         elif s == "outfeed" and on("exit_beam", False):
             self.runout_count = self.counts["exit_count"]
@@ -690,7 +711,7 @@ class Transport:
             enter("close", "stack_settled")
         elif s == "close" and on("left_closed") and on("right_closed"):
             enter("grip")
-        elif s == "grip" and on("grit_left_down") and on("grit_right_down"):
+        elif s == "grip" and self._grit_ready(False):
             enter("repark")
         elif s == "repark" and reply:
             if not self._base():
