@@ -14,7 +14,7 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 
 [Hand-feed assembly and base templates](cad/manual/) · [Full-width panel DXFs](cad/panels/) · [3MF print packs and bed maps](cad/printset/) · [Assembly drawings · 1–10](docs/assembly.pdf) · [Assisted assembly · 11–16](docs/assisted.pdf) · [Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
 
-[Interactive batch replay](docs/simulation.md) · [Sample plot](examples/landfall.svg) · [Native FluidNC tests](docs/firmware-sim.md) · [Compare receivers](https://github.com/WillMatthews/OpenPlotter/issues/6)
+[Ink registration magnifier](sim/ink_view/) · [Interactive batch replay](docs/simulation.md) · [Sample plot](examples/landfall.svg) · [Native FluidNC tests](docs/firmware-sim.md) · [Compare receivers](https://github.com/WillMatthews/OpenPlotter/issues/6)
 
 ## Choose the hardware
 

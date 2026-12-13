@@ -1,5 +1,7 @@
 # What moves the ink?
 
+[Inspect two colours on the same sheet with the interactive ink viewer](../sim/ink_view/)
+
 ![Linked paper drive and close-up of the pinch and grit wheel](hardware/grit.jpg)
 
 **Match the loaded roller travel first, then test for drift.** Simulating the [calibration sheet](calibration.md) exposed two faults a single scale rectangle misses. A loose carriage can draw a rectangle of the right size but shift the next pass. A very small net feed bias can pass both tests and still move the sheet off its datum over many reversals.

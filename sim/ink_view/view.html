@@ -1,0 +1,123 @@
+<!doctype html><html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>OpenPlotter / Ink registration</title>
+<style>
+*{box-sizing:border-box}body{background:#f3f1eb;color:#162f40;font:16px/1.45 system-ui,sans-serif;margin:0;padding:20px 4%;max-width:1450px;margin:auto}
+header,nav,.pair,.bar{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header{padding-bottom:13px;border-bottom:1px solid #b9c5c7}header b{font-size:20px;border-left:9px solid #ed6721;padding-left:13px}
+small,summary{font-size:12px;font-weight:700;letter-spacing:.06em}
+h1{font-size:clamp(24px,3.5vw,42px);margin:13px 0;letter-spacing:-.04em}
+h2{font-size:18px;margin:0}p{margin:6px 0 12px}
+nav{justify-content:flex-start;gap:6px;margin-bottom:16px}button,select{font:inherit;font-weight:600;border:1px solid #b7c6c8;background:white;color:#254454;border-radius:7px;padding:7px 12px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:white;background:#173a4b}button:disabled{opacity:.4;pointer-events:none}
+section{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px}
+article{background:white;padding:15px 18px;border-radius:12px;min-width:0}
+canvas{width:100%;display:block;touch-action:pan-y}#page{cursor:crosshair}
+#meter{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:15px 0}
+#meter div{border-top:3px solid #127e72;padding:8px 10px;background:#e5eee8;border-radius:4px}
+#meter b{font-size:23px;font-variant-numeric:tabular-nums;display:block}
+#lens{margin-top:8px}#where,#detail,.legend,footer{font-size:14px}#where{color:#126e65;font-weight:bold}
+#timeline{flex:1;min-width:110px;accent-color:#186e65}#time{font-variant-numeric:tabular-nums;font-size:14px;min-width:115px}
+.bar{margin-top:12px}#notice{border-left:5px solid #d74f23;padding:12px;background:#fff5e5;margin:10px 0}
+.legend{margin-top:4px}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 6px 0 4px}
+details{padding:12px 0}summary{cursor:pointer}#params{white-space:pre-wrap;font-size:13px}
+@media(max-width:770px){body{padding:10px 3%}section{grid-template-columns:1fr}#meter{grid-template-columns:repeat(2,1fr)}#meter b{font-size:20px}button,select{font-size:14px;padding:6px 9px}article{padding:12px}header small{font-size:10px}}
+</style>
+<header><b>OpenPlotter</b><small>SIMULATION &nbsp; / &nbsp; A4 &nbsp; / &nbsp; ONE SHEET</small></header>
+<h1>Where does the ink land?</h1>
+<nav aria-label="Mechanical scenario"></nav>
+<div id="notice" hidden>Grip demand exceeds the modelled traction. The path below assumes rolling without slip, so this result cannot predict where the ink lands.</div>
+<section>
+<article>
+<div class="pair"><h2>Sheet overview</h2><small>SELECT A STROKE TO INSPECT</small></div>
+<canvas id="page" width="1188" height="840" aria-label="A4 landscape drawing with highlighted point"></canvas>
+<div class="bar"><button id="peak">Largest offset</button><button id="miss">First gap</button><span id="time"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous drawing sample">−</button><input type="range" id="timeline" min="1" step="1" aria-label="Motion sample"><button id="next" aria-label="Next drawing sample">+</button></div>
+</article>
+<article>
+<div class="pair"><h2>Contact detail</h2><select id="span" aria-label="Magnifier width"><option value="1">1 mm</option><option selected value="2">2 mm</option><option value="10">10 mm</option><option value="40">40 mm</option></select></div>
+<canvas width="850" height="710" id="lens" aria-label="Enlarged simulated pen centre lines"></canvas>
+<div id="where"></div><div id="detail"></div><div id="legend" class="legend"></div>
+</article>
+</section>
+<div id="meter"></div>
+<p id="description"></p>
+<details><summary>MODEL PARAMETERS AND LAST POSITION FOR EACH PEN</summary><pre id="params"></pre></details>
+<footer>Each pen runs in order without resetting the sheet. The magnifier shows all passes. The cross marks the requested point and the ring marks the modelled tip. Values track centre lines, excluding ink width, hand movement and drying. This is an offline calculation. Check the real machine with independent targets.</footer>
+<script>
+const d=__DATA__,n=d.n,$=id=>document.getElementById(id);
+const names={reference:'Step rounding',trial:'Trial build',mismatch:'Unequal wheels',loose:'Play and drift',slow_lift:'Slow pen lift',weak_grip:'Weak grip'};
+const notes={reference:'Only step rounding affects the nominal sheet path. This is a lower bound under the input assumptions.',trial:'Small diameter differences, eccentricity and backlash affect stroke placement. Compare absolute error with repeat error.',mismatch:'The wheels differ by 0.04 mm in diameter. Similar errors can recur on each pen pass, so close agreement between colours can hide distortion.',loose:'Clearance shifts lines on reversals. Here the sheet also accumulates 50 parts per million of feed bias with distance travelled.',slow_lift:'The servo follows late. A dashed red gap is requested ink without contact. A solid red tail is unexpected contact during travel.',weak_grip:'Low friction and low clamp load leave too little traction. The simulation flags overload without guessing the slip distance.'};
+function read(s,count){
+ const b=Uint8Array.from(atob(s),x=>x.charCodeAt(0)),v=new DataView(b.buffer);
+ if(b.length!==4*count*n)throw Error('incomplete sample series');
+ return Array.from({length:count},(_,j)=>Float32Array.from({length:n},(_,i)=>v.getFloat32((j*n+i)*4,true)));
+}
+const [t,x,y,draw,layer]=read(d.base,5);
+let mode,dx,dy,skew,contact,i;
+const scale=$('timeline');scale.max=n-1;
+function ink(k){return d.colors[layer[k]]}
+function plot(id,cx,cy,width,overview){
+ const canvas=$(id),g=canvas.getContext('2d'),w=canvas.width,h=canvas.height,r=w/width;
+ const u=X=>w/2+(X-cx)*r,v=Y=>h/2-(Y-cy)*r;
+ g.fillStyle=overview?'#fcfbf7':'#f8f9f8';g.fillRect(0,0,w,h);
+ g.strokeStyle='#d2dedc';g.lineWidth=1;
+ if(overview){g.setLineDash([9,7]);g.strokeRect(u(0),v(195),260*r,195*r);g.setLineDash([])}
+ else for(let a=-5;a<=5;a++){g.beginPath();g.moveTo(w/2+w*a/10,0);g.lineTo(w/2+w*a/10,h);g.moveTo(0,h/2+w*a/10);g.lineTo(w,h/2+w*a/10);g.stroke()}
+ function stroke(actual){
+  let pen='',last=-1;
+  g.beginPath();
+  for(let j=1;j<n;j++){
+   if(!(actual?contact[j]:draw[j]))continue;
+   const wanted=!!draw[j], px=k=>u(x[k]+(actual?dx[k]:0)),py=k=>v(y[k]+(actual?dy[k]:0));
+   const a=px(j-1),b=py(j-1),c=px(j),e=py(j);
+   if(Math.max(a,c)<-10||Math.min(a,c)>w+10||Math.max(b,e)<-10||Math.min(b,e)>h+10)continue;
+   const color=actual?(wanted?ink(j):'#d4331b'):(contact[j]?'#7e8994':'#d4331b');
+   if(pen!==color){g.stroke();g.beginPath();g.strokeStyle=pen=color;last=-1}
+   if(last!==j-1)g.moveTo(a,b);g.lineTo(c,e);last=j;
+  }g.stroke();
+ }
+ g.globalAlpha=.83;g.lineWidth=overview?2.6:3.6;g.setLineDash([8,6]);stroke(false);
+ g.setLineDash([]);g.lineWidth=overview?2.5:5;stroke(true);g.globalAlpha=1;
+ const a=u(x[i]),b=v(y[i]);g.strokeStyle='#162f40';g.lineWidth=3;g.beginPath();g.moveTo(a-15,b);g.lineTo(a+15,b);g.moveTo(a,b-15);g.lineTo(a,b+15);g.stroke();
+ g.beginPath();g.arc(u(x[i]+dx[i]),v(y[i]+dy[i]),overview?20:10,0,Math.PI*2);g.strokeStyle='#172d3d';g.lineWidth=overview?4:3;g.stroke();
+ if(!overview){g.fillStyle='#173a4b';g.font='bold 22px system-ui';g.fillText(width/10+' mm per square',16,32)}
+}
+function inspect(j){
+ i=Math.min(n-1,Math.max(1,j));scale.value=i;
+ plot('page',130,100.5,297,true);plot('lens',x[i],y[i],Number($('span').value),false);
+ $('time').textContent=t[i].toFixed(2)+' / '+t[n-1].toFixed(1)+' s';
+ const state=draw[i]?(contact[i]?'drawing':'missing ink'):(contact[i]?'contact':'lifted');
+ $('where').textContent='Pen '+(layer[i]+1)+'   ·   '+state+'   ·   X '+x[i].toFixed(2)+'   Y '+y[i].toFixed(2);
+ $('detail').textContent='Offset in mm   ΔX '+dx[i].toFixed(3)+'   ΔY '+dy[i].toFixed(3)+'   ·   R − L '+skew[i].toFixed(3);
+}
+function select(key){
+ mode=key;const c=d.cases[key],m=c.metrics;
+ [dx,dy,skew,contact]=read(c.data,4);
+ for(const btn of document.querySelectorAll('nav button'))btn.setAttribute('aria-pressed',btn.dataset.key===key);
+ $('notice').hidden=m.valid_grip;$('miss').disabled=c.firstMiss===null;
+ $('description').textContent=notes[key];
+ $('meter').replaceChildren();
+ for(const [title,v,unit] of [['PEAK XY OFFSET',m.max_error_mm,'mm'],['TWO-PASS GAP',c.repeat,'mm'],['MISSED TRAVEL',m.missed_mm,'mm'],['GRIP RESERVE',m.traction_reserve_n,'N']]){
+ const a=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');
+ s.textContent=title;b.textContent=v===null?'n/a':!m.valid_grip&&unit!=='N'?'Unreliable':v.toFixed(3)+' '+unit;a.append(s,b);$('meter').append(a)}
+ $('params').textContent='Paper offset at each return to park (mm)\n'+c.park.map((z,j)=>'Pen '+(j+1)+'     '+z.toFixed(4)).join('\n')+'\n\n'+JSON.stringify(c.settings,null,2)+'\nMaximum sample spacing '+d.dt+' s';
+ inspect(c.firstMiss??c.peak);
+}
+for(const [key,label] of Object.entries(names)){const b=document.createElement('button');b.dataset.key=key;b.textContent=label;b.onclick=()=>select(key);document.querySelector('nav').append(b)}
+$('legend').textContent='Dashed target   ';
+d.colors.forEach((col,j)=>{const mark=document.createElement('span');mark.className='dot';mark.style.background=col;$('legend').append(mark,'Pen '+(j+1)+'  ')});
+$('page').onclick=e=>{
+ const box=$('page').getBoundingClientRect();
+ const X=297*(e.clientX-box.left)/box.width-18.5,Y=207-210*(e.clientY-box.top)/box.height;
+ let best=Infinity,k=i;
+ for(let j=1;j<n;j++){if(!draw[j])continue;const r=(x[j]-X)**2+(y[j]-Y)**2;if(r<best){best=r;k=j}}
+ inspect(k);
+};
+function step(s){let k=i+s;while(k>0&&k<n&&!draw[k])k+=s;if(k>0&&k<n)inspect(k)}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('peak').onclick=()=>inspect(d.cases[mode].peak);
+$('miss').onclick=()=>inspect(d.cases[mode].firstMiss);
+$('span').onchange=()=>inspect(i);scale.oninput=()=>inspect(Number(scale.value));select('mismatch');
+</script></html>
