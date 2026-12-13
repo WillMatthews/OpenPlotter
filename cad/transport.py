@@ -388,6 +388,7 @@ def simulate(
     dry_s=15.0,
     cycles=1,
     stock=None,
+    ring_picker=False,
 ):
     """Simulate full-stroke reversals for one to ten A4 pages. Never send motion."""
     values = locals().copy()
@@ -430,6 +431,11 @@ def simulate(
         "sheets": [],
     }
     geo = result["geometry"]
+    if ring_picker:
+        from treads import fit
+
+        geo["pickup_live_mm"] = fit()["full_radius_feed_mm"]
+        geo["pickup_dead_mm"] = pi * f.TYRE_RADIUS - geo["pickup_live_mm"] / 2
     if (
         min(
             geo["sensor_shaft_gap_mm"],
@@ -463,6 +469,7 @@ def simulate(
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ring-picker", action="store_true")
     parser.add_argument("--sheets", type=int, default=10)
     parser.add_argument("--fault", choices=FAULTS)
     parser.add_argument("--fault-sheet", type=int, default=1)

@@ -41,6 +41,8 @@ def verify():
         "basket/basket": 16,
         "release/release": 62,
         "electrics/electrics": 27,
+        "auxiliary/magazine": 45,
+        "treads/tyres": 16,
         "flexure/lift_0": 11,
         "flexure/lift_4": 11,
     }
@@ -64,6 +66,8 @@ def verify():
         "basket": 6,
         "release": 16,
         "electrics": 2,
+        "auxiliary": 5,
+        "treads": 3,
         "flexure": 2,
     }.items():
         files = list((OUT / folder).glob("*.stl"))
