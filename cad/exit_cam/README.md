@@ -8,7 +8,7 @@ This trial replaces the two round eccentrics on the [assisted hanging receiver](
 
 **Try the mechanism by hand on a supported low bench.** The moving roller still needs independent support while unlocked. The flat regions cannot restrain the shaft against a knock. Keep automatic operation disabled. A position switch alone can report success with no grip on the paper.
 
-[Print the two-strip grip test](../../docs/exit-grip/README.md) to check both ends independently before trying a powered handoff.
+[Sense both ends at full lift](../../electronics/far_exit/) to catch a slipping left cam. [Print the two-strip grip test](../../docs/exit-grip/README.md) to check both ends independently before trying a powered handoff.
 
 ## Parts and assembly
 

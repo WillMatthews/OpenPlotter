@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610">
+<title>Second exit height switch on the stationary left guide</title>
+<desc>Projection of the unpressed plunger above the lowered carrier and depressed by the raised carrier. The passive end switch is in series with the original motor end on Transport J9 pin two. The down detector remains separate.</desc>
+<style>text{font:17px system-ui,sans-serif;fill:#183546}.t{font:bold 25px system-ui,sans-serif}.b{font-weight:bold}.k{font: bold 14px system-ui,sans-serif;letter-spacing:1px;fill:#176e67}.w{fill:none;stroke:#264654;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.dim{stroke:#b65020;stroke-width:1.8;fill:none}.accent{fill:#a9451e;font-weight:bold}</style>
+<defs>
+<g id="upper">
+<rect x="0" y="0" width="285" height="15" fill="#c0c9c8"/>
+<rect x="194" y="35" width="50" height="259" rx="3" fill="#e4decf"/>
+<rect x="148" y="81" width="45" height="90" rx="1" fill="#8abeb1"/>
+<rect x="45" y="81" width="102" height="20" fill="#21776b"/>
+<rect x="142" y="81" width="51" height="20" fill="#21776b"/>
+<rect x="54" y="101" width="77" height="59" rx="2" fill="#183546"/>
+<rect x="100" y="159" width="23" height="13" fill="#183546"/>
+<path d="M70 81V60 M110 81V60" stroke="#638794" stroke-width="8"/>
+<path d="M70 65Q70 51 50 51H4 M110 65Q110 39 82 39H4" fill="none" stroke="#357887" stroke-width="5"/>
+</g>
+<g id="moving">
+<path d="M78 0H141V75H78ZM22 3H78V43H22Z" fill="#507896"/>
+<path d="M141 -43H195V75H141Z" fill="#91aabb"/>
+<rect x="7" y="1" width="15" height="74" rx="2" fill="#427565"/>
+<path d="M90 30H170" stroke="#213e50" stroke-width="9"/>
+</g>
+<g id="no">
+<circle r="5" fill="#fff" stroke="#264654" stroke-width="3"/>
+<circle cx="58" r="5" fill="#fff" stroke="#264654" stroke-width="3"/>
+<path class="w" d="M4 -4L51 -23"/>
+</g>
+</defs>
+<rect width="1120" height="610" fill="#faf8ef"/>
+<text x="36" y="43" class="t">One upper contact at each end of the exit roller</text>
+<text class="k" x="36" y="78">01   LEFT END DOWN</text>
+<text class="k" x="372" y="78">02   LEFT END UP</text>
+<g transform="translate(36 94)">
+<use href="#upper"/>
+<rect x="104" y="172" width="15" height="31" fill="#db7a3d"/>
+<use href="#moving" y="251"/>
+<path class="dim" d="M47 203H100M47 251H100M56 203V251"/>
+<text class="accent" x="1" y="233">4.02</text>
+<text y="351" class="b">Plunger clear of the carrier</text>
+<text y="375">No extra down-position load</text>
+</g>
+<g transform="translate(372 94)">
+<use href="#upper"/>
+<rect x="104" y="172" width="15" height="19" fill="#db7a3d"/>
+<use href="#moving" y="191"/>
+<path class="dim" d="M211 251V191M203 199L211 191L219 199M203 251H219"/>
+<text x="227" y="227" class="accent">5.00</text>
+<text y="351" class="b">Carrier pushes the plunger</text>
+<text y="375">Nominal make at 4.77 mm rise</text>
+</g>
+<path d="M692 65V477" stroke="#c0c9c8"/>
+<text x="725" y="78" class="k">03   TRANSPORT  ·  J9</text>
+<text x="725" y="115">Normally open contacts</text>
+<g transform="translate(728 172)">
+<text y="6" class="b">2</text><text x="29" y="6">E_UP</text>
+<path d="M87 0H116M174 0H228M286 0H337V208H86M337 109H228M169 109H115" class="w"/>
+<use href="#no" x="116"/><use href="#no" x="228"/><use href="#no" x="169" y="109"/>
+<circle cx="337" cy="109" r="5" fill="#264654"/>
+<text x="120" y="31">Right</text><text x="234" y="31" class="accent">Left</text>
+<text y="115" class="b">3</text><text x="29" y="115">E_DOWN</text>
+<text x="150" y="142">Right only</text>
+<text y="215" class="b">1</text><text x="29" y="215">GND</text>
+</g>
+<text x="725" y="445" class="b">Both must close for E_UP.</text>
+<text x="725" y="469">Either open keeps it deasserted.</text>
+<path d="M36 498H1084" stroke="#c0c9c8"/>
+<rect x="36" y="523" width="17" height="17" fill="#21776b"/>
+<text x="65" y="538">Fixed bracket</text>
+<rect x="256" y="523" width="17" height="17" fill="#507896"/>
+<text x="285" y="538">Encoder carrier</text>
+<rect x="510" y="523" width="17" height="17" fill="#91aabb"/>
+<text x="539" y="538">Slide</text>
+<rect x="651" y="523" width="17" height="17" fill="#db7a3d"/>
+<text x="680" y="538">ESE-11SV1 plunger</text>
+<text x="36" y="578">Simplified projection from the front. All dimensions in mm. The contact rides on the plastic carrier, clear of the PCB.</text>
+</svg>

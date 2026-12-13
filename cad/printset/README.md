@@ -72,6 +72,8 @@ python cad/printset/cost.py --kg 20 --watt 100 --rate 0.25 --quote 15
 
 Replace both links on pocket beds 04 and 05, both cams and slides on bed 10 and the exit knob on bed 13. Keep the other parts on those beds. If using cut panels, match the same seven names in the [pocket cut manifest](pocket-cut.csv). Check the first cam before printing the large panels.
 
+[Left exit switch](../../electronics/far_exit/) · [Single bed](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/passive.zip) · [Bed map](passive.pdf). The optional 0.67 g shoe fits the revised left link. The comparison slice takes 6 min 30 s with supports. Check the locating holes after removing support.
+
 ## Optional hand-feed changes
 
 These are small addition or replacement packs. Start with the matching hand pack. The archive contains the named beds and an inventory. [Slicing results](usage-changes.csv) use the same settings as above.

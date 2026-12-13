@@ -1,0 +1,2 @@
+bed,id,installed_part,source_stl,x_mm,y_mm,width_mm,depth_mm,height_mm,solid_cm3
+passive-01-graphite.3mf,1,left_switch_shoe,../../electronics/far_exit/shoe.stl,116.500,120.825,23.000,14.350,8.020,0.511

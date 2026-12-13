@@ -94,10 +94,20 @@ def color(name):
     return "graphite"
 
 
-CHANGES = {"lean": 6, "socket": 1, "square": 4, "glazing": 8, "wire": 15, "cam": 7}
+CHANGES = {
+    "lean": 6,
+    "socket": 1,
+    "square": 4,
+    "glazing": 8,
+    "wire": 15,
+    "cam": 7,
+    "passive": 1,
+}
 
 
 def changes(kind):
+    if kind == "passive":
+        return {"left_switch_shoe": "../../electronics/far_exit/shoe"}
     if kind == "cam":
         return {
             **{

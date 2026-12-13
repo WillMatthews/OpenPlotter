@@ -2,6 +2,8 @@
 
 **Start with the two independent grit arms.** A turning lever can hide a stuck arm. Read each arm directly and check grip pressure by hand. The upper switches can close before the cams pass their locking points. A supervised operator must still check the stops. These parts are bench proposals, with no physical qualification or unattended operation.
 
+[Check both ends at full lift](../far_exit/) and [measure grip separately at each tyre](../../docs/exit-grip/). The optional second upper contact uses the tenth switch in the pack.
+
 ![Detector sections, arm targets, pickup cam and the calculated contact times](locations.svg)
 
 [Overlay STEP](limits.step) · [Installed shelf](../installed/) · [Mechanical check](fit.py) · [Position and load model](check.py) · [Fault tests](test_limits.py)

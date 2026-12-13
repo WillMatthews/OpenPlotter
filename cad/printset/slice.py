@@ -103,7 +103,7 @@ def estimate(path, exe, objects):
 
 def run(exe, workers, cut=False, changes=False):
     kinds = (
-        ("lean", "socket", "square", "glazing", "wire", "cam")
+        ("lean", "socket", "square", "glazing", "wire", "cam", "passive")
         if changes
         else ("hand", "pocket")
     )

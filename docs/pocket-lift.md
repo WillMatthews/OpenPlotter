@@ -1,6 +1,6 @@
 # Powered exit for the hanging pocket
 
-[Compare the original eccentrics with the 140° exit cams](../cad/exit_cam/) before printing the two links and slides.
+[Compare the original eccentrics with the 140° exit cams](../cad/exit_cam/) before printing the two links and slides. Check [both ends of the lift](../electronics/far_exit/) and [grip on both tyres](exit-grip/) independently.
 
 ![Powered roller lowered onto its free idler](hardware/exit.jpg)
 

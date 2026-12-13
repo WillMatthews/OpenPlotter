@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 434">
+<title>Exit monitor shoe mounting dimensions</title>
+<desc>Plan from above with front at the bottom and rear elevation with machine left to the right. Two mounting screws project into the fixed guide.</desc>
+<style>text{font:16px system-ui,sans-serif;fill:#163848}.b{font-weight:bold}.k{font:bold 14px system-ui,sans-serif;letter-spacing:1.3px;fill:#176e67}.d{stroke:#48646e;stroke-width:1.4;fill:none}.w{stroke:#c35a20;stroke-width:2;fill:none}</style>
+<rect width="1100" height="434" fill="#faf8ef"/>
+<text x="32" y="38" class="k">PLAN   /   MACHINE FRONT AT BOTTOM</text>
+<g transform="translate(93,78) scale(13,-13)">
+<path d="M8.4 -2H23.5V-6.7H17.3V-4H10.7V-6.7H8.4Z" fill="#e1d4b8"/>
+<path d="M8 -7H20V-17H8ZM11 -7V-5.5H17V-7Z" fill="#a5b6bd"/>
+<rect x="2.75" y="-17" width="5.25" height="9" fill="#557791"/>
+<path d="M7.5 0H23V-2H8.2V-6.1H7.2V-14.35H0V-5.15H4V0Z" fill="#318376" opacity=".9"/>
+<path d="M20.25 2V-6" stroke="#163848" stroke-width="1.7"/>
+<path d="M20.25 1.6V0" stroke="#163848" stroke-width="3.8"/>
+<g fill="#faf8ef">
+<circle cx="5.35" cy="-9.35" r=".575"/><circle cx="5.35" cy="-12.65" r=".575"/>
+<circle cx="2.1" cy="-9.35" r=".575"/><circle cx="2.1" cy="-12.65" r=".575"/>
+<circle cx="3.05" cy="-11" r=".65"/>
+</g>
+<circle cx="5.5" cy="-11" r=".635" fill="#f0a057"/>
+</g>
+<path class="d" d="M82 76H54V174H85M143 280L126 327H52M284 255V327H376M400 104H504"/>
+<text x="32" y="195">Shoe</text>
+<text x="52" y="351">Carrier</text>
+<text x="272" y="351">Slide</text>
+<text x="415" y="95">Y −43</text>
+<text x="415" y="127">Fixed rail</text>
+<path class="w" d="M163 221H189L217 287H439"/>
+<text x="225" y="281" class="b">Tip X−179  Y−52</text>
+<path d="M531 32V392" stroke="#becac4"/>
+<text x="565" y="38" class="k">FROM REAR   /   LOOKING TOWARDS −Y</text>
+<g transform="translate(635,125) scale(16,16)">
+<rect x="0" y="-2.175" width="15.1" height="11.3" fill="#e1d4b8"/>
+<rect x=".5" y="0" width="19" height="8.02" fill="#318376"/>
+<rect x="19.5" y="0" width="4" height="1.6" fill="#318376"/>
+<rect x="19.5" y="1.6" width="3.35" height="4.9" fill="#163848"/>
+<g fill="#faf8ef" stroke="#163848" stroke-width=".12">
+<circle cx="3.25" cy="1.77" r="1.15"/><circle cx="3.25" cy="5.87" r="1.15"/>
+</g>
+<path d="M3.25 -2.5V9.5M0 1.77H6M0 5.87H6" stroke="#163848" stroke-width=".055"/>
+</g>
+<path class="w" d="M670 153H593M670 219H593M608 153V219M602 159L608 153L614 159M602 213L608 219L614 213"/>
+<text x="561" y="191" class="b">4.10</text>
+<text x="733" y="160" fill="#faf8ef" style="fill:white">Z83.75</text>
+<text x="733" y="225" fill="#faf8ef" style="fill:white">Z79.65</text>
+<path class="d" d="M687 87V62H862"/>
+<text x="873" y="67" class="b">X−164.25</text>
+<text x="590" y="323">Ø2.3 through shoe   ·   Ø1.65 pilots in rail</text>
+<text x="590" y="350">4.3 cylindrical depth   ·   M2 × 6 from rear</text>
+<text x="32" y="405" class="b">Millimetres. Use the actual shoe to transfer centres after calibration. Do not drill from a screen or printout.</text>
+</svg>
