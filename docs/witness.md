@@ -4,6 +4,8 @@
 
 [Print the A4 targets](witness.pdf) · [Print two stands](../cad/out/witness/reference.stl) · [Stand STEP](../cad/out/witness/reference.step) · [Photo reader](../sim/witness.py)
 
+[Phone workflow with lens calibration, A4 grid and annotated examples](../sim/registration_camera/)
+
 This is an optional supervised **M1 bench test**. Use it on the open paper drive before fitting the pen bridge, magazine or lid. The two dots return with the sheet. The six other dots stay on the base. A roller can turn perfectly and still lose its grip.
 
 ## Set up
