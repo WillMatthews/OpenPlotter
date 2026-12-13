@@ -10,7 +10,7 @@ A shelf-mounted plotter for landscape A4. Two grit wheels on one shaft move the 
 
 ## Where to start
 
-**Test the wheel pair first.** The [£47.94 hand jig](docs/jig.md) uses parts that carry into the Rail build. Check the [bearing and roller fit](docs/grit-sourcing/), compare individual travel, then run [200 full-width returns](docs/measurements.md). Look at each edge separately. The [printable reversal test](host/registration/) can expose a skew that disappears in the average.
+**Test the wheel pair first.** Start with the [hand jig and calculator](docs/first-test/). Allow £47.94 for one test core or £49.24 to compare two before printing and delivery. The parts carry into the Rail build. Check the [bearing and roller fit](docs/grit-sourcing/), compare individual travel, then run [200 full-width returns](docs/measurements.md). Look at each edge separately. The [printable reversal test](host/registration/) can expose a skew that disappears in the average.
 
 [![Rail 350 hand-fed prototype with release lever and lift-off screen](cad/fitted/rail.png)](cad/fitted/)
 

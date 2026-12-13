@@ -10,7 +10,7 @@ python3.12 -m venv .sim-env
 .sim-env/bin/python checks/run.py
 ```
 
-For the most complete run, install a C compiler, Poppler's pdftoppm and KiCad 9 with Python bindings. Choose a Python interpreter able to import pcbnew and yaml for the top-level tests. Allow the sender tests to bind a local loopback socket. No controller or physical connection is needed.
+For the most complete run, install Node.js, a C compiler, Poppler's pdftoppm and KiCad 9 with Python bindings. Choose a Python interpreter able to import pcbnew and yaml for the top-level tests. Allow the sender tests to bind a local loopback socket. No controller or physical connection is needed.
 
 ```sh
 .sim-env/bin/python checks/run.py --strict --kicad-python /usr/bin/python3

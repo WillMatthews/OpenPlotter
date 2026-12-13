@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><meta charset=utf-8>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenPlotter · Compare wheels</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#193643;font:16px/1.46 system-ui,sans-serif}
+header{background:#163440;color:white;padding:18px 5%;display:flex;gap:18px;align-items:center}
+main{max-width:1000px;margin:auto;padding:20px}h1{letter-spacing:-1px;font-size:clamp(23px,4vw,34px);margin:5px 0}
+h2{font-size:17px;margin:0 0 8px}p{margin:8px 0 16px}small{color:#456161}
+section,article{padding:18px;background:white;border:1px solid #dbdfd9;border-radius:12px}
+#layout{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}label{font-size:14px;display:block;font-weight:600}
+input,button,select{font:inherit;color:inherit;background:#fff;border:1px solid #b8c6c3;padding:7px;border-radius:5px;width:100%;min-width:0}
+button{cursor:pointer;color:#12635e;font-weight:600;width:auto;padding:8px 13px}
+button:hover{background:#e7efea}button.primary{background:#12655d;color:white}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.row label{flex:1;min-width:130px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:14px;color:#3f5a5b}
+td,th{padding:3px}td:first-child{width:29px;font:13px monospace}
+input[type=number]{font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:auto;accent-color:#12655d}
+#headline{font-size:22px;font-weight:650;letter-spacing:-.6px}
+#readout{background:#e7f2ed;padding:15px;border-radius:8px;margin:16px 0}
+#readout[data-level=hold]{background:#ffead9}
+#numbers{white-space:pre-wrap;font:14px/1.8 monospace}
+#meter{background:#becfc9;height:12px;position:relative;margin:19px 0 10px;border-radius:7px}
+#meter:after{content:"";position:absolute;top:-5px;bottom:-5px;width:2px;background:#142f38;left:50%}
+#interval{position:absolute;top:0;bottom:0;min-width:2px;background:#df6427;border-radius:5px}
+.scale{display:flex;justify-content:space-between;font:12px monospace;margin-bottom:16px}
+@media(max-width:710px){#layout{grid-template-columns:1fr}main{padding:12px}article,section{padding:12px}}
+@media print{button,header{display:none}section,article{border:none;padding:6px}input,select{padding:3px}body{font-size:12px}}
+</style>
+<header><b>OpenPlotter</b> Hand jig &nbsp; / &nbsp; 01</header>
+<main>
+<h1>Do the wheels feed the same distance?</h1>
+<p>Use the same upper roller, strip stock and measured force. Enter ten positive forward distances per wheel in millimetres. Record each trial’s full travel, before reversing. Keep the two turn counts in separate records.</p>
+<div id=layout>
+<section>
+<div class=row>
+<label>Turns per trial<select id=turns><option value=1>1 · short strip</option><option value=3>3 · long strip</option></select></label>
+<label>Reading bound ± mm<input id=error type=number min=0 step=any placeholder="Unknown"></label>
+</div>
+<div class=row><label>Paper / wheel IDs<input id=stock placeholder="80 gsm · A / B"></label><label>Pull at pin, N<input type=number step=any min=0 id=pull placeholder="Measured"></label></div>
+<table><thead><tr><th>#</th><th>Left · mm</th><th>Right · mm</th></tr></thead><tbody id=rows></tbody></table>
+<div class=row><button id=example>Try synthetic data</button><button id=clear>New record</button></div>
+<small>Changing the turn count clears distances after confirmation. No measurements are sent or retained after closing the page.</small>
+</section>
+<article>
+<h2>Free differential over 180 mm</h2>
+<small>Illustrative wheel-pair budget · 0.100 mm</small>
+<div id=readout aria-live=polite>
+<div id=headline>Waiting for readings</div>
+<div id=meter><span id=interval hidden></span></div>
+<div class=scale><span>0</span><span>0.10</span><span>≥0.20 mm</span></div>
+<div id=numbers></div><div id=reason></div></div>
+<label><input id=damage type=checkbox> Dents, loose grit or a moving witness line</label>
+<p><small>Enter a bound for each measured distance, including both marks and index alignment. Repetition cannot average away a systematic error. The orange range covers reading uncertainty on the observed means only.</small></p>
+<h2>Before mounting both wheels</h2>
+<p>Compare the full spread. Investigate outliers and repeat warm. Inspect the returns on the paper sheet. A single-wheel comparison cannot qualify registration.</p>
+<label>Notes and return observations<input id=notes></label>
+<div class=row><button id=save class=primary>Save CSV</button><button id=report>Copy issue summary</button></div>
+<small id=status></small><textarea hidden id=copy rows=9 style="width:100%"></textarea>
+</article>
+</div></main>
+<script id=math>
+function compare(left,right,u){
+ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ if([left,right].some(a=>a.length!==10||a.some(x=>!Number.isFinite(x)||x<=0)))return null;
+ const l=mean(left),r=mean(right),avg=(l+r)/2,d=Math.abs(l-r);
+ if(!Number.isFinite(l+r))return null;
+ const result={l,r,estimate:180*d/avg,ls:Math.max(...left)-Math.min(...left),rs:Math.max(...right)-Math.min(...right)};
+ if(Number.isFinite(u)&&u>=0&&u<Math.min(l,r)){
+   result.lo=180*Math.max(0,d-2*u)/avg;
+   result.hi=180*(d+2*u)/avg;
+ }
+ return result;
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let demo=false,previous=1;
+for(let i=1;i<=10;i++){
+ const tr=document.createElement("tr");tr.insertCell().textContent=i;
+ for(const k of ["L","R"]){
+  const x=document.createElement("input");x.type="number";x.step="any";x.min=0;x.id=k+i;
+  x.setAttribute("aria-label",k+" trial "+i);tr.insertCell().append(x);
+ }
+ $("rows").append(tr);
+}
+const trials=side=>Array.from({length:10},(_,i)=>$(side+(i+1)).valueAsNumber);
+const fmt=x=>x.toFixed(4);
+function update(){
+ $("status").textContent=demo?"Synthetic example. Start a new record for real measurements.":"";
+ $("copy").hidden=true;
+ const result=compare(trials("L"),trials("R"),$("error").valueAsNumber);
+ const fail=$("damage").checked;
+ let title="Waiting for 20 distances",details="",numbers="";
+ $("interval").hidden=true;
+ if(result){
+  const {l,r,estimate,ls,rs,lo,hi}=result;
+  numbers="Mean  L "+fmt(l)+"  R "+fmt(r)+"\nSpan  L "+fmt(ls)+"  R "+fmt(rs)+"\nDifference "+fmt(estimate)+" mm";
+  if(hi===undefined)title="Check reading uncertainty";
+  else{
+   title=lo>.1?"Investigate mismatch":hi>.1?"Cannot resolve the budget":"Within the mean budget";
+   details=fmt(lo)+" to "+fmt(hi)+" mm";
+   $("interval").hidden=false;
+   const start=Math.min(99,lo*500);
+   $("interval").style.left=start+"%";
+   $("interval").style.width=Math.max(0,Math.min(100,hi*500)-start)+"%";
+   if(hi>.1&&fmt(hi)==="0.1000")details+=" (above at full precision)";
+  }
+ }
+ if(fail)title="Stop and inspect the wheel";
+ $("headline").textContent=(demo?"Example · ":"")+title;
+ $("readout").dataset.level=fail||!result||!(result.hi<=.1)?"hold":"ok";
+ $("numbers").textContent=numbers;$("reason").textContent=details;
+}
+function clear(){
+ for(const x of document.querySelectorAll("input")){x.value="";x.checked=false}
+ demo=false;update();
+}
+const populated=()=>[...document.querySelectorAll("input")].some(x=>x.type==="checkbox"?x.checked:x.value);
+function replace(){return !populated()||confirm("Discard this record? Save a CSV first if needed.")}
+$("clear").onclick=()=>{if(replace())clear()};
+$("example").onclick=()=>{
+ if(!replace())return;
+ clear();demo=true;$("turns").value=previous=3;$("error").value=.01;
+ for(let i=1;i<=10;i++){let e=(i%3-1)*.01;$("L"+i).value=(156.45+e).toFixed(2);$("R"+i).value=(156.53-e).toFixed(2)}
+ update();
+};
+$("turns").onchange=()=>{if(!replace())$("turns").value=previous;else{previous=+$("turns").value;clear()}};
+document.querySelector("main").addEventListener("input",update);
+function summary(){
+ return [$("headline").textContent,"Turns "+$("turns").value,"IDs "+$("stock").value,"Pin pull N "+($("pull").value||"unknown"),"Reading bound mm "+($("error").value||"unknown"),$("numbers").textContent,$("reason").textContent,"Damage or movement "+$("damage").checked,$("notes").value].join("\n")
+}
+$("report").onclick=async()=>{
+ try{await navigator.clipboard.writeText(summary());$("status").textContent="Summary copied. Nothing posted."}
+ catch{$("copy").value=summary();$("copy").hidden=false;$("copy").select()}
+};
+$("save").onclick=()=>{
+ const cells=[["source","trial","turns","L_mm","R_mm","bound_mm","pin_pull_N","paper_wheels","damage","notes"]];
+ for(let i=1;i<=10;i++)cells.push([demo?"synthetic":"manual",i,$("turns").value,$("L"+i).value,$("R"+i).value,$("error").value,$("pull").value,$("stock").value,$("damage").checked,$("notes").value]);
+ const quote=v=>{let s=String(v);if(/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([cells.map(row=>row.map(quote).join(",")).join("\r\n")],{type:"text/csv"}));
+ a.download=demo?"synthetic-wheels.csv":"wheel-trials.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+};
+update();
+</script></html>

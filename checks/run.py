@@ -19,6 +19,7 @@ DISCOVER = (
     "docs/paper-encoder",
     "docs/paper-climate",
     "docs/hand-order",
+    "docs/first-test",
     "docs/exit-grip",
     "cad",
     "cad/pen_wire",

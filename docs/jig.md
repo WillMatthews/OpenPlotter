@@ -1,5 +1,7 @@
 # Test one grit wheel on a scrap strip
 
+[First test ZIP, illustrated A4 guide and wheel calculator](first-test/)
+
 [Which grit wheels fit and how to match a pair](grit-sourcing.md) · [Adjust bearing height](crown.md)
 
 ![Bearing coupon, with the index hole at the 22.0 mm end and a loose bearing above the middle pocket](hardware/fit.jpg)
