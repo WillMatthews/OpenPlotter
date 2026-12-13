@@ -1,0 +1,197 @@
+{
+  "0.04": [
+    {
+      "rise_mm": 0.0,
+      "shift_mm": 0.0,
+      "pair_force_n": 0.0,
+      "root_stress_mpa": 0.0,
+      "end_moment_nmm": 0.0,
+      "clamped_euler_n": 1.0662870456202809,
+      "pinned_euler_n": 0.2665717614050702
+    },
+    {
+      "rise_mm": 0.1,
+      "shift_mm": 0.0002727293156326027,
+      "pair_force_n": 0.002946538951999549,
+      "root_stress_mpa": 4.785166338811889,
+      "end_moment_nmm": 0.016205763334109596,
+      "clamped_euler_n": 1.0662870456202809,
+      "pinned_euler_n": 0.2665717614050702
+    },
+    {
+      "rise_mm": 0.5,
+      "shift_mm": 0.006819392354071141,
+      "pair_force_n": 0.014740213485681199,
+      "root_stress_mpa": 23.93091860722789,
+      "end_moment_nmm": 0.08104604434981179,
+      "clamped_euler_n": 1.0662870456202809,
+      "pinned_euler_n": 0.2665717614050702
+    },
+    {
+      "rise_mm": 1.0,
+      "shift_mm": 0.02729207650537191,
+      "pair_force_n": 0.02952753096274125,
+      "root_stress_mpa": 47.893687150488,
+      "end_moment_nmm": 0.16219995381631935,
+      "clamped_euler_n": 1.0662870456202809,
+      "pinned_euler_n": 0.2665717614050702
+    },
+    {
+      "rise_mm": 2.0,
+      "shift_mm": 0.10940169418053713,
+      "pair_force_n": 0.059435325605403766,
+      "root_stress_mpa": 96.04391028568995,
+      "end_moment_nmm": 0.32526870950086995,
+      "clamped_euler_n": 1.0662870456202809,
+      "pinned_euler_n": 0.2665717614050702
+    },
+    {
+      "rise_mm": 3.0,
+      "shift_mm": 0.24703841182422437,
+      "pair_force_n": 0.09012234879391119,
+      "root_stress_mpa": 144.71663323450758,
+      "end_moment_nmm": 0.4901069978875323,
+      "clamped_euler_n": 1.0662870456202809,
+      "pinned_euler_n": 0.2665717614050702
+    },
+    {
+      "rise_mm": 4.0,
+      "shift_mm": 0.4414172129318139,
+      "pair_force_n": 0.12202701018418784,
+      "root_stress_mpa": 194.19754438835332,
+      "end_moment_nmm": 0.6576823503285566,
+      "clamped_euler_n": 1.0662870456202809,
+      "pinned_euler_n": 0.2665717614050702
+    }
+  ],
+  "0.05": [
+    {
+      "rise_mm": 0.0,
+      "shift_mm": 0.0,
+      "pair_force_n": 0.0,
+      "root_stress_mpa": 0.0,
+      "end_moment_nmm": 0.0,
+      "clamped_euler_n": 2.0825918859771115,
+      "pinned_euler_n": 0.5206479714942779
+    },
+    {
+      "rise_mm": 0.1,
+      "shift_mm": 0.0002727293156326027,
+      "pair_force_n": 0.005754958890624119,
+      "root_stress_mpa": 5.981457923514861,
+      "end_moment_nmm": 0.03165188151193281,
+      "clamped_euler_n": 2.0825918859771115,
+      "pinned_euler_n": 0.5206479714942779
+    },
+    {
+      "rise_mm": 0.5,
+      "shift_mm": 0.006819392354071141,
+      "pair_force_n": 0.028789479464221685,
+      "root_stress_mpa": 29.913648259034797,
+      "end_moment_nmm": 0.1582930553707258,
+      "clamped_euler_n": 2.0825918859771115,
+      "pinned_euler_n": 0.5206479714942779
+    },
+    {
+      "rise_mm": 1.0,
+      "shift_mm": 0.02729207650537191,
+      "pair_force_n": 0.05767095891160957,
+      "root_stress_mpa": 59.867108938106725,
+      "end_moment_nmm": 0.3167967847974814,
+      "clamped_euler_n": 2.0825918859771115,
+      "pinned_euler_n": 0.5206479714942779
+    },
+    {
+      "rise_mm": 2.0,
+      "shift_mm": 0.10940169418053713,
+      "pair_force_n": 0.11608462032305422,
+      "root_stress_mpa": 120.05488785711243,
+      "end_moment_nmm": 0.6352904482438867,
+      "clamped_euler_n": 2.0825918859771115,
+      "pinned_euler_n": 0.5206479714942779
+    },
+    {
+      "rise_mm": 3.0,
+      "shift_mm": 0.24703841182422437,
+      "pair_force_n": 0.17602021248810779,
+      "root_stress_mpa": 180.89579154313446,
+      "end_moment_nmm": 0.9572402302490867,
+      "clamped_euler_n": 2.0825918859771115,
+      "pinned_euler_n": 0.5206479714942779
+    },
+    {
+      "rise_mm": 4.0,
+      "shift_mm": 0.4414172129318139,
+      "pair_force_n": 0.23833400426599188,
+      "root_stress_mpa": 242.74693048544165,
+      "end_moment_nmm": 1.284535840485462,
+      "clamped_euler_n": 2.0825918859771115,
+      "pinned_euler_n": 0.5206479714942779
+    }
+  ],
+  "0.06": [
+    {
+      "rise_mm": 0.0,
+      "shift_mm": 0.0,
+      "pair_force_n": 0.0,
+      "root_stress_mpa": 0.0,
+      "end_moment_nmm": 0.0,
+      "clamped_euler_n": 3.598718778968448,
+      "pinned_euler_n": 0.899679694742112
+    },
+    {
+      "rise_mm": 0.1,
+      "shift_mm": 0.0002727293156326027,
+      "pair_force_n": 0.009944568962998473,
+      "root_stress_mpa": 7.177749508217833,
+      "end_moment_nmm": 0.054694451252619875,
+      "clamped_euler_n": 3.598718778968448,
+      "pinned_euler_n": 0.899679694742112
+    },
+    {
+      "rise_mm": 0.5,
+      "shift_mm": 0.006819392354071141,
+      "pair_force_n": 0.049748220514174,
+      "root_stress_mpa": 35.89637791084201,
+      "end_moment_nmm": 0.2735303996806161,
+      "clamped_euler_n": 3.598718778968448,
+      "pinned_euler_n": 0.899679694742112
+    },
+    {
+      "rise_mm": 1.0,
+      "shift_mm": 0.02729207650537191,
+      "pair_force_n": 0.0996554169992715,
+      "root_stress_mpa": 71.84053072572809,
+      "end_moment_nmm": 0.5474248441300479,
+      "clamped_euler_n": 3.598718778968448,
+      "pinned_euler_n": 0.899679694742112
+    },
+    {
+      "rise_mm": 2.0,
+      "shift_mm": 0.10940169418053713,
+      "pair_force_n": 0.20059422391823767,
+      "root_stress_mpa": 144.06586542853492,
+      "end_moment_nmm": 1.0977818945654358,
+      "clamped_euler_n": 3.598718778968448,
+      "pinned_euler_n": 0.899679694742112
+    },
+    {
+      "rise_mm": 3.0,
+      "shift_mm": 0.24703841182422437,
+      "pair_force_n": 0.3041629271794502,
+      "root_stress_mpa": 217.07494985176135,
+      "end_moment_nmm": 1.654111117870421,
+      "clamped_euler_n": 3.598718778968448,
+      "pinned_euler_n": 0.899679694742112
+    },
+    {
+      "rise_mm": 4.0,
+      "shift_mm": 0.4414172129318139,
+      "pair_force_n": 0.41184115937163385,
+      "root_stress_mpa": 291.2963165825299,
+      "end_moment_nmm": 2.219677932358878,
+      "clamped_euler_n": 3.598718778968448,
+      "pinned_euler_n": 0.899679694742112
+    }
+  ]
+}

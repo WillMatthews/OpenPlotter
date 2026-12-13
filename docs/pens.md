@@ -43,3 +43,5 @@ The [slide coupon](../cad/out/pens/slide_coupon.stl) reproduces the 8.5 guide le
 **The sliding guide is an accuracy risk.** A Ø14 guide in a Ø14.5 bore has 0.25 radial clearance. With the first bearing surface 21.1 above the tip, opposite-edge contact can amplify lateral freedom to roughly 0.25 × (1 + 2 × 21.1 / 8.5) = 1.49 each way. This is an extreme geometric bound, not a prediction of actual error. The [tracking simulation](mechanics.md) assumes a rigid tip. Check tip displacement under reversing drag with a dial indicator or fixed microscope before committing to a carriage. Reducing clearance alone risks binding.
 
 Run the [direction and drying sheet](pen-trial.md) with one pen. Repeat the ten-ring test and inspect a blank witness sheet after the intended drying interval. Save the stock, pen SKU, collar file, humidity, speeds, measured descent time, transfer result and tip spread. Approve a batch only for that combination.
+
+If the sliding version rocks under drag, compare the [parallel spring holder](flexure.md) with the same pen and stock.
