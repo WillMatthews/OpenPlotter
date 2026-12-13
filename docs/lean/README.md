@@ -1,5 +1,7 @@
 # Can the hand-fed machine come in under £150?
 
+[Assembled machines and timber templates](../../cad/lean/) · [Additional print beds](../../cad/printset/#optional-hand-feed-changes)
+
 **£147.71 in parts if suitable offcuts are already on hand.** Without those materials the same estimate is £153.71. Known handling and delivery add £23.43. I found no credible all-new, delivered £150 build. The biggest unknowns are the unbuilt control carrier, precision of the end-supported guide and repeatability of the two pressure wheels.
 
 [![Four parts baskets and a plan of the alternative X rail supports](rail.svg)](rail.svg)

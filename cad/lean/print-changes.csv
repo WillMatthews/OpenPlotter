@@ -1,0 +1,8 @@
+fit,operation,installed_part,mesh_from_root
+both,add,rail_endL,docs/lean/endL.stl
+both,add,rail_endR,docs/lean/endR.stl
+both,add,motor_shim0,docs/lean/shim.stl
+both,add,motor_shim1,docs/lean/shim.stl
+both,add,motor_shim2,docs/lean/shim.stl
+both,add,motor_shim3,docs/lean/shim.stl
+socket,replace,sled,cad/lean/sled.stl

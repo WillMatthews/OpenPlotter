@@ -1,0 +1,20 @@
+id,part,from_left_mm,from_front_mm,bore_mm,underside_diameter_mm,operation
+A1,Cheeks,29,24,4.5,8.2,90 deg sink below
+A2,Cheeks,29,63,4.5,8.2,90 deg sink below
+A3,Cheeks,371,24,4.5,8.2,90 deg sink below
+A4,Cheeks,371,63,4.5,8.2,90 deg sink below
+B1,Beam stands,45.5,79.5,3.4,6,90 deg sink below
+B2,Beam stands,39.5,79.5,3.4,6,90 deg sink below
+B3,Beam stands,354.5,79.5,3.4,6,90 deg sink below
+B4,Beam stands,360.5,79.5,3.4,6,90 deg sink below
+C1,Spring pins,44,15,4.5,8.4,4 deep from below
+C2,Spring pins,356,15,4.5,8.4,4 deep from below
+D1,Sled,80,62,3.5,0,Through
+D2,Sled,80,128,3.5,0,Through
+D3,Sled,184,62,3.5,0,Through
+D4,Sled,184,128,3.5,0,Through
+E1,Front support,119,11,4,0,Through
+E2,Front support,224,11,4,0,Through
+E3,Front support,311,11,4,0,Through
+F1,Cable saddles,92.5,220,2.5,0,9 deep from top
+F2,Cable saddles,23.5,178,2.5,0,9 deep from top
