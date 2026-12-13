@@ -10,12 +10,16 @@ MAX_ACK_SECONDS = 300
 
 
 def require_park(status):
-    fields = dict(field.split(":", 1) for field in status[1:-1].split("|")[1:] if ":" in field)
+    fields = dict(
+        field.split(":", 1) for field in status[1:-1].split("|")[1:] if ":" in field
+    )
     try:
         coords = tuple(map(float, fields.get("MPos", "").split(",")))
     except ValueError:
         coords = ()
-    if len(coords) != 3 or not all(abs(v - goal) < 0.05 for v, goal in zip(coords, (2, 0, 4))):
+    if len(coords) != 3 or not all(
+        abs(v - goal) < 0.05 for v, goal in zip(coords, (2, 0, 4))
+    ):
         raise RuntimeError(f"home and load first, expected MPos 2,0,4: {status}")
 
 
@@ -34,7 +38,9 @@ class Controller:
             self.sock.settimeout(remaining)
             data = self.sock.recv(4096)
             if not data:
-                raise ConnectionError("controller disconnected or sent an incomplete response")
+                raise ConnectionError(
+                    "controller disconnected or sent an incomplete response"
+                )
             self.buffer.extend(data)
             if len(self.buffer) > 4096 and b"\n" not in self.buffer[:4096]:
                 raise ConnectionError("overlong controller response")
@@ -122,18 +128,30 @@ def stream(address, jobs):
         device = Controller(sock)
         require_park(device.wait_state("Idle"))
         for layer, commands in jobs:
-            input(f"Fit pen {layer.number} ({layer.color}). Enter to plot, Ctrl-C to cancel. ")
+            try:
+                input(
+                    f"Fit pen {layer.number} ({layer.color}). Enter to plot, Ctrl-C to cancel. "
+                )
+            except (KeyboardInterrupt, EOFError):
+                raise SystemExit("Cancelled before starting the layer.") from None
             require_park(device.wait_state("Idle"))
-            print("Type pause or abort and Enter between commands. Ctrl-C requests immediate hold.")
+            print(
+                "Type pause or abort and Enter between commands. Ctrl-C requests immediate hold."
+            )
             try:
                 device.send(commands, True)
             except KeyboardInterrupt:
                 sock.sendall(b"!")
                 try:
-                    if input("Hold requested. Type RESET to discard the job: ") == "RESET":
+                    if (
+                        input("Hold requested. Type RESET to discard the job: ")
+                        == "RESET"
+                    ):
                         sock.sendall(b"\x18")
                 finally:
-                    raise SystemExit("Job interrupted. Check the pen and re-home before a new run.") from None
+                    raise SystemExit(
+                        "Job interrupted. Check the pen and re-home before a new run."
+                    ) from None
             except (OSError, RuntimeError, EOFError):
                 try:
                     sock.sendall(b"!")
