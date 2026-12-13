@@ -9,8 +9,11 @@ import bpy
 concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
+batch = concept == "batch"
+if batch:
+    concept = ""
 root = Path(__file__).resolve().parent
-folder = root / "mesh" / "case"
+folder = root / "mesh" / ("batch" if batch else "case")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -150,6 +153,7 @@ def label(x, z, word, size, color="bone", y=-40.12):
 
 
 if not concept:
+    before = set(bpy.data.objects)
     label(-136, 77, "OpenPlotter", 12)
     for i in range(3):
         stroke(
@@ -162,6 +166,9 @@ if not concept:
         label(112 + 29 * i, 67.8, word, 3.9)
     for i in range(3):
         box((111 + i * 29, -42.6, 79), (6, 0.15, 0.85), "bone")
+    if batch:
+        for obj in set(bpy.data.objects) - before:
+            obj.location.y -= 46
     for x in (-148.5, 148.5):
         stroke([(x - 2, -40.15, 41), (x, -40.15, 44), (x + 2, -40.15, 41)], "ink", 0.4)
 
@@ -272,7 +279,23 @@ else:
             )
     box((0, 86, -9), (385, 222, 16), "black", 6)
 box((0, 0, -19), (5000, 5000, 4), "desk")
-box((0, -34, 54.37), (297, 210, 0.12), "paper")
+if not batch:
+    box((0, -34, 54.37), (297, 210, 0.12), "paper")
+else:
+    for k in range(38):
+        r = 10 + k * 1.4
+        stroke(
+            [
+                (
+                    1.8 * r * sin(t * pi / 100),
+                    -186 + r * sin(t * pi / 100 + 1 + k * 0.026),
+                    -1.53,
+                )
+                for t in range(201)
+            ],
+            "teal",
+            0.2,
+        )
 for i in range(56):
     t = i / 55
     pts = []
@@ -306,12 +329,16 @@ scene.camera = cam = bpy.context.object
 cam.data.clip_end = 5000
 cam.data.lens = 62
 for name, focus, offset in (
-    [("option-" + concept, (0, 35, 33), (410, -840, 410))]
-    if concept
-    else [
-        ("openplotter", (0, 35, 33), (410, -840, 410)),
-        ("panel", (-105, -30, 65), (-165, -320, 86)),
-    ]
+    [("batch", (0, -10, 128), (730, -1435, 738))]
+    if batch
+    else (
+        [("option-" + concept, (0, 35, 33), (410, -840, 410))]
+        if concept
+        else [
+            ("openplotter", (0, 35, 33), (410, -840, 410)),
+            ("panel", (-105, -30, 65), (-165, -320, 86)),
+        ]
+    )
 ):
     cam.location = Vector(focus) + Vector(offset)
     cam.rotation_euler = (-Vector(offset)).to_track_quat("-Z", "Y").to_euler()

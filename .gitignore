@@ -4,3 +4,4 @@ __pycache__/
 cad/mesh/
 plots/
 *.egg-info/
+.cad-env/

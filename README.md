@@ -1,39 +1,66 @@
 # OpenPlotter
 
-An A4 landscape pen plotter for a shelf. Two grit wheels on one driven shaft move the paper through a front slot. A future carriage moves the pen across the sheet.
+A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet while the pen travels across it. The removable top feeder and catch tray target batches of ten landscape sheets using one pen.
 
-![OpenPlotter enclosure design study](docs/openplotter.png)
+![OpenPlotter with the proposed top feeder, long pen and catch tray](docs/batch.png)
 
-[Cabinet design, glazing and assembly](docs/enclosure.md) · [Paper drive render](docs/rig.png)
+**Prototype status** — This is a Blender render of the CAD assembly. The hardware has not been built or tested. The SVG workflow runs offline. The single-sheet sender requires a commissioned controller. Batch handling is simulated. Start with the [paper drive test](docs/bench.md) before buying the rest of the machine.
 
-**M1 · Paper drive prototype.** This is a digital fit study. No physical tracking results yet. Start with the [bench notes](docs/bench.md) and [cost worksheet](docs/m1-bom.csv) before ordering parts. The [original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md) describes the full machine.
+[Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
 
-- [Compare economy and standard builds, upgrade costs and performance](docs/options.md)
-- [Assembly STEP](cad/out/rig.step) and [individual STEP and STL parts](cad/out/)
-- [Parametric CAD](cad/rig.py) and [Blender scene generator](cad/render.py)
-- [Y shuttle generator](firmware/shuttle.py) and [tests](tests/test_shuttle.py)
+## Choose the hardware
 
-## Reproduce
+| Stage | Design | What to verify |
+|---|---|---|
+| 1 | [Economy](cad/out/economy.step) or [3:1 drive](cad/out/rig.step) | Return error and skew over 200 shuttles |
+| 2 | [Carriage and pen lift](docs/motion.md) | Scale, squareness, pen contact and repeatability |
+| 3 | [Original enclosure](docs/enclosure.md) | Print fit, access and shelf clearance |
+| 4 | [Catch tray](docs/tray.md) and [top feeder](docs/feeder.md) | Single-sheet pickup, release and stacking by hand |
+| 5 | [Batch sequence](host/BATCH.md) | Qualify sensors, drives and jam recovery before automation |
 
-From the repository root, using Python 3.12 and Blender 5.0 for the optional images, run
+The current print area is **260 × 195 mm** on 297 × 210 mm A4. This keeps the pen clear of the pinch wheels. The original 280 mm width remains a stretch goal. Start with 80 gsm stock and a slim 10 mm pen. The plotted artwork is simulated.
+
+The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access and **247 mm of supported projection in front** for the detachable tray. Check a cardboard mock-up before installing the shelf.
+
+The proposed manual mix is about £195 and the hand-operated transport studies bring it to about £283. The complete automation estimate is about £398 before delivery. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
+
+## Try it offline
+
+From the repository root with Python 3.12 run
 
 ```sh
 python3.12 -m venv .venv
-.venv/bin/python -m pip install -r cad/requirements.txt
-.venv/bin/python cad/rig.py --render
-.venv/bin/python cad/verify.py
-blender -b --python-exit-code 1 -P cad/render.py
-python3 -m unittest discover -s tests
+.venv/bin/python -m pip install -e ./host
+.venv/bin/plot examples/two-pens.svg --preview
+.venv/bin/python -m openplotter.batch examples/batch.json
+.venv/bin/python -m unittest discover -s host/tests
+.venv/bin/python -m unittest discover -s tests
 ```
 
-Omit `--render` and the Blender command for just STEP and STL. The CAD script checks solid validity and pairwise intersection before export, including samples with the arms raised and an A4 sheet at either limit and halfway through travel. Those checks cover only the geometry shown. The shuttle generator uses just the Python standard library.
+Inspect `plots/two-pens.png`. Neither command sends motion. Read the [host guide](host/README.md) and [controller commissioning guide](firmware/README.md) before using hardware.
 
-## Offline SVG workflow
+## Rebuild CAD and images
 
-[Install the plot command](host/README.md) and try `plot examples/two-pens.svg --preview`. The sender is opt-in. Physical commissioning is still required before streaming.
+Use a separate environment for CadQuery. The STEP and STL files are in [cad/out](cad/out/). Only print the parts needed for the current experiment. The magazine replaces the manual back panels and the catch tray relocates the fascia.
 
-[Controller profile and commissioning](firmware/README.md) covers the proposed MKS DLC32 V2.1 with RC servo and manually registered paper.
+```sh
+python3.12 -m venv .cad-env
+.cad-env/bin/python -m pip install -r cad/requirements.txt
+.cad-env/bin/python cad/rig.py --render
+.cad-env/bin/python cad/verify.py
+.cad-env/bin/python cad/case.py
+.cad-env/bin/python cad/motion.py
+.cad-env/bin/python cad/feeder.py
+.cad-env/bin/python cad/tray.py
+.cad-env/bin/python cad/batch.py
+```
 
-## Motion and batch work
+For optional images with Blender 5.0 run
 
-The [integrated carriage study](docs/motion.md) uses a conservative **260 × 195 mm** area on A4 to clear the pinch wheels. The original brief's 280 mm width remains a stretch goal. The [batch simulator](host/BATCH.md) rehearses single-ink queues and fault handling without moving hardware.
+```sh
+blender -b --python-exit-code 1 -P cad/render.py
+blender -b --python-exit-code 1 -P cad/studio.py
+blender -b --python-exit-code 1 -P cad/studio.py -- batch
+```
+
+The generators sample clearances and check exported geometry. Flexible media, cable routing, fasteners, actual donor parts, motor torque and durability require physical trials.
