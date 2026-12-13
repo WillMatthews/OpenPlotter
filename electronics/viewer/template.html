@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenPlotter · Board viewer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2eb;color:#1a3840;font:15px/1.5 system-ui,sans-serif}
+header,nav,.tools,footer,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{padding:20px 3vw;background:#153941;color:white;gap:25px}
+header b{font-size:23px;letter-spacing:-1px} header b:before{content:'';display:inline-block;width:12px;height:21px;background:#ff8b4b;transform:skew(-16deg);margin:0 12px -2px 4px}
+header span{color:#c1d7d2} #spec{margin-left:auto;font-variant-numeric:tabular-nums}
+select,button,input{font:inherit;color:inherit;border:1px solid #afbfbe;border-radius:6px;padding:7px 11px;background:#fff;max-width:100%}
+button,select,label{cursor:pointer}
+button:hover{background:#edf1ef}button[aria-pressed=true],button.on{background:#17675f;border-color:#17675f;color:white}
+header select{background:#244c52;border-color:#5f807e}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,24vw);gap:22px;padding:20px 3vw}
+.tools{justify-content:space-between;margin-bottom:16px}nav{gap:5px}
+#canvas{background:#142d34;border-radius:12px;position:relative;overflow:hidden}
+svg{display:block;width:100%;height:calc(100vh - 266px);min-height:430px;touch-action:none;cursor:grab}
+svg [data-net],svg [data-ref]{cursor:pointer}
+svg [data-net]:hover{stroke:#fff;stroke-width:.13}
+#hint{position:absolute;bottom:12px;left:12px;font:13px monospace;background:#0d252ded;color:#f5e1b0;border-radius:5px;padding:7px 11px;pointer-events:none}
+footer{color:#436062;font-size:13px;margin-top:14px;gap:18px}
+aside{border-radius:12px;border:1px solid #d6ddd8;background:#fff;padding:18px;max-height:calc(100vh - 135px);overflow:auto;min-height:480px}
+h2{font-size:18px;margin:20px 0 6px}
+#detail{overflow-wrap:anywhere}
+#detail p{color:#42605f;margin:4px 0 12px}
+#parts,#nets{max-width:100%;width:100%}
+#find{flex:1;min-width:80px}
+small{font-weight:650;font-size:11px;letter-spacing:1.2px;color:#496665;text-transform:uppercase;display:block;margin:12px 0 4px}
+#pins button,#matches button{padding:5px 9px;margin:0 5px 5px 0;font-size:14px}
+#pins button b{padding-right:8px}
+hr{border:none;border-top:1px solid #dde4df;margin:16px 0}
+@media(max-width:850px){main{grid-template-columns:1fr}header{gap:10px}header span{display:none}svg{min-height:275px;height:50vh}aside{max-height:none;min-height:0}}
+</style>
+<header><b>OpenPlotter</b><span>Board viewer</span><select id="boards" aria-label="Board"></select><span id="spec"></span></header>
+<main>
+<section>
+<div class="tools"><nav id="layers"></nav><nav>
+<label><input type="checkbox" id="fills" checked> Pours</label>
+<label><input type="checkbox" id="refs" checked> Labels</label>
+<button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit">Fit</button>
+</nav></div>
+<div id="canvas"><svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Copper and component map"></svg><div id="hint"></div></div>
+<footer><span>Top view on every layer</span><span>Scroll to zoom · Drag to pan · Click copper to trace</span><span>Approximate artwork · Use KiCad for manufacture</span></footer>
+</section>
+<aside>
+<div class="line"><input id="find" type="search" aria-label="Filter parts and nets" placeholder="Part, pin signal or LCSC code"><button id="reset">Clear</button></div>
+<small>Component</small><select id="parts" aria-label="Component"></select>
+<small>Signal</small><select id="nets" aria-label="Signal"></select>
+<div id="detail"></div><div id="pins"></div><div id="matches"></div>
+</aside>
+</main>
+<script>
+'use strict';
+const DATA=/*DATA*/;
+const $=id=>document.getElementById(id), svg=$('board');
+const names=['Motion','Controls','Transport','Encoder switch','Shaft angle','Paper · emitter','Paper · receiver','Paper · reflective','Paper · analogue'];
+let b,layer,part,net,view,drag,moved;
+const el=(tag,text,parent)=>{let n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
+function button(parent,text,fn,on=false){let n=el('button',text,parent);n.onclick=fn;n.setAttribute('aria-pressed',String(on));return n}
+function option(node,text,value){el('option',text,node).value=value}
+function choices(){
+ let q=$('find').value.trim().toLowerCase(), ps=$('parts'),ns=$('nets');
+ ps.replaceChildren();ns.replaceChildren();
+ option(ps,'Choose a component','');option(ns,'All signals','');
+ let nets=new Set();
+ for(let [id,p] of Object.entries(b.parts)){
+   for(let pad of p.pads) if(pad[1]) nets.add(pad[1]);
+   if([id,p.value,p.code,p.mpn,...p.pads.map(row=>row[1])].some(x=>x.toLowerCase().includes(q)))option(ps,id+'   ·   '+p.value,id)
+ }
+ for(let name of [...nets].sort()) if(name.toLowerCase().includes(q))option(ns,name,name);
+ ps.value=part;ns.value=net;if(ps.selectedIndex<0)ps.selectedIndex=0;if(ns.selectedIndex<0)ns.selectedIndex=0
+}
+function select(id='',signal=''){
+ part=id;net=signal;$('find').value='';choices();paint()
+}
+function details(){
+ let d=$('detail'),p=$('pins'),m=$('matches');d.replaceChildren();p.replaceChildren();m.replaceChildren();
+ if(part){
+   let x=b.parts[part];el('h2',part+'   ·   '+x.value,d);el('p',x.mpn+(x.code?'   /   '+x.code:''),d);
+   el('small','Pin and signal',p);
+   for(let [num,n] of x.pads){
+     if(!num)continue;
+     let btn=button(p,'',()=>select(part,n),!!n&&net===n);el('b',num,btn);btn.append(n||'Free');btn.disabled=!n
+   }
+ }
+ if(net){
+   el('hr','',m);el('h2',net,m);
+   let links=Object.entries(b.parts).flatMap(([r,x])=>x.pads.filter(a=>a[1]===net).map(a=>[r,a[0]]));
+   el('small',links.length+' pads across all layers',m);
+   for(let [r,n] of links)button(m,r+' · '+n,()=>select(r,net),r===part)
+ }else if(!part){
+   el('h2','Explore the board',d);
+   el('p','Select a pad to see its signal and the other pins it connects. Use the layer buttons to follow traces through vias.',d);
+   el('small','Connectors',m);
+   for(let r of Object.keys(b.parts).filter(k=>k.startsWith('J')))button(m,r,()=>select(r))
+ }
+}
+function draw(tag,attrs,parent=svg){
+ let n=document.createElementNS(svg.namespaceURI,tag);for(let k in attrs)n.setAttribute(k,attrs[k]);parent.append(n);return n
+}
+function paint(){
+ svg.replaceChildren();$('layers').replaceChildren();
+ b.layers.forEach((name,i)=>button($('layers'),name,()=>{layer=i;paint()},layer===i));
+ let selected=net?'#ff9355':'#f6c36a';
+ const tint=(n,c)=>net?(net===n?selected:'#39585a'):c;
+ draw('rect',{width:b.w,height:b.h,rx:0.5,fill:'#1d4646'});
+ if($('fills').checked)for(let [n,l,pts] of b.zones)if(l===layer)
+    draw('polygon',{points:pts,fill:tint(n,'#438880'),opacity:net===n?0.63:0.49,'fill-rule':'evenodd','data-net':n});
+ for(let [n,l,x,y,u,v,w] of b.traces)if(l===layer)
+    draw('line',{x1:x,y1:y,x2:u,y2:v,stroke:tint(n,'#84d4b7'),'stroke-width':w,'stroke-linecap':'round','data-net':n});
+ for(let [n,x,y,d,h] of b.vias){
+   draw('circle',{cx:x,cy:y,r:d/2,fill:tint(n,'#bac8b6'),'data-net':n});
+   draw('circle',{cx:x,cy:y,r:h/2,fill:'#0d2427','pointer-events':'none'})
+ }
+ for(let [x,y,d] of b.holes)draw('circle',{cx:x,cy:y,r:d/2,fill:'#102932',stroke:'#92aeaa','stroke-width':.13});
+ let labels=[];
+ for(let [id,item] of Object.entries(b.parts)){
+   let xs=[],ys=[];
+   for(let [num,n,x,y,w,h,r,a,hole] of item.pads){
+     if(layer&&!hole)continue;
+     xs.push(x);ys.push(y);
+     let pad=draw('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:r,transform:'rotate('+a+' '+x+' '+y+')',fill:part===id&&!net?'#ff9052':tint(n,'#f6c36a'),stroke:part===id?'#fff':num==='1'?'#f1dfab':'none','stroke-width':.12,'data-net':n,'data-ref':id,'data-number':num});
+     if(hole)draw('circle',{cx:x,cy:y,r:hole/2,fill:'#102932','pointer-events':'none'})
+   }
+   if(xs.length&&($('refs').checked||part===id)){
+     let x=(Math.min(...xs)+Math.max(...xs))/2,y=(Math.min(...ys)+Math.max(...ys))/2;
+     labels.push([x,y,id])
+   }
+ }
+ for(let [x,y,id] of labels){
+    let size=Math.max(.57,Math.min(1.1,b.w/76));
+    let t=draw('text',{x,y:y+.33*size,'text-anchor':'middle',fill:id===part?'#ff9355':'#fff',stroke:'#153638','stroke-width':.28,'paint-order':'stroke','font-size':size,'font-weight':700,'pointer-events':'none'});t.textContent=id
+ }
+ $('hint').textContent=[b.layers[layer],part,net].filter(Boolean).join('  /  ');details()
+}
+function box(){svg.setAttribute('viewBox',view.join(' '))}
+function fit(){view=[-2,-2,b.w+4,b.h+4];box()}
+function local(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+function zoom(f,p={x:view[0]+view[2]/2,y:view[1]+view[3]/2}){
+ if(view[2]*f<(b.w+4)/25||view[2]*f>2*(b.w+4))return;
+ view=[p.x+(view[0]-p.x)*f,p.y+(view[1]-p.y)*f,view[2]*f,view[3]*f];box()
+}
+function load(){
+ b=DATA[$('boards').value];layer=0;$('find').value='';
+ $('spec').textContent=b.w+' × '+b.h+' mm   ·   '+Object.values(b.parts).filter(p=>p.code).length+' fitted parts   ·   '+b.layers.length+' layers';
+ fit();select()
+}
+svg.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.18:1/1.18,local(e))},{passive:false});
+svg.onpointerdown=e=>{drag=[e.clientX,e.clientY,...view];moved=false;svg.setPointerCapture(e.pointerId);drag.target=e.target.dataset};
+svg.onpointermove=e=>{
+ if(drag){
+   let dx=e.clientX-drag[0],dy=e.clientY-drag[1],scale=svg.getScreenCTM().a;
+   if(Math.hypot(dx,dy)>4)moved=true;
+   if(moved){view[0]=drag[2]-dx/scale;view[1]=drag[3]-dy/scale;box()}
+ }else{
+   let {ref,number,net:n}=e.target.dataset;
+   $('hint').textContent=[b.layers[layer],ref||part,number&&'Pin '+number,n||net].filter(Boolean).join('  /  ')
+ }
+};
+svg.onpointerup=()=>{if(drag&&!moved){let t=drag.target;select(t.ref||'',t.net||'')}drag=null};
+svg.onpointercancel=()=>drag=null;
+$('more').onclick=()=>zoom(0.75);$('less').onclick=()=>zoom(4/3);$('fit').onclick=fit;
+$('refs').onchange=$('fills').onchange=paint;
+$('find').oninput=choices;
+$('find').onkeydown=e=>{if(e.key==='Enter'){let a=$('parts').options,n=$('nets').options;if(n.length===2)select('',n[1].value);else if(a.length>1)select(a[1].value)}};
+$('parts').onchange=e=>select(e.target.value);$('nets').onchange=e=>select('',e.target.value);
+$('reset').onclick=()=>{$('find').value='';fit();select()};
+Object.keys(DATA).forEach((id,i)=>option($('boards'),'0'+(i+1)+'   /   '+names[i],id));
+$('boards').onchange=load;load();
+</script></html>

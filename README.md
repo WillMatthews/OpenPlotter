@@ -1,6 +1,6 @@
 # OpenPlotter
 
-[Build readiness and open tests](docs/readiness.md) · [PCB drawing book](electronics/boards.pdf) · [KiCad projects and fabrication files](electronics/) · [Complete machine with 19 PCBs](electronics/installed/) · [Wire schedule](electronics/loom/)
+[Build readiness and open tests](docs/readiness.md) · [Interactive PCB viewer](electronics/viewer/) · [PCB drawing book](electronics/boards.pdf) · [KiCad projects and fabrication files](electronics/) · [Complete machine with 19 PCBs](electronics/installed/) · [Wire schedule](electronics/loom/)
 
 A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet while the pen travels across it. The removable top feeder and catch tray target batches of ten landscape sheets using one pen.
 
