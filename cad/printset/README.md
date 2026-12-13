@@ -48,3 +48,20 @@ python cad/printset/compare.py
 python cad/printset/slice.py
 python cad/printset/slice.py --cut
 ```
+
+## Printing time and cost
+
+PrusaSlicer 2.9.4 with the [comparison profile](trial.ini), 0.4 mm nozzle, 0.2 mm layers, three walls, 15% rectilinear infill, four top and bottom layers, automatic supports and 1.27 g/cm³ filament. Time is a generic estimate. Compare with your actual machine profile before scheduling. The [full](usage.csv) and [reduced](usage-cut.csv) logs include support flags and minimum extrusion path margins.
+
+| Pack | Filament including supports | Machine hours | Filament at £20/kg |
+|---|---:|---:|---:|
+| Hand | 687 g | 68.75 | £13.74 |
+| Hand with cut panels | 151 g | 15.51 | £3.03 |
+| Pocket | 1,309 g | 129.55 | £26.18 |
+| Pocket with cut panels | 788 g | 77.95 | £15.76 |
+
+The cut-panel option saves over 50 hours for either machine. It saves cash only below £10.71 for hand feed or £10.42 for the pocket at this filament price, before electricity, finishing and failures. Add all stock and cutting charges including delivery. Compare your quote in the [visual selector](../../docs/choose/) or with this example at 100 W average and 25p per kWh.
+
+```sh
+python cad/printset/cost.py --kg 20 --watt 100 --rate 0.25 --quote 15
+```

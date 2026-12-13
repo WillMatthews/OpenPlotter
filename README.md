@@ -1,5 +1,7 @@
 # OpenPlotter
 
+[Visual build selector and editable costs](docs/choose/) · [Print packs](cad/printset/)
+
 [Build readiness and open tests](docs/readiness.md) · [Interactive PCB viewer](electronics/viewer/) · [PCB drawing book](electronics/boards.pdf) · [KiCad projects and fabrication files](electronics/) · [Complete machine with 19 PCBs](electronics/installed/) · [Wire schedule](electronics/loom/) · [Assembly quote kit](electronics/order/)
 
 A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet while the pen travels across it. The removable top feeder and catch tray target batches of ten landscape sheets using one pen.
@@ -38,7 +40,7 @@ See the [plotter community research](docs/community.md), [pen selection and fit]
 
 The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access. The fabric receiver needs **400 mm clear below and 170 mm in front**, plus space for a moving sheet. The flat alternative needs **247 mm of supported projection**. Check a cardboard mock-up before installing the shelf.
 
-The [updated parts comparison](docs/budget/) estimates **£48 for the hand jig, £222 for the glazed rail build and £432 for the assisted fabric pocket**. With the 19 custom boards, the pocket estimates reach £522–£610 depending on assembly charges. These partial totals exclude delivery, tools, filament, bare PCB fabrication, additional assembly fees and unresolved hardware. Full automation remains unpriced. The older [calculator](docs/costs.py) covers the wing tray. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
+The [updated parts comparison](docs/budget/) estimates **£48 for the hand jig, £222 for the glazed rail build and £432 for the assisted fabric pocket**. With the 19 custom boards, the pocket estimates reach £589–£677 with the revised power supply and indicative assembly charges. These partial totals exclude delivery, tools, filament, bare PCB fabrication, additional assembly fees and unresolved hardware. Full automation remains unpriced. The older [calculator](docs/costs.py) covers the wing tray. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
 
 ## Try it offline
 

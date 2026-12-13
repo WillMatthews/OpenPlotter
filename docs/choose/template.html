@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>OpenPlotter · Choose a build</title>
+<style>
+:root{color:#183546;background:#f6f4ed;font:16px/1.45 system-ui,sans-serif;--sea:#0b655b;--rust:#973b19}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:26px 4%;max-width:1330px}
+header,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid #bac7c6;padding-bottom:14px;font-weight:700}
+.logo{border-left:9px solid #e76523;padding-left:11px;font-size:19px}
+small,.tag,th{font-size:12px;font-weight:700;letter-spacing:.06em}
+h1{font-size:clamp(30px,4vw,50px);margin:24px 0 0;letter-spacing:-.05em}
+h2{letter-spacing:-.035em;margin:0;font-size:24px}
+p{margin:.4em 0 1em}a{color:var(--sea);text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid #acbfba;border-radius:9px;background:#fff;cursor:pointer;padding:9px 13px;font-weight:600}
+button:hover{border-color:var(--sea)}
+nav{align-items:stretch;margin:22px 0 30px;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{text-align:left;padding:10px;background:#ffffffb0}
+nav button[aria-pressed=true],#save{background:#19394a;color:white}
+nav img{display:block;width:100%;aspect-ratio:1.72;object-fit:contain;background:#faf9f6;border-radius:5px}
+nav span{display:block;font-size:19px;margin:9px 0 0}
+nav b{font-weight:500;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:28px;align-items:start}
+aside{padding:19px;border-radius:12px;background:#e5ece6;position:sticky;top:12px}
+.output{font-size:39px;font-weight:700;letter-spacing:-.04em}
+#diff{font-weight:700;color:var(--sea)}
+#diff.over{color:var(--rust)}
+label{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:9px 0;font-size:14px}
+input[type=number]{width:95px;border-radius:5px;border:1px solid #a1b6b5;background:#fff;text-align:right;padding:6px;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--sea)}
+aside p,footer,#scope{font-size:14px}
+hr{border:0;border-bottom:1px solid #a1b6b5;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+td,th{border-bottom:1px solid #ced7d4;padding:9px 3px;vertical-align:middle}
+td:nth-child(2){overflow-wrap:anywhere}td:last-child,th:last-child{text-align:right}
+td:nth-child(3){text-align:center}
+td small{display:block;font-size:11px;color:#486360}
+tr.own td:nth-child(2){text-decoration:line-through}
+#scope{padding:12px 14px;background:#fffbf1;border-left:4px solid #e76523}
+.actions{margin-top:15px}footer{margin:32px 0}
+[hidden]{display:none!important}
+@media(max-width:850px){main{display:flex;flex-direction:column}aside{width:100%;position:static;order:-1}nav{grid-template-columns:repeat(3,1fr);gap:6px}nav span{font-size:15px}nav b{font-size:13px}nav button{padding:6px}header small{font-size:10px}td input[type=number]{width:80px}section{max-width:100%}}
+@media print{body{padding:0;background:white}main{display:block}nav button[aria-pressed=false],.actions,header small{display:none}nav{display:none}aside{position:static;break-inside:avoid}tr{break-inside:avoid}}
+</style>
+<header><span class="logo">OpenPlotter</span><small>A4 &nbsp; / &nbsp; PROTOTYPE COSTS &nbsp; / &nbsp; 13 DEC 2026</small></header>
+<h1>Choose a build</h1>
+<p>Pick one starting basket. Tick whole lines you already own or replace a line total with your quote.</p>
+<nav aria-label="Build options"></nav>
+<main>
+<section>
+<h2 id="heading"></h2><p id="summary"></p>
+<p id="scope">Planning estimates only. Check the linked parts, availability and dimensions. Every design still needs a physical trial. Test the grip before committing to a machine.</p>
+<table><thead><tr><th>Own</th><th>Part or allowance</th><th>Qty</th><th>Line £</th></tr></thead><tbody></tbody></table>
+</section>
+<aside>
+<small>ESTIMATED SPEND</small>
+<div class="output" id="total" aria-live="polite"></div>
+<div id="diff"></div><hr>
+<label>Target £ <input id="budget" type="number" min="0" step="0.01" value="200"></label>
+<label>Extra costs £ <input id="extra" type="number" min="0" step="0.01" value="0"></label>
+<label id="charge">Include possible feeder fees <input id="fees" type="checkbox"></label>
+<label id="plastic">Include printing estimate <input id="printing" type="checkbox"></label>
+<div id="settings">
+<label>Filament £/kg <input id="kg" type="number" min="0" step=".01" value="20"></label>
+<label>Use sheet panels <input id="sheet" type="checkbox"></label>
+<label id="panel">Cut panel quote £ <input id="quote" type="number" min="0" step=".01"></label>
+<p id="usage"></p>
+</div>
+<hr><p id="left"></p>
+<div class="actions"><button id="save">Save CSV</button><button id="reset">Reset build</button></div>
+</aside></main>
+<footer>Changes stay in this tab until closed. Save a CSV before leaving. All links open source pages online. The price cards show the original estimates. Tools, labour, pens, paper, waste, unlisted charges and unquoted shipping are excluded. Check every prototype on the bench.</footer>
+<script>
+const data=__BASKETS__;
+const el=id=>document.getElementById(id), money=n=>'£'+(n/100).toFixed(2);
+const amount=x=>x.value!==''&&x.validity.valid&&Number.isSafeInteger(Math.round(x.valueAsNumber*100))?Math.round(x.valueAsNumber*100):NaN;
+function link(url,t){const a=document.createElement('a');a.href=url;a.textContent=t;a.target='_blank';a.rel='noopener noreferrer';return a}
+let index=2,lines=[],exportRows=[];
+const cache=new Map();
+const controls=['extra','fees','printing','kg','sheet','quote'];
+function choose(i){
+ if(lines.length)cache.set(index,{fields:controls.map(id=>[el(id).value,el(id).checked]),rows:lines.map(r=>[r.price.value,r.have.checked])});
+ index=i;const b=data.options[i],saved=cache.get(i);
+ controls.forEach((key,j)=>{const x=el(key); x.value=saved?saved.fields[j][0]:x.defaultValue;x.checked=saved?saved.fields[j][1]:false});
+ document.querySelectorAll('nav button').forEach((n,k)=>n.setAttribute('aria-pressed',i===k));
+ el('heading').replaceChildren(link(b.url,b.name+' build ↗'));el('summary').textContent=b.desc;
+ el('charge').hidden=i!==4;el('plastic').hidden=!b.pack;
+ el('left').textContent=i===4?'Includes revised power and indicative GBP conversion. Add PCB fabrication, assembly extras and delivery. Automatic lift hardware is excluded.':(i===1?'Only known delivery is included. Confirm the rail, board and supports.':'Add remaining shipping, tools and test stock as needed.')+(b.pack?' Printing is optional in the total.':' Filament is excluded.');
+ const body=document.querySelector('tbody');body.replaceChildren();
+ lines=b.rows.map((r,j)=>{
+  const tr=body.insertRow(),have=document.createElement('input'),price=document.createElement('input');
+  have.type='checkbox';have.checked=saved?saved.rows[j][1]:false;have.setAttribute('aria-label','Own '+r.label);
+  tr.insertCell().append(have);const cell=tr.insertCell();const small=document.createElement('small');small.textContent=r.basis;
+  cell.append(link(r.url,r.label),small);tr.insertCell().textContent=r.qty;
+  price.type='number';price.min='0';price.step='.01';price.value=saved?saved.rows[j][0]:(r.cost/100).toFixed(2);
+  price.setAttribute('aria-label',r.label+' total £');tr.insertCell().append(price);return {r,tr,have,price};
+ });update();
+}
+function update(){
+ const b=data.options[index], show=!!b.pack&&el('printing').checked, cut=show&&el('sheet').checked;
+ el('settings').hidden=!show;el('panel').hidden=!cut;
+ exportRows=lines.map(({r,tr,have,price})=>{price.disabled=have.checked;tr.classList.toggle('own',have.checked);return [r.label,r.qty,have.checked?'owned':amount(price)===r.cost?r.basis:'edited',have.checked?0:amount(price),r.url]});
+ const add=(name,cost)=>exportRows.push([name,1,'estimate',cost,'']);
+ add('Extra costs',amount(el('extra')));
+ if(index===4&&el('fees').checked)add('Possible feeder fees',data.feeder);
+ if(show){
+  const [hrs,g]=data.print[b.pack+(cut?'-cut':'')];const cost=Math.round(g*amount(el('kg'))/1000);add('Filament',cost);
+  if(cut)add('Cut panel quote',amount(el('quote')));
+  el('usage').textContent=g.toFixed(0)+' g over '+hrs.toFixed(1)+' hours. Excludes electricity and failed prints.';
+ }
+ const sum=exportRows.reduce((n,r)=>n+r[3],0),delta=amount(el('budget'))-sum,valid=Number.isSafeInteger(delta)&&Number.isSafeInteger(sum);
+ el('total').textContent=valid?money(sum):'—';el('diff').textContent=valid?money(Math.abs(delta))+(delta<0?' over target':' remaining'):'Check missing or invalid amounts';
+ el('diff').classList.toggle('over',!valid||delta<0);el('save').disabled=!valid;
+}
+data.options.forEach((b,i)=>{const btn=document.createElement('button'),image=new Image(),title=document.createElement('span'),price=document.createElement('b');image.alt='';image.src=b.photo;title.textContent=b.name;price.textContent=money(b.cost);btn.append(image,title,price);btn.onclick=()=>choose(i);document.querySelector('nav').append(btn)});
+document.addEventListener('input',update);
+el('reset').onclick=()=>{cache.delete(index);lines=[];choose(index)};
+el('save').onclick=()=>{
+ const rows=[['Build','Line','Quantity','Basis','GBP','Source'],...exportRows.map(([part,q,basis,c,url])=>[data.options[index].name,part,q,basis,(c/100).toFixed(2),url]),[data.options[index].name,'Total','','',(exportRows.reduce((n,r)=>n+r[3],0)/100).toFixed(2),'']];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+ const a=document.createElement('a');a.download='OpenPlotter-'+data.options[index].name+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+choose(index);
+</script></html>

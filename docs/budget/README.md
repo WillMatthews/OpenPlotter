@@ -1,5 +1,7 @@
 # What one OpenPlotter costs
 
+[Compare builds, enter quotes and export CSV](../choose/)
+
 **Start with the £47.94 hand jig.** Its bought parts carry into the £222.18 glazed rail build. That leaves £77.82 of a £300 budget for delivery, tools and shortfalls. The assisted pocket already exceeds £300 before those extras. Wait for the [two-edge tracking test](../bench.md#tracking-gate) and a board quote before committing to that version.
 
 [![Stacked GBP estimates separate listed prices from allowances and PCB charges. The custom pocket reaches £521.88 before the possible feeder charges.](baskets.svg)](baskets.svg)
