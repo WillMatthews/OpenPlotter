@@ -2,7 +2,7 @@
 
 from math import ceil, pi
 
-from firmware.transport_control import BASE_HIGH, COUNTERS, MOTORS, SWITCHES, Transport
+from firmware.transport_control import COUNTERS, MOTORS, Transport
 
 # Trial waits are simulated plant responses, independent of controller deadlines.
 RESPONSES = {
@@ -14,8 +14,9 @@ RESPONSES = {
 }
 
 
-def rest():
-    values = {key: key in BASE_HIGH for key in SWITCHES}
+def rest(receiver="wings"):
+    unit = Transport(receiver=receiver)
+    values = {key: key in unit.high for key in unit.switches}
     values.update({key: 0 for key in COUNTERS})
     values.update(stock=True, thickness=0)
     return values
@@ -24,10 +25,10 @@ def rest():
 class Bench:
     """Move an imaginary sheet and supply fresh switch, encoder and host data."""
 
-    def __init__(self, counts_per_rev=256):
-        self.unit = Transport(counts_per_rev)
+    def __init__(self, counts_per_rev=256, *, receiver="wings"):
+        self.unit = Transport(counts_per_rev, receiver=receiver)
         self.counts_per_rev = counts_per_rev
-        self.frame = rest()
+        self.frame = rest(receiver)
         self.now = 0
         self.motor_time = dict.fromkeys(MOTORS, 0)
         self.actuators = {}
@@ -47,6 +48,8 @@ class Bench:
     def advance(self):
         self.now += 2
         unit = self.unit
+        if not unit.active:
+            return None
         s = unit.state
         age = self.now - unit.since
         f = self.frame
@@ -98,10 +101,19 @@ class Bench:
                 f.update(thickness=0, at_relay=False, edge_left=False, edge_right=False)
         if s == "outfeed" and age >= 2900:
             f["exit_beam"] = False
-        if s == "fall" and age >= 120:
-            f["drop"] = True
-        if s == "land" and age >= 60:
-            f["drop"] = False
+        if unit.pocket:
+            # Independent synthetic contacts. The drop can complete before the
+            # exit reaches the upper switch. Do not derive seat from drop.
+            if s == "raise_exit":
+                if age >= 24:
+                    f["exit_down"] = False
+                f["drop"] = 120 <= age < 220
+                f["seat"] = 246 <= age < 270
+        else:
+            if s == "fall" and age >= 120:
+                f["drop"] = True
+            if s == "land" and age >= 60:
+                f["drop"] = False
         if unit.request:
             ticket, request = unit.request
             wait, response = RESPONSES[request]
@@ -140,7 +152,23 @@ FAULTS = {
 }
 
 
-def rehearse(queue, *, trace=print, fault=None, sheet=1):
+POCKET_FAULTS = {name: item for name, item in FAULTS.items() if name != "stuck-wing"}
+POCKET_FAULTS.update(
+    {
+        "missing-pocket": ("support", {"pocket_fitted": False}),
+        "hung-page": ("repark", {"stack_clear": False}),
+        "early-drop": ("runout", {"drop": True}),
+        "no-drop": ("raise_exit", {"drop": False, "seat": False}),
+        "stuck-drop": ("raise_exit", {"seat": False}),
+        "no-seat": ("raise_exit", {"seat": False}),
+        "stuck-seat": ("raise_exit", {}),
+        "early-seat": ("raise_exit", {"seat": True}),
+        "second-drop": ("settle", {"drop": True}),
+    }
+)
+
+
+def rehearse(queue, *, trace=print, fault=None, sheet=1, receiver="wings"):
     from openplotter.batch import Coordinator
     from openplotter.job import program
     from openplotter.virtual import run
@@ -151,19 +179,24 @@ def rehearse(queue, *, trace=print, fault=None, sheet=1):
             # The X homing trip from centre exceeds the generic 12 s timeout.
             return 25.0 if self.phase == "register" else super().duration
 
-    if not 1 <= sheet <= queue.size <= 10 or fault is not None and fault not in FAULTS:
+    faults = POCKET_FAULTS if receiver == "pocket" else FAULTS
+    if not 1 <= sheet <= queue.size <= 10 or fault is not None and fault not in faults:
         raise ValueError("expected one to ten sheets and a valid trial fault")
 
     def inject(rig, beat, reply):
-        state, overrides = FAULTS[fault]
+        state, overrides = faults[fault]
         if rig.unit.state == state:
             rig.frame.update(overrides)
+            if fault == "stuck-drop" and rig.now - rig.unit.since >= 120:
+                rig.frame["drop"] = True
+            if fault == "stuck-seat" and rig.now - rig.unit.since >= 246:
+                rig.frame["seat"] = True
             if fault == "heartbeat":
                 return rig.unit.beat, None
         return beat, reply
 
-    sim = Bench()
-    host = WithDatum(queue)
+    sim = Bench(receiver=receiver)
+    host = WithDatum(queue, receiver=receiver)
     for page in range(1, queue.size + 1):
         seconds = run(program(host.job.drawing)[0]).seconds
         since = sim.now
@@ -171,7 +204,8 @@ def rehearse(queue, *, trace=print, fault=None, sheet=1):
         while sim.unit.active:
             confirmation = sim.scan(inject if fault and sheet == page else None)
             if sim.unit.fault:
-                host.confirm(sim.unit.fault, (sim.now - since) / 1000)
+                reason = sim.unit.fault.removeprefix(host.phase + ": ")
+                host.confirm(reason, (sim.now - since) / 1000)
                 return host
             if confirmation:
                 host.confirm(confirmation, (sim.now - since) / 1000)
@@ -193,15 +227,22 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
-    parser.add_argument("--fault", choices=FAULTS)
+    parser.add_argument("--receiver", choices=("wings", "pocket"), default="wings")
+    parser.add_argument("--fault", choices=sorted(set(FAULTS) | set(POCKET_FAULTS)))
     parser.add_argument("--sheet", type=int, default=1)
     args = parser.parse_args()
     try:
-        host = rehearse(load(args.manifest), fault=args.fault, sheet=args.sheet)
+        host = rehearse(
+            load(args.manifest),
+            fault=args.fault,
+            sheet=args.sheet,
+            receiver=args.receiver,
+        )
     except (OSError, RuntimeError, ValueError) as exc:
         parser.error(str(exc))
     if host.fault:
-        parser.exit(1, f"Held after {host.completed} sheets ({host.fault})\n")
+        noun = "sheet" if host.completed == 1 else "sheets"
+        parser.exit(1, f"Held after {host.completed} {noun} ({host.fault})\n")
     print(f"Completed {host.completed} sheets in simulation")
 
 

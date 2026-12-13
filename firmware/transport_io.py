@@ -80,3 +80,13 @@ class AngleCounter:
             self.peak = max(self.peak, position)
         self.previous = angle
         return self.peak
+
+
+# Pocket only. No wing outputs. GP10 samples the separate seating pulse.
+POCKET_GPIO = {pin: name for pin, name in GPIO.items() if pin not in (10, 11)}
+POCKET_GPIO[10] = "seat"
+POCKET_EXPANDER = (
+    EXPANDER[:5]
+    + ("pocket_fitted", "stack_clear", "stop_ok", None, None)
+    + EXPANDER[10:]
+)

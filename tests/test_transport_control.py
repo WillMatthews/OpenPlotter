@@ -332,3 +332,159 @@ class Cycle(unittest.TestCase):
         b.unit.start(b.now, **START)
         self.assertEqual(b.unit.state, "prepare")
         self.assertGreater(b.unit.serial, 1)
+
+
+class Pocket(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.saved = {}
+        bench = Bench(4096, receiver="pocket")
+        bench.start()
+        while bench.unit.active:
+            stage = bench.unit.state
+            if stage not in cls.saved:
+                cls.saved[stage] = deepcopy(bench)
+            bench.scan()
+        cls.done = bench
+
+    def stage(self, name):
+        return deepcopy(self.saved[name])
+
+    def test_switch_profile(self):
+        from firmware.transport_control import POCKET_SWITCHES, WING_CONTACTS
+        from firmware.transport_io import POCKET_EXPANDER, POCKET_GPIO
+
+        self.assertFalse(set(POCKET_SWITCHES) & set(WING_CONTACTS))
+        frame = rest("pocket")
+        self.assertEqual(
+            set(frame), set(POCKET_SWITCHES) | set(COUNTERS) | {"thickness"}
+        )
+        pins = list(POCKET_GPIO.values()) + [v for v in POCKET_EXPANDER if v]
+        self.assertEqual(len(pins), len(set(pins)))
+        self.assertTrue(set(frame) <= set(pins))
+        self.assertEqual(POCKET_GPIO[10], "seat")
+        self.assertNotIn(11, POCKET_GPIO)
+        with self.assertRaises(ValueError):
+            Bench(receiver="automatic")
+        for k in ("pocket_fitted", "stack_clear", "seat"):
+            with self.subTest(missing=k):
+                b = Bench(receiver="pocket")
+                del b.frame[k]
+                b.scan()
+                self.assertEqual(b.unit.state, "held")
+                self.assertEqual(b.unit.intents(), {})
+
+    def test_fresh_receiver_before_start_and_during_plot(self):
+        for key in ("pocket_fitted", "stack_clear", "drop", "seat"):
+            with self.subTest(key=key):
+                b = Bench(receiver="pocket")
+                b.frame[key] = not b.frame[key]
+                b.scan()
+                with self.assertRaises(RuntimeError):
+                    b.start()
+                b = self.stage("plot")
+                b.frame[key] = not b.frame[key]
+                b.scan()
+                self.assertEqual(b.unit.state, "held")
+                self.assertIsNone(b.unit.request)
+                self.assertEqual(b.unit.intents(), {})
+                self.assertEqual(b.unit.completed, 0)
+
+    def test_no_wing_requests_or_contacts(self):
+        self.assertEqual(self.done.unit.completed, 1)
+        self.assertNotIn("open", self.saved)
+        self.assertNotIn("close", self.saved)
+        for bench in self.saved.values():
+            self.assertNotIn("wings", bench.unit.intents())
+            self.assertNotIn("left_closed", bench.frame)
+        self.assertNotIn("wings", self.done.actuators)
+
+    def test_pulses_during_lift_wait_for_confirmation(self):
+        b = self.stage("raise_exit")
+        while b.now - b.unit.since < 300:
+            self.assertIsNone(b.scan())
+        self.assertEqual(b.unit.delivery, "done")
+        self.assertFalse(b.frame["exit_up"])
+        while b.unit.active:
+            b.scan(lambda rig, beat, reply: (beat, rig.frame.update(exit_up=False)))
+        self.assertEqual(b.unit.fault, "raise_exit: timeout")
+
+    def test_delayed_drop_after_lift_and_rearm(self):
+        b = self.stage("raise_exit")
+        while b.unit.state == "raise_exit":
+            b.scan(
+                lambda rig, beat, reply: (
+                    beat,
+                    rig.frame.update(drop=False, seat=False),
+                )
+            )
+        self.assertEqual(b.unit.state, "fall")
+        b.frame["drop"] = True
+        b.until("land")
+        b.frame["drop"] = False
+        b.until("settle")
+        self.assertEqual(b.unit.confirmation, "drop_seen_clear")
+        for _ in range(20):
+            b.scan()
+        b.frame["seat"] = True
+        for _ in range(5):
+            b.scan()
+        b.frame["seat"] = False
+        b.until("grip")
+        self.assertGreaterEqual(b.now - b.unit.seated_at, 500)
+        b.until("disarmed")
+        self.assertEqual(b.unit.completed, 1)
+        b.start()
+        b.until("raise_exit")
+        self.assertEqual(b.unit.delivery, "wait")
+        while b.unit.active:
+            b.scan(lambda rig, beat, reply: (beat, rig.frame.update(seat=False)))
+        self.assertEqual(b.unit.fault, "settle: timeout, seat missing")
+        self.assertEqual(b.unit.completed, 1)
+
+    def test_short_and_invalid_pulses(self):
+        def trial(case):
+            b = self.stage("raise_exit")
+
+            def inject(rig, beat, reply):
+                age = rig.now - rig.unit.since
+                if rig.unit.state == "raise_exit":
+                    if case == "drop":
+                        rig.frame.update(drop=age == 180, seat=False)
+                    elif case == "seat":
+                        rig.frame.update(seat=age == 250)
+                    elif case == "reclose":
+                        rig.frame.update(exit_down=age >= 160)
+                    elif case == "early":
+                        rig.frame.update(drop=True)
+                return beat, reply
+
+            while b.unit.active:
+                b.scan(inject)
+            self.assertEqual(b.unit.completed, 0)
+            self.assertEqual(b.unit.state, "held")
+            return b.unit.fault
+
+        self.assertEqual(trial("drop"), "fall: timeout, drop missing")
+        self.assertEqual(trial("seat"), "settle: timeout, seat missing")
+        self.assertIn("reclosed", trial("reclose"))
+        self.assertIn("before release", trial("early"))
+
+    def test_reset_needs_empty_beam_and_stack_clear(self):
+        b = self.stage("settle")
+        b.frame["stack_clear"] = False
+        b.scan()
+        self.assertEqual(b.unit.state, "held")
+        for key in ("stack_clear", "seat", "drop", None):
+            frame = {**rest("pocket"), **b.unit.counts}
+            if key:
+                frame[key] = not frame[key]
+            for _ in range(5):
+                b.now += 2
+                b.unit.tick(b.now, frame, b.unit.beat + 1)
+            if key:
+                with self.assertRaises(RuntimeError):
+                    b.unit.reset(b.now, **CHECKS)
+        b.unit.reset(b.now, **CHECKS)
+        self.assertEqual(b.unit.state, "disarmed")
+        self.assertEqual(b.unit.completed, 0)

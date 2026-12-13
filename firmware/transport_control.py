@@ -6,13 +6,17 @@ desired state in a model. It must never be connected directly to a driver.
 
 MOTORS = ("picker", "separator", "relay", "exit")
 COUNTERS = tuple(m + "_count" for m in MOTORS)
+WING_PAIRS = (("left_open", "left_closed"), ("right_open", "right_closed"))
 PAIRS = (
-    ("relay_up", "relay_down"),
-    ("exit_up", "exit_down"),
-    ("left_open", "left_closed"),
-    ("right_open", "right_closed"),
-    ("grit_left_up", "grit_left_down"),
-    ("grit_right_up", "grit_right_down"),
+    (
+        ("relay_up", "relay_down"),
+        ("exit_up", "exit_down"),
+    )
+    + WING_PAIRS
+    + (
+        ("grit_left_up", "grit_left_down"),
+        ("grit_right_up", "grit_right_down"),
+    )
 )
 SWITCHES = (
     "stock",
@@ -38,6 +42,18 @@ BASE_HIGH = (
     "drive_a_ok",
     "drive_b_ok",
     "stop_ok",
+)
+
+POCKET_PAIRS = tuple(pair for pair in PAIRS if pair not in WING_PAIRS)
+WING_CONTACTS = tuple(name for pair in WING_PAIRS for name in pair)
+POCKET_SWITCHES = tuple(k for k in SWITCHES if k not in WING_CONTACTS) + (
+    "pocket_fitted",
+    "stack_clear",
+    "seat",
+)
+POCKET_HIGH = tuple(k for k in BASE_HIGH if k not in WING_CONTACTS) + (
+    "pocket_fitted",
+    "stack_clear",
 )
 
 DEBOUNCE = 4
@@ -141,7 +157,14 @@ WINGS_OPEN = ("open", "fall", "land", "settle")
 class Transport:
     """Call tick with a complete frame every 1–2 ms, including while disarmed."""
 
-    def __init__(self, counts_per_rev=256):
+    def __init__(self, counts_per_rev=256, *, receiver="wings"):
+        if receiver not in ("wings", "pocket"):
+            raise ValueError("unknown receiver")
+        self.receiver = receiver
+        self.pocket = receiver == "pocket"
+        self.switches = POCKET_SWITCHES if self.pocket else SWITCHES
+        self.high = POCKET_HIGH if self.pocket else BASE_HIGH
+        self.pairs = POCKET_PAIRS if self.pocket else PAIRS
         if type(counts_per_rev) is not int or counts_per_rev not in (256, 4096):
             raise ValueError("expected 256 pulse or 4096 angle counts per turn")
         self.scale = counts_per_rev // PULSES_PER_REV
@@ -168,20 +191,22 @@ class Transport:
         if not self.active or self.state == "prepare":
             return {}
         s = self.state
-        return {
+        result = {
             "forward": DRIVES.get(s, ()),
             "relay": "down" if s in RELAY_DOWN else "up",
             "exit": "down" if s in EXIT_DOWN else "up",
             "grit": "up" if s in GRIT_UP else "down",
-            "wings": "open" if s in WINGS_OPEN else "closed",
         }
+        if not self.pocket:
+            result["wings"] = "open" if s in WINGS_OPEN else "closed"
+        return result
 
     def _stable(self, key, value=True):
         return self.raw.get(key) == value and self.last - self.changed[key] >= DEBOUNCE
 
     def _base(self):
         return self._stable("thickness", 0) and all(
-            self._stable(k, k in BASE_HIGH) for k in SWITCHES if k != "stock"
+            self._stable(k, k in self.high) for k in self.switches if k != "stock"
         )
 
     def start(self, now, *, path_clear, tray_free, dry_ms, plot_ms):
@@ -260,12 +285,12 @@ class Transport:
             self.beat = beat
             self.beat_at = now
         if not isinstance(frame, dict) or any(
-            type(frame.get(k)) is not bool for k in SWITCHES
+            type(frame.get(k)) is not bool for k in self.switches
         ):
             return "missing digital input"
         if any(not frame[k] for k in ("drive_a_ok", "drive_b_ok", "stop_ok")):
             return "drive or stop fault"
-        if any(frame[a] and frame[b] for a, b in PAIRS):
+        if any(frame[a] and frame[b] for a, b in self.pairs):
             return "contradictory switches"
         if type(frame.get("thickness")) is not int or frame["thickness"] not in (0, 1):
             return "double or ambiguous sheet"
@@ -281,7 +306,7 @@ class Transport:
             ):
                 return "unexpected shaft motion"
             self.counts[key] = count
-        for key in SWITCHES + ("thickness",):
+        for key in self.switches + ("thickness",):
             if self.raw.get(key) != frame[key]:
                 self.raw[key] = frame[key]
                 self.changed[key] = now
@@ -300,9 +325,42 @@ class Transport:
                 self.running[motor] = (now, count)
         return None
 
+    def _pocket_feedback(self):
+        # The sheet can fall before exit_up. Keep independent edge history
+        # during the lift and only acknowledge delivery after the lift is up.
+        if not self.raw["pocket_fitted"]:
+            return "pocket missing"
+        if not self.raw["stack_clear"]:
+            return "stack obstructed"
+        drop, seat = self.raw["drop"], self.raw["seat"]
+        if self.state not in ("raise_exit", "fall", "land", "settle"):
+            return "unexpected pocket event" if drop or seat else None
+        if self.raw["exit_down"] and self.delivery != "wait":
+            return "exit reclosed during drop"
+        if drop and not self._stable("exit_down", False):
+            return "drop before release"
+        if drop and self.delivery not in ("wait", "passing"):
+            return "second drop"
+        if seat and self.delivery not in ("arrive", "seating"):
+            return "unexpected seat"
+        if self.delivery == "wait" and self._stable("drop"):
+            self.delivery = "passing"
+        elif self.delivery == "passing" and self._stable("drop", False):
+            self.delivery = "arrive"
+        elif self.delivery == "arrive" and self._stable("seat"):
+            self.delivery = "seating"
+        elif self.delivery == "seating" and self._stable("seat", False):
+            self.delivery = "done"
+            self.seated_at = self.last
+        return None
+
     def _interlock(self):
         s = self.state
         # Loss of required feedback takes effect on the first raw sample.
+        if self.pocket:
+            fault = self._pocket_feedback()
+            if fault:
+                return fault
         if s in ("prepare", "support") and (not self._base() or not self.raw["stock"]):
             return "lost rest position or stock"
         if s == "load_release" and not self.raw["stock"]:
@@ -346,11 +404,12 @@ class Transport:
             ):
                 return "grit position"
             if (
-                s not in ("open", "close")
+                not self.pocket
+                and s not in ("open", "close")
                 and not self.raw[side + ("_open" if s in WINGS_OPEN else "_closed")]
             ):
                 return "wing position"
-        if s not in ("fall", "land") and self.raw["drop"]:
+        if not self.pocket and s not in ("fall", "land") and self.raw["drop"]:
             return "unexpected drop"
         if s in ("load_release", "unindex", "pad", "index") and self.raw["thickness"]:
             return "early thickness reading"
@@ -436,6 +495,15 @@ class Transport:
         elif s == "dry":
             limit = self.dry_ms + MAX_GAP
         if elapsed > limit:
+            if self.pocket and s in ("fall", "land", "settle"):
+                reason = {
+                    "wait": "drop missing",
+                    "passing": "drop did not clear",
+                    "arrive": "seat missing",
+                    "seating": "seat did not clear",
+                    "done": "insufficient settling time",
+                }[self.delivery]
+                return self.stop("timeout, " + reason)
             return self.stop("timeout")
         error = self._interlock()
         if error:
@@ -457,7 +525,10 @@ class Transport:
         if s == "prepare" and reply:
             enter("support", "input_ready_path_clear_tray_free")
         elif s == "support":
-            enter("load_release", "supports_closed")
+            enter(
+                "load_release",
+                "pocket_fitted_stack_clear" if self.pocket else "supports_closed",
+            )
         elif s == "load_release" and on("grit_left_up") and on("grit_right_up"):
             self.pick_count = self.counts["picker_count"]
             enter("unindex")
@@ -538,7 +609,27 @@ class Transport:
             s == "runout"
             and self.counts["exit_count"] - self.runout_count >= RUNOUT * self.scale
         ):
+            if self.pocket:
+                self.delivery = "wait"
             enter("raise_exit")
+        elif self.pocket and s in ("raise_exit", "fall", "land"):
+            if s == "raise_exit" and not on("exit_up"):
+                return
+            if self.delivery == "wait":
+                if s != "fall":
+                    enter("fall")
+            elif self.delivery == "passing":
+                if s != "land":
+                    enter("land")
+            else:
+                enter("settle", "drop_seen_clear")
+        elif self.pocket and s == "settle":
+            if (
+                self.delivery == "done"
+                and elapsed >= 500
+                and self.last - self.seated_at >= 500
+            ):
+                enter("grip", "sheet_seated")
         elif s == "raise_exit" and on("exit_up"):
             enter("open")
         elif s == "open" and on("left_open") and on("right_open"):
@@ -557,4 +648,4 @@ class Transport:
             if not self._base():
                 return self.stop("path not clear")
             self.completed += 1
-            enter("disarmed", "supports_closed")
+            enter("disarmed", "pocket_ready" if self.pocket else "supports_closed")
