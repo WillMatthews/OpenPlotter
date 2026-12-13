@@ -1,5 +1,7 @@
 # Run the offline checks
 
+[13 December verification record and download checksums](2026-12-13.md)
+
 Use Python 3.12 from the repository root. The runner launches a separate interpreter for each area, so CAD, controller and host modules can have different dependencies. Use the same environment as the [batch simulator](../docs/simulation.md).
 
 ```sh

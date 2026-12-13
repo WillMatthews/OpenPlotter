@@ -6,7 +6,7 @@ A shelf-mounted plotter for landscape A4. Two grit wheels on one shaft move the 
 
 **Engineering prototype.** This is a CAD render. No hardware has been built or ordered. You can rehearse a queue offline. Loading, transfer and recovery still need supervision. Unattended operation is disabled.
 
-[Explore both machines in 3D](cad/explorer/) · [Try Studio](host/studio/) · [Build readiness](docs/readiness.md) · [Run the checks](checks/)
+[Explore both machines in 3D](cad/explorer/) · [Try Studio](host/studio/) · [Build readiness](docs/readiness.md) · [Verification record](checks/2026-12-13.md) · [Run the checks](checks/)
 
 ## Where to start
 
