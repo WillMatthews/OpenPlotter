@@ -29,26 +29,49 @@ def check_stl(path):
 
 
 def verify():
-    for name in (
-        "rig",
-        "economy",
-        "bearing_coupon",
-        "sensor_holder",
-        "left_arm",
-        "right_arm",
-        "left_cheek",
-        "right_cheek",
-    ):
-        model = cq.importers.importStep(str(OUT / f"{name}.step"))
+    assemblies = {
+        "rig": 33,
+        "economy": 33,
+        "batch": 135,
+        "case/cabinet": 28,
+        "motion/assembly": 81,
+        "feeder/feeder": 33,
+        "jig/jig": 55,
+        "tray/catcher": 17,
+    }
+    # Detect missing exports as well as broken geometry.
+    for name, count in assemblies.items():
+        path = OUT / f"{name}.step"
+        model = cq.importers.importStep(str(path))
         solids = model.solids().vals()
-        assembly = name in {"rig", "economy"}
-        if len(solids) != (33 if assembly else 1) or not all(
-            s.isValid() for s in solids
-        ):
-            raise ValueError(f"{name}: invalid STEP")
-        if not assembly:
-            check_stl(OUT / f"{name}.stl")
+        if len(solids) != count or not all(s.isValid() for s in solids):
+            raise ValueError(f"{name}: expected {count} valid solids")
         print(f"{name} OK")
+    for folder, count in {
+        "": 6,
+        "jig": 13,
+        "motion": 8,
+        "case": 21,
+        "covers": 4,
+        "feeder": 10,
+        "tray": 8,
+    }.items():
+        files = list((OUT / folder).glob("*.stl"))
+        if len(files) != count:
+            raise ValueError(
+                f"{folder or 'rig'}: expected {count} STLs, found {len(files)}"
+            )
+        for path in files:
+            check_stl(path)
+            if folder in ("", "motion"):
+                obj = (
+                    cq.importers.importStep(str(path.with_suffix(".step")))
+                    .solids()
+                    .vals()
+                )
+                if len(obj) != 1 or not obj[0].isValid():
+                    raise ValueError(f"Invalid part {path.stem}")
+        print(f"{folder or 'rig'}: {count} printable meshes checked")
 
 
 if __name__ == "__main__":

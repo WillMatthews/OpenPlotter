@@ -4,7 +4,7 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 
 ![OpenPlotter with the proposed top feeder, long pen and catch tray](docs/batch.png)
 
-**Prototype status** — This is a Blender render of the CAD assembly. The hardware has not been built or tested. The SVG workflow runs offline. The single-sheet sender requires a commissioned controller. Batch handling is simulated. Start with the [paper drive test](docs/bench.md) before buying the rest of the machine.
+**Prototype status** — This is a Blender render of the CAD assembly. The hardware has not been built or tested. The SVG workflow runs offline. The single-sheet sender requires a commissioned controller. Batch handling is simulated. Start with the [single-wheel hand jig](docs/jig.md) and [paper drive test](docs/bench.md) before buying the rest of the machine.
 
 [Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
 
@@ -49,12 +49,13 @@ Use a separate environment for CadQuery. The STEP and STL files are in [cad/out]
 python3.12 -m venv .cad-env
 .cad-env/bin/python -m pip install -r cad/requirements.txt
 .cad-env/bin/python cad/rig.py --render
-.cad-env/bin/python cad/verify.py
+.cad-env/bin/python cad/jig.py
 .cad-env/bin/python cad/case.py
 .cad-env/bin/python cad/motion.py
 .cad-env/bin/python cad/feeder.py
 .cad-env/bin/python cad/tray.py
 .cad-env/bin/python cad/batch.py
+.cad-env/bin/python cad/verify.py
 ```
 
 For optional images with Blender 5.0 run

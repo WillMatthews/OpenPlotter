@@ -21,7 +21,7 @@ The window slopes 7° up towards the back. Order two polished rectangular 3 mm s
 Run from the repo root with the environment from the README.
 
 ```sh
-.venv/bin/python cad/case.py
+.cad-env/bin/python cad/case.py
 blender -b --python-exit-code 1 -P cad/studio.py
 ```
 
