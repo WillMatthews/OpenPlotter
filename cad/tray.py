@@ -95,7 +95,7 @@ def export():
                 "sheet": (block(0, rear - 105, 54.35, 297, 210, 0.1), "paper", False),
             }
         )
-    DEST.mkdir(exist_ok=True)
+    DEST.mkdir(parents=True, exist_ok=True)
     model = cq.Assembly(name="Catcher")
     for n, (part, _, printed) in base.items():
         model.add(part, name=n)

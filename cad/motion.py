@@ -123,7 +123,7 @@ def export():
         for lift in (0, 4):
             all_parts = {**fixed, **moving(x, lift)}
             check(all_parts)
-    DEST.mkdir(exist_ok=True)
+    DEST.mkdir(parents=True, exist_ok=True)
     for name, part in (
         [(n, gantry()[n][0]) for n in ("left_shelf", "right_shelf", "left_stand")]
         + [("carriage", carriage()), ("belt_link", link())]

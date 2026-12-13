@@ -138,8 +138,8 @@ def export():
     for angle in (1, 30, 60, 85):
         lid = parts["window"][0].rotate(HINGE, (1, 110, 112), -angle)
         check(dict(full, window=(lid, "smoke", None)))
-    DEST.mkdir(exist_ok=True)
-    MESH.mkdir(exist_ok=True)
+    DEST.mkdir(parents=True, exist_ok=True)
+    MESH.mkdir(parents=True, exist_ok=True)
     files = []
     model = cq.Assembly(name="Cabinet")
     for name, (p, color, bed) in parts.items():

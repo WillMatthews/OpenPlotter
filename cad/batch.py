@@ -64,13 +64,13 @@ def export():
     items["active"] = (block(0, -34, 54.35, 297, 210, 0.10), "paper", None)
     items["finished"] = (block(0, -170, -1.8, 297, 210, 0.4), "paper", None)
     check(items)
-    (OUT / "covers").mkdir(exist_ok=True)
+    (OUT / "covers").mkdir(parents=True, exist_ok=True)
     for n, (p, _, bed) in covers().items():
         path = OUT / "covers" / f"{n}.stl"
         cq.exporters.export(on_bed(p, bed), str(path))
         check_stl(path)
     model = cq.Assembly(name="OpenPlotterBatch")
-    MESH.mkdir(exist_ok=True)
+    MESH.mkdir(parents=True, exist_ok=True)
     files = []
     for n, (p, color, _) in items.items():
         model.add(p, name=n)
