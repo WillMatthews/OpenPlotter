@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="610" viewBox="0 0 1120 610">
+ <defs>
+  <g id="station">
+   <rect x="-37.8" y="-94.5" width="75.6" height="189" fill="#fff" stroke="#00817a" stroke-width="2" rx="4"/>
+   <circle cy="-64.8" r="5.4"/><circle r="5.4"/><circle cy="64.8" r="5.4"/>
+   <circle cy="-64.8" r="13" stroke="#00817a" stroke-width="2" fill="none"/>
+   <circle cy="64.8" r="13" stroke="#00817a" stroke-width="2" fill="none"/>
+   <circle r="13" stroke="#00817a" stroke-width="2" fill="none" stroke-dasharray="4 3"/>
+  </g>
+  <g id="paper"><circle r="4.05"/><circle r="14" stroke="#bf4d27" stroke-width="2.8" fill="none"/></g>
+ </defs>
+ <rect width="1120" height="610" fill="#f6f4ed"/>
+ <g font-family="DejaVu Sans, sans-serif" fill="#182f39">
+ <text x="48" y="42" font-size="17" font-weight="bold">OPENPLOTTER     /     M1     +     CAMERA SETUP</text>
+ <text x="1070" y="42" text-anchor="end" font-size="17">Top view   ·   all dimensions in mm</text>
+ <path d="M48 62H1072" stroke="#49636a"/>
+ <text x="48" y="106" font-size="30" font-weight="bold">Watch the sheet through each reversal</text>
+ <rect x="20" y="133" width="1080" height="332" rx="12" fill="#e3d8c6"/>
+ <rect x="155" y="144" width="810" height="321" fill="#c5d7d8"/>
+ <path d="M159.05 465V157.05H960.95V465" stroke="#788e96" stroke-width="1.5" fill="#fff"/>
+ <g fill="#111">
+  <use href="#station" x="111.8" y="315"/><use href="#station" x="1008.2" y="315"/>
+  <use href="#paper" x="195.5" y="315"/><use href="#paper" x="924.5" y="315"/>
+ </g>
+ <rect x="57.8" y="207" width="1004.4" height="216" rx="6" fill="none" stroke="#3b5054" stroke-width="1.5" stroke-dasharray="10 6"/>
+ <g text-anchor="middle" font-size="17">
+ <text x="560" y="189">Rear edge of A4   ·   CAD Y 202.5</text>
+ <text x="560" y="244" font-weight="bold">Camera centred over X 0, Y 144</text>
+ <text x="560" y="272" fill="#47646b">372 × 80 example crop</text>
+ <path d="M219 315H901M219 309V321M901 309V321" stroke="#bf4d27" stroke-width="1.6"/>
+ <rect x="464" y="299" width="192" height="32" fill="white"/>
+ <text x="560" y="321" fill="#bf4d27" font-weight="bold">270 between dots</text>
+ <path d="M560 346V383M549 372L560 383L571 372" fill="none" stroke="#182f39" stroke-width="3"/>
+ <text x="560" y="408">Feed towards the operator</text>
+ </g>
+ <g font-size="17">
+ <circle cx="60" cy="508" r="9" fill="none" stroke="#00817a" stroke-width="2"/>
+ <text x="80" y="514">Four fixed calibration marks</text>
+ <circle cx="395" cy="508" r="9" fill="none" stroke="#00817a" stroke-dasharray="4 3" stroke-width="2"/>
+ <text x="414" y="514">Two stationary check marks</text>
+ <circle cx="758" cy="508" r="9" fill="none" stroke="#bf4d27" stroke-width="2"/>
+ <text x="778" y="514">Two moving paper marks</text>
+ <text x="48" y="566" fill="#49636a">Targets sit level with the sheet. The nip is 144 mm below the dot line, outside this view.</text>
+ </g></g>
+</svg>

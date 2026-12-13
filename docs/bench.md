@@ -54,7 +54,7 @@ python3 -m firmware.shuttle --cycles 200 --stroke 180 --speed 20 > tracking.nc
 3. Mark both edges at cycle zero. The long file pauses with M0 every 20 returns. Use a fixed pointer or camera and a scale to record signed offsets without disturbing the sheet. Resume after each reading. Record the final reading after M2. One cycle is 180 out and 180 back. A centred ±180 stroke would lose the sheet.
 4. Increase speed in stages. Repeat at the selected full speed and acceleration on fresh 80 gsm and 160 gsm A4. Keep the logs and photos for each run. A slow checkout alone cannot pass the gate.
 
-Use [the blank measurement log](tracking.csv) once per run. Require a peak-to-peak spread of at most 0.2 mm at **each** edge and no visible skew or damage. Inspect left minus right for drift that a centre reading would hide. Record actual speed, acceleration, stock, spring force, roller diameter and calibration. Tracking and scale must be evaluated separately.
+For photos of both edges, use the [camera targets and reader](witness.md). Use [the blank measurement log](tracking.csv) once per run. Require a peak-to-peak spread of at most 0.2 mm at **each** edge and no visible skew or damage. Inspect left minus right for drift that a centre reading would hide. Record actual speed, acceleration, stock, spring force, roller diameter and calibration. Tracking and scale must be evaluated separately.
 
 **Status** — Both paper stocks remain untested. Hold the carriage build until tracking passes.
 
