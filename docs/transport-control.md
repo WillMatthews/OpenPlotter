@@ -59,7 +59,7 @@ All times below are trial values. The deadlines in `DEADLINES` apply separately 
 | Stack | Confirm the exit lift is up before opening both wings. Require both open contacts, then a blocked and cleared drop beam. Wait 500 ms for settling, close both wings and verify both closed contacts. A transit pulse and delay are only a proxy for a flat stack. |
 | Count | Confirm both grips down, then request return to the empty-machine park position. Count the sheet only after the host confirms Idle and the path is clear. Disarm. |
 
-Minimum travel budgets are 500 ms for the relay lift, 600 ms for the exit lift and 1,000 ms for the grip cam. Their deadlines are 1,100, 1,200 and 1,800 ms respectively. Each needs both time and feedback. Measure full loaded travel and holding torque on the actual hardware. The proposed cam needs a separately sized actuator.
+Minimum travel budgets are 500 ms for the relay lift, 600 ms for the exit lift and 1,000 ms for the grip cam. Their deadlines are 1,100, 1,200 and 1,800 ms respectively. Each needs both time and feedback. Measure full loaded travel and holding torque on the actual hardware. The [actuator stand study](actuators.md) considers an external 4∶1 drive. The slow exit case misses its deadline.
 
 ## Controller contract
 

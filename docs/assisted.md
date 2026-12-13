@@ -1,5 +1,7 @@
 # Assisted A4 prototype
 
+[Optional bench stands for three servo trials](actuators.md)
+
 ![Locations of the three left controls and close-up of the grit release](hardware/controls.jpg)
 
 [Assembly supplement · sheets 11–16](assisted.pdf) · [Common sheets 1–10](assembly.pdf)

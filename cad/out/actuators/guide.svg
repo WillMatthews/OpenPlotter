@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<title>Printed actuator feet on a low bench, left front datum</title>
+<rect width="210" height="297" fill="#faf8f2"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#183941" font-size="3.3">
+<text x="12" y="10" font-size="5.6" font-weight="bold">Actuator stands   /   Left bench edge</text>
+<text x="12" y="17">A4 portrait at 100%   •   Plan from above   •   Dimensions in mm   •   600 × 300 test board</text>
+<path d="M14 20V249H105V20" fill="#eee1ca" stroke="#685d50" stroke-width=".3"/>
+<path d="M105 20V249H110V20" fill="#294850"/>
+<text x="74" y="27" text-anchor="middle">Rear</text>
+<text x="114" y="215" transform="rotate(-90 114 215)">Outside of left cabinet wall  /  X −209</text>
+<text x="13" y="260" transform="rotate(-90 13 260)"></text>
+<path stroke="#0d6963" d="M9 249H111M14 254V243" stroke-width=".6"/>
+<text x="53" y="257">Align at front left</text>
+<rect x="33.30000000000001" y="119.0" width="40" height="66.0" fill="#378a83" fill-opacity=".13" stroke="#267874" stroke-width=".35"/>
+<path d="M67.30000000000001 119.0V185.0" stroke="#478c8b" stroke-width=".25"/>
+<text x="36.30000000000001" y="124.8" font-size="3.6" font-weight="700">Grip</text>
+<circle cx="61.30000000000001" cy="176.0" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M57.80000000000001 176.0h7M61.30000000000001 172.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="41.30000000000001" cy="176.0" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M37.80000000000001 176.0h7M41.30000000000001 172.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="61.30000000000001" cy="146.0" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M57.80000000000001 146.0h7M61.30000000000001 142.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="41.30000000000001" cy="146.0" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M37.80000000000001 146.0h7M41.30000000000001 142.5v7" stroke="#283f49" stroke-width=".16"/>
+<text x="36.30000000000001" y="179.0" font-size="3.3" font-weight="400">Axis height 57.5</text>
+<rect x="19" y="21" width="40" height="66" fill="#378a83" fill-opacity=".13" stroke="#267874" stroke-width=".35"/>
+<path d="M53 21V87" stroke="#478c8b" stroke-width=".25"/>
+<text x="22" y="26.8" font-size="3.6" font-weight="700">Transfer</text>
+<circle cx="47" cy="78" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M43.5 78h7M47 74.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="27" cy="78" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M23.5 78h7M27 74.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="47" cy="48" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M43.5 48h7M47 44.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="27" cy="48" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M23.5 48h7M27 44.5v7" stroke="#283f49" stroke-width=".16"/>
+<text x="22" y="81" font-size="3.3" font-weight="400">Axis height 101.7</text>
+<rect x="30" y="200" width="40" height="93" fill="#378a83" fill-opacity=".13" stroke="#267874" stroke-width=".35"/>
+<path d="M64 200V293" stroke="#478c8b" stroke-width=".25"/>
+<text x="33" y="205.8" font-size="3.6" font-weight="700">Exit</text>
+<circle cx="58" cy="240" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M54.5 240h7M58 236.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="38" cy="240" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M34.5 240h7M38 236.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="58" cy="210" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M54.5 210h7M58 206.5v7" stroke="#283f49" stroke-width=".16"/>
+<circle cx="38" cy="210" r="2.3" fill="#fff" stroke="#bd5421" stroke-width=".3"/><path d="M34.5 210h7M38 206.5v7" stroke="#283f49" stroke-width=".16"/>
+<text x="33" y="287" font-size="3.3" font-weight="400">Axis height 97.1</text>
+<text x="123" y="37" font-size="4.2" font-weight="700">Locate the machine</text>
+<text x="123" y="46" font-size="3.3" font-weight="400">Clamp on a flat test board.</text>
+<text x="123" y="52" font-size="3.3" font-weight="400">Base front flush with board front.</text>
+<text x="123" y="58" font-size="3.3" font-weight="400">Machine centre 300 from left edge.</text>
+<text x="123" y="64" font-size="3.3" font-weight="400">Underside of base 5 above board.</text>
+<text x="123" y="70" font-size="3.3" font-weight="400">Confirm wall and shaft centres.</text>
+<text x="123" y="76" font-size="3.3" font-weight="400">Check hole spacings on the print.</text>
+<text x="123" y="91" font-size="4.2" font-weight="700">Hole centres</text>
+<text x="123" y="99" font-size="3.3" font-weight="400">Across from left   /   Back from front</text>
+<text x="123" y="110" font-size="3.4" font-weight="700">Transfer</text>
+<text x="123" y="116" font-size="3.3" font-weight="400">13,  33     /     171,  201</text>
+<text x="123" y="126" font-size="3.4" font-weight="700">Grip</text>
+<text x="123" y="132" font-size="3.3" font-weight="400">27.3,  47.3     /     73,  103</text>
+<text x="123" y="142" font-size="3.4" font-weight="700">Exit</text>
+<text x="123" y="148" font-size="3.3" font-weight="400">24,  44     /     9,  39</text>
+<text x="123" y="165" font-size="4.2" font-weight="700">Before drilling</text>
+<text x="123" y="174" font-size="3.3" font-weight="400">Use all four centres per stand.</text>
+<text x="123" y="180" font-size="3.3" font-weight="400">Each foot has Ø4.6 clearances.</text>
+<text x="123" y="186" font-size="3.3" font-weight="400">Trial-fit a single servo first.</text>
+<text x="123" y="192" font-size="3.3" font-weight="400">Align by shaft with the drives off.</text>
+<text x="123" y="198" font-size="3.3" font-weight="400">Move the entire pattern if needed.</text>
+<text x="123" y="204" font-size="3.3" font-weight="400">Mark through the fitted foot.</text>
+<text x="123" y="210" font-size="3.3" font-weight="400">Check below before drilling.</text>
+<text x="123" y="216" font-size="3.3" font-weight="400">Use a supported test fixture only.</text>
+<text x="123" y="235" font-size="4.2" font-weight="700">Front overhang</text>
+<text x="123" y="244" font-size="3.3" font-weight="400">The exit foot projects 44 forward.</text>
+<text x="123" y="250" font-size="3.3" font-weight="400">Keep all four fixings on the bench.</text>
+<text x="123" y="256" font-size="3.3" font-weight="400">Support the exit roller separately.</text>
+<text x="123" y="262" font-size="3.3" font-weight="400">Do not rely on the drive for support.</text>
+<path d="M125 280h50m-50 -2v4m50 -4v4" stroke="#183941" stroke-width=".45"/>
+<text x="150" y="276" text-anchor="middle">50 mm check</text>
+</g></svg>
