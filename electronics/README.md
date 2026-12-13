@@ -2,7 +2,7 @@
 
 [Open the 77-page drawing book](boards.pdf) · [Installed optics](paper/locations.svg) · [Cabinet drill guide](transport/mount/base.svg) · [Parts, assembly costs and stock risks](assembly/)
 
-[Assembled plotter and service drawings](installed/) · [Wire labels and connectors](loom/) · [Encoder cable lengths and fit](routes/)
+[Assembled plotter and service drawings](installed/) · [Wire labels and connectors](loom/) · [Temperature study and probe map](heat/) · [Encoder cable lengths and fit](routes/)
 
 Select a board to inspect its populated 3D model, front and back, copper layers, mounting dimensions, schematic and factory files. Each image is a separate view with its own scale.
 

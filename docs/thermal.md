@@ -1,5 +1,7 @@
 # Heat on a wall shelf
 
+For the custom boards, see [Motion and transport temperatures, power budgets and probe map](../electronics/heat/). This page covers the earlier controller configuration.
+
 **Check the printed Y motor mount before committing to ten sheets.** In the standard geometry, the model puts it at 45 °C after an hour, 50 °C after two hours and 52 °C under the equivalent steady load. The outside cover averages only 26 °C at two hours. A cool lid can hide a hot bracket.
 
 The headline case assumes clear inlets. A projection through the original deck support leaves only 6.5 of 16 slot areas in direct view. Applying that ratio gives a 51.2 °C Y mount and 65.8 °C driver after two hours. A local notch restores the aperture in CAD. Flow can turn around obstructions, and aperture alone cannot establish heat transfer.
