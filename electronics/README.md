@@ -2,7 +2,7 @@
 
 [![Encoder board and connector](angle/preview.png)](angle/)
 
-The A1 boards are engineering prototypes. The first downloadable set is the [roller encoder](angle/). Each page includes component and solder sides, a mounting drawing, schematic and individual copper plots. Use [the build status](../docs/readiness.md) alongside these drawings. CAD clearance and KiCad checks cannot demonstrate sensor performance, power integrity, thermal margins or paper registration.
+The A1 boards are engineering prototypes. Start with the [roller encoder](angle/) or the [front controls](panel/). Each page includes component and solder sides, a mounting drawing, schematic and individual copper plots. Use [the build status](../docs/readiness.md) alongside these drawings. CAD clearance and KiCad checks cannot demonstrate sensor performance, power integrity, thermal margins or paper registration.
 
 ## Before a quote
 

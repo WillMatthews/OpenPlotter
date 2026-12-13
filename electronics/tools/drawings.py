@@ -117,7 +117,7 @@ def render(b, tmp, cli, side, iso=False):
         "--height",
         "1320",
         "--quality",
-        "high",
+        "high" if iso else "basic",
         "--side",
         side,
         "--background",
