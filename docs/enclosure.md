@@ -1,5 +1,7 @@
 # Cabinet · A4 / 01
 
+[Cabinet print packs and illustrated bed maps](../cad/printset/) · [Full-width panels and cut lists](../cad/panels/)
+
 ![Left end of the control panel](panel.png)
 
 The warm shell frames a graphite control strip. The orange Load key and three diagonal stripes pick out the paper entry side. The rear vents echo the intake slots below the badge. Keep the satin surface on the broad panels and reserve gloss for the smoked acrylic. The label, LED and spirograph print are Blender artwork. The image is a design study, not a photograph of a working plotter.

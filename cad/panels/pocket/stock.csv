@@ -1,0 +1,13 @@
+part,colour,width_mm,height_mm,stock_mm,internal_cuts,length_mm
+endL,ink,48.0,7.0,4,0,110.0
+endR,ink,48.0,7.0,4,0,110.0
+roof,bone,408.0,95.4,4,38,4632.9
+back,bone,408.0,108.0,4,1,1684.0
+apron,bone,408.0,46.0,4,16,1622.3
+throat,ink,408.0,6.0,4,0,828.0
+fascia,ink,408.0,35.0,4,4,1081.5
+sill,ink,359.0,11.0,4,0,740.0
+lipL,bone,24.0,146.0,4,0,340.0
+lipR,bone,24.0,146.0,4,0,340.0
+sideL,bone,124.0,250.0,5,10,968.5
+sideR,bone,124.0,250.0,5,3,767.4

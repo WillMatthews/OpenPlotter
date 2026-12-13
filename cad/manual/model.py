@@ -68,6 +68,10 @@ def frame():
             del result[hand + "_" + stock]
     result["riser_-30"] = (e.riser(), "wood", None)
     kit = release.release()
+    # Hand kit uses bought bushes and inner-race washers. Pocket prints them.
+    for name in ("pivot_bushL", "pivot_bushR", "axle_washerL", "axle_washerR"):
+        part, shade, _ = kit[name]
+        kit[name] = (part, shade, None)
     for group in (
         seats(result.pop("base")[0]),
         motion.gantry(),

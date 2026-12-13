@@ -1,5 +1,7 @@
 # A sewn pocket for A4 drawings
 
+[Cabinet print packs and illustrated bed maps](../cad/printset/)
+
 ![Shelf-mounted OpenPlotter with its blue-grey fabric pocket](fabric.png)
 
 **Preferred receiver for the next bench trial.** Two slim rods support a lined pocket. A thin removable insert keeps the bottom open. The front face has no hardware, and there are no moving tray wings under the drawing. The shelf image is a Blender design study. The folds are illustrative. Measurements and tests below use the rod and stitch locations.

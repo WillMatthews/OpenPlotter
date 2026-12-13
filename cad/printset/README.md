@@ -1,0 +1,50 @@
+# Cabinet print packs
+
+Choose **one** row. Each zip includes one copy of every bed and a part list. Match numbers on the illustrated pages to the installed names before removing similar pieces from the plate.
+
+| Prototype | 3MF files | Illustrated maps | Installed names and source meshes |
+|---|---|---|---|
+| Single sheet, 10 mm collar | [Hand pack](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/hand.zip) | [8 beds](hand.pdf) | [39 pieces](hand.csv) |
+| Top feed, 12 mm collar and fabric receiver | [Pocket pack](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/pocket.zip) | [13 beds](pocket.pdf) | [129 pieces](pocket.csv) |
+
+For a [full-width sheet cabinet](../panels/) choose the reduced pack below **instead**. It omits both side plates and the split cabinet panels. Use the maps for that exact pack. Bed numbers change.
+
+| Prototype with sheet panels | 3MF files | Illustrated maps | Installed names and source meshes |
+|---|---|---|---|
+| [Hand feed](../manual/) | [Hand cut pack](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/hand-cut.zip) | [3 beds](hand-cut.pdf) | [21 pieces](hand-cut.csv) |
+| [Top feed](../../docs/fabric.md) | [Pocket cut pack](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/pocket-cut.zip) | [8 beds](pocket-cut.pdf) | [111 pieces](pocket-cut.csv) |
+
+![Example of a numbered plate with its parts list](map.png)
+
+These are the [350 mm rail and 3:1 drive](../../docs/motion.md) studies with the original pen lift and MKS DLC32 sled. The pocket set includes the assisted release, revised side panel and [catch stops](../../docs/pocket-stops.md). It still needs the [sewn pocket](../../docs/fabric.md). Keep the [economy revision](../../docs/lean/), [FS90 study](../../docs/pen-drive.md) and [custom board installation](../../electronics/installed/) separate. They change printed geometry. Automatic loading remains experimental.
+
+## Start small
+
+1. Print the [one-wheel jig](../out/jig/jig.3mf) and check bearing fits, [finished tread diameter](../../docs/crown.md) and tracking. For assisted feed try the [release coupon](../out/release/) before printing all the drives. Trial-fit one key in the fascia.
+2. Import each 3MF as individual objects at 100% in mm. Preserve positions on a 256 × 256 mm bed with the origin at the front left. Check the printable area, clips and purge lines. Some panels span 250 mm. If margins are tight, move pieces to separate plates. Scaling breaks bearing and paper clearances.
+3. Use satin warm grey PETG for the shell, graphite for the mechanism and orange for the controls. Check layer previews for trapped supports, bridges, pin holes and thin walls. On the tall bed give the narrow parts a brim and check adhesion before committing to the whole run. No temperatures or executable printer files are supplied.
+4. Keep handed pairs labelled. The maps show footprints and heights, so use the [assembly drawings](../../docs/assembly.pdf) and [assisted supplement](../../docs/assisted.pdf) for orientation. Printed panel halves leave a 0.4 mm centre gap for alignment. Follow the [enclosure instructions](../../docs/enclosure.md) for glazing and joint straps.
+
+## What still comes from stock
+
+Both versions need sheet stock, fasteners, springs, rubber, shafts, bearings, motion components and electronics. Use the cabinet's shortened deck and the [vented riser and sled layout](../../docs/electrics.md). The smoked acrylic sheets are 359 × 102 and 359 × 32 mm, each 3 mm thick. Remove the small insert before fitting a full-length pen.
+
+For hand feed use stock 6 mm pivot bushes, 3.5 mm pinch spacers and inner-race washers. The two printed clevises use the [adjustable anchors](../../docs/release.md) without the cam or lever. Add two Ø4.5 mm through holes in the 400 × 250 mm base, 44 and 356 mm from the left, both 15 mm from the front. Counterbore Ø8.4 mm to 4 mm deep from below. Start with a 4 mm gap below each clevis and M4 × 25 adjusters. Check pressure independently on both sides.
+
+## What the checks cover
+
+`build.py` packs at nominal 6 mm gaps (5.999 mm minimum after transform rounding) with 3 mm minimum edge clearance for the meshes. The 150.35 mm guides and narrow tubes share a tall bed with 16 mm gaps and a 5 mm brim in the slicing trial. `check.py` reopens every object, checks the mesh is closed and oriented, compares the vertex coordinates and triangle indices with the STL and checks each placement. `compare.py` compares the printed geometry volume with the named hand and pocket CAD parts to within 0.2%. Volume alone cannot distinguish mirrored parts. The map shows geometry volume before infill, perimeters and supports.
+
+For trial slicing use **snug** supports. Default grid supports crossed paths on neighbouring parts and drove one magazine support off the bed. Reducing the first-layer support expansion from 3 to 1.5 mm moves the outermost support path on pocket bed 10 from 0.3 to 1.8 mm inside the edge. G-code is temporary. The parser rejects toolpath conflicts, unnamed missing objects, missing perimeters and extrusion centre lines closer than 0.5 mm to a bed edge. The check excludes travel, actual extrusion width, skirts, custom start sequences and printer-specific keepouts.
+
+Rebuild in the full [simulation environment](../../docs/simulation.md) from the repository root. Install PrusaSlicer independently for the last two commands.
+
+```sh
+export PYTHONPATH=cad
+python cad/printset/build.py
+python cad/printset/book.py
+python cad/printset/check.py
+python cad/printset/compare.py
+python cad/printset/slice.py
+python cad/printset/slice.py --cut
+```
