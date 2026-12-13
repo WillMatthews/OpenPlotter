@@ -1,5 +1,7 @@
 # OpenPlotter electronics
 
+[Download all nine assembly jobs](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/electronics/order/OpenPlotter-PCBA.zip) · [Illustrated quote guide](order/)
+
 **Motion A2 supersedes Motion A1.** Use the [updated drawings and manufacturing files](motion/) and inspect the [paste and drill comparison](stencil/). The other eight designs remain A1.
 
 [Interactive copper and pin viewer](viewer/) · [Open the 77-page drawing book](boards.pdf) · [Installed optics](paper/locations.svg) · [Cabinet drill guide](transport/mount/base.svg) · [Parts, assembly costs and stock risks](assembly/)
