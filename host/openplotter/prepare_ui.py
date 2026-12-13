@@ -27,6 +27,8 @@ LIMIT = 120000
 
 
 def validate(text):
+    from .plain_svg import check_element
+
     if not isinstance(text, str) or not text or len(text.encode()) > 2_000_000:
         raise ValueError("Choose a plain SVG of at most 2 MB.")
     if "<!" in text.replace("<!--", "") or re.search(
@@ -41,10 +43,10 @@ def validate(text):
         raise ValueError("This file is not valid SVG XML.") from exc
     if root.tag not in ("svg", "{http://www.w3.org/2000/svg}svg"):
         raise ValueError("Expected an SVG document.")
-    stack = [(root, 0)]
+    stack = [(root, 0, {})]
     count = 0
     while stack:
-        el, depth = stack.pop()
+        el, depth, inherited = stack.pop()
         count += 1
         if count > 12000 or depth > 32:
             raise ValueError("Simplify the drawing or split it into smaller files.")
@@ -65,7 +67,14 @@ def validate(text):
                 local == "style" and "stroke-dash" in v.lower()
             ):
                 raise ValueError("Convert dashed strokes to separate paths.")
-        stack.extend((child, depth + 1) for child in el)
+        if tag not in {"svg", "g"} and any(
+            child.tag.removeprefix("{http://www.w3.org/2000/svg}")
+            not in {"title", "desc"}
+            for child in el
+        ):
+            raise ValueError("Keep shapes directly inside the SVG or a group.")
+        state = check_element(el, tag, inherited)
+        stack.extend((child, depth + 1, state) for child in el)
     # Normalise the parsed tree before passing it to a second XML reader.
     ET.register_namespace("", "http://www.w3.org/2000/svg")
     return ET.tostring(root, encoding="utf-8")

@@ -23,7 +23,7 @@ The launcher opens a local browser tab. If needed, use `--no-browser` and open t
 
 ## Prepare your own pages
 
-Drop plain SVG files or use **Add SVG**. Keep solid strokes, with one colour per pen. Outline text, split dashes into paths, expand instances and remove fills, style sheets, masks, external references and effects. The converter can merge, reorder or simplify lines. Compare against your artwork. Actual size centres the drawing bounds and rejects oversized files. Use a single source SVG for aligned pen passes.
+Drop plain SVG files or use **Add SVG**. Give every shape a visible solid stroke, with one colour per pen. Choose #RGB, #RRGGBB, CSS colour names or integer rgb(r,g,b). Colours can be inherited from a group. Studio rejects hidden strokes, transparency, zero widths and incomplete path commands. It traces only the outline of a stroked, filled shape. Check the placement of transformed shapes and very short marks in the preview. Outline text, split dashes into paths, expand instances and remove fills, style sheets, masks, external references and effects. The converter can merge, reorder or simplify lines. Compare against your artwork. Actual size centres the drawing bounds and rejects oversized files. Use a single source SVG for aligned pen passes.
 
 Select a drawing to change its size, colour or copies. The arrows move whole groups of copies. The distance, reversal and stroke figures describe **one copy of the selection**. The lower estimate covers the queue. Ten sheets is the simulation limit. The pocket has no demonstrated capacity yet.
 
