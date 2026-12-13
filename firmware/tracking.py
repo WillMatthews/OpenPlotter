@@ -5,10 +5,12 @@ import csv
 from decimal import Decimal, InvalidOperation
 
 
-def evaluate(stream):
+def evaluate(stream, *, interval=20):
+    if type(interval) is not int or interval not in (1, 20):
+        raise ValueError("interval must be 1 or 20")
     rows = list(csv.DictReader(stream))
-    if [row.get("cycle") for row in rows] != [str(i) for i in range(0, 201, 20)]:
-        raise ValueError("expected cycles 0 to 200 at intervals of 20")
+    if [row.get("cycle") for row in rows] != [str(i) for i in range(0, 201, interval)]:
+        raise ValueError(f"expected cycles 0 to 200 at intervals of {interval}")
 
     def readings(column):
         try:
@@ -30,10 +32,13 @@ def evaluate(stream):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=argparse.FileType("r"))
+    parser.add_argument("--every-return", action="store_true")
     args = parser.parse_args()
     try:
         with args.log as stream:
-            left, right, skew = evaluate(stream)
+            left, right, skew = evaluate(
+                stream, interval=1 if args.every_return else 20
+            )
     except ValueError as exc:
         parser.error(str(exc))
     print(f"Peak-to-peak mm: left {left}, right {right}, difference {skew}")

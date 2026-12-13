@@ -134,6 +134,27 @@ class Measurements(unittest.TestCase):
         self.settings.write_text(json.dumps(record))
         self.assertIn("no_visible_skew", analyse(self.folder)["failures"])
 
+    def test_intermediate_loss_of_registration(self):
+        self.setup_record("tracking", every_return=True)
+        self.assertEqual(
+            len((self.folder / "tracking.csv").read_text().splitlines()), 202
+        )
+        data = [
+            [i, 0.32 if 43 <= i < 47 else 0, 0, 80, 20, 200, 10, 10, 16.6, 184.083, ""]
+            for i in range(201)
+        ]
+        self.write_csv("tracking.csv", data)
+        report = analyse(self.folder)
+        self.assertEqual(report["result"], "fail")
+        m = report["metrics"]
+        self.assertEqual(m["returns_observed"], 200)
+        self.assertEqual(m["left_extreme_cycles"], [0, 43])
+        self.assertEqual(m["left_step_end_cycle"], 43)
+        self.assertEqual(m["left_end_minus_start_mm"], 0)
+        self.write_csv("tracking.csv", data[::20])
+        with self.assertRaises(ValueError):
+            analyse(self.folder)
+
     def test_inconsistent_tracking(self):
         _, data = self.tracking()
         for ix, new in ((0, 20), (1, "NaN"), (2, ""), (3, 160)):

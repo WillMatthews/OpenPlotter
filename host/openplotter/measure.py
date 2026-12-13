@@ -41,7 +41,9 @@ def blank(folder, name, header, prefixes):
             writer.writerow([*first, *([""] * (len(keys) - len(first)))])
 
 
-def create(folder, kind, *, full=False, reference=None):
+def create(folder, kind, *, full=False, reference=None, every_return=False):
+    if kind != "tracking" and every_return:
+        raise ValueError("only tracking accepts --every-return")
     if kind == "tracking" and (full or reference is not None):
         raise ValueError("only rings accept image references or full trace mode")
     record = {
@@ -54,10 +56,17 @@ def create(folder, kind, *, full=False, reference=None):
     }
     if kind == "rings":
         record.update(full=full, reference_mm=reference)
+    else:
+        record["cycle_interval"] = 1 if every_return else 20
     validate(record)
     folder.mkdir(parents=True)
     if kind == "tracking":
-        blank(folder, "tracking.csv", TRACK, ((i,) for i in range(0, 201, 20)))
+        blank(
+            folder,
+            "tracking.csv",
+            TRACK,
+            ((i,) for i in range(0, 201, record["cycle_interval"])),
+        )
     else:
         blank(
             folder, "rings.csv", RING, ((i, j) for i in PASSES for j in vertices(full))
@@ -90,6 +99,10 @@ def validate(record):
     for k in ("point_error_mm", "stock_gsm"):
         if k not in record or record[k] is not None and not positive(record[k]):
             raise ValueError(f"{k} must be positive or null")
+    if record["kind"] == "tracking":
+        interval = record.get("cycle_interval", 20)
+        if type(interval) is not int or interval not in (1, 20):
+            raise ValueError("cycle_interval must be 1 or 20")
     if record["kind"] == "rings":
         size = record.get("reference_mm")
         if (
@@ -115,7 +128,7 @@ def rows(text, header):
         yield row
 
 
-def tracking(text, stock):
+def tracking(text, stock, interval=20):
     try:
         from firmware.tracking import evaluate
     except ModuleNotFoundError as exc:
@@ -125,7 +138,7 @@ def tracking(text, stock):
 
     samples = list(rows(text, TRACK))
     try:
-        left, right, delta = evaluate(io.StringIO(text))
+        left, right, delta = evaluate(io.StringIO(text), interval=interval)
     except DecimalException as exc:
         raise ValueError("invalid tracking range") from exc
     if not all(isfinite(v) for v in (left, right, delta)):
@@ -134,6 +147,7 @@ def tracking(text, stock):
         if sample["stock_gsm"] and float(sample["stock_gsm"]) != stock:
             raise ValueError("stock differs from record.json")
     result = {
+        "returns_observed": len(samples) - 1,
         "left_spread_mm": float(left),
         "right_spread_mm": float(right),
         "left_minus_right_spread_mm": float(delta),
@@ -143,9 +157,15 @@ def tracking(text, stock):
         if not all(isfinite(n) for n in values):
             raise ValueError("tracking coordinate outside numeric range")
         result[side + "_extreme_cycles"] = [
-            20 * values.index(f(values)) for f in (min, max)
+            int(samples[values.index(f(values))]["cycle"]) for f in (min, max)
         ]
         result[side + "_end_minus_start_mm"] = values[-1] - values[0]
+        jumps = [b - a for a, b in zip(values, values[1:])]
+        largest = max(jumps, key=abs)
+        result[side + "_largest_step_mm"] = largest
+        result[side + "_step_end_cycle"] = int(
+            samples[jumps.index(largest) + 1]["cycle"]
+        )
     return float(max(left, right)), result
 
 
@@ -264,7 +284,9 @@ def analyse(folder):
             else:
                 missing.append(key)
     if kind == "tracking":
-        peak, metrics = tracking(read("tracking.csv"), record["stock_gsm"])
+        peak, metrics = tracking(
+            read("tracking.csv"), record["stock_gsm"], record.get("cycle_interval", 20)
+        )
     else:
         text = read("rings.csv")
         size = record["reference_mm"]
@@ -304,6 +326,9 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--init", choices=LIMIT)
     action.add_argument("--save", action="store_true")
+    parser.add_argument(
+        "--every-return", action="store_true", help="require all 201 tracking readings"
+    )
     parser.add_argument("--full", action="store_true")
     parser.add_argument(
         "--reference-mm", type=float, nargs=2, metavar=("WIDTH", "HEIGHT")
@@ -311,10 +336,16 @@ def main():
     args = parser.parse_args()
     try:
         if args.init:
-            create(args.folder, args.init, full=args.full, reference=args.reference_mm)
+            create(
+                args.folder,
+                args.init,
+                full=args.full,
+                reference=args.reference_mm,
+                every_return=args.every_return,
+            )
             return
-        if args.full or args.reference_mm:
-            raise ValueError("use --init rings to choose sampling and references")
+        if args.full or args.reference_mm or args.every_return:
+            raise ValueError("use --init to choose sampling and references")
         report = analyse(args.folder)
         text = json.dumps(report, allow_nan=False, indent=2)
         if args.save:

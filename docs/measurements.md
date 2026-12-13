@@ -29,12 +29,23 @@ Estimate a conservative error bound by repeatedly measuring a known independent 
 
 ## A. Paper drive over 200 returns
 
-1. Follow the [tracking gate](bench.md#tracking-gate). Each cycle moves 180 mm out and 180 mm back. Use a single registered sheet for all 200 returns. Keep pointers fixed to the machine, one at each paper edge. Define positive displacement toward the operator at both sides.
-2. At cycle zero, read both paper marks against their pointers. At every 20th return, record the two signed values in `tracking.csv` without shifting the paper. Include the final reading after cycle 200. Keep the same origin and units throughout. Do not reset either reading at an intermediate stop.
-3. Record the setup columns and note any slip, damaged paper or changes of conditions. The CSV has the same header and cycles as the [existing worksheet](tracking.csv). A completed copy can replace the blank file. Any populated stock values must agree with the record. Mark `full_speed` true only for the intended operating speed and acceleration.
-4. Inspect the two edges, especially if the signed values diverge. Complete `no_visible_skew` and `undamaged`. The report reuses [the existing edge calculation](../firmware/tracking.py). It shows the peak-to-peak spread on each side, the cycle numbers of the minimum and maximum, the signed final change and the spread of left minus right.
+**Use every return for the wheel comparison.** A short slip can disappear before the next scheduled stop. Start a fresh record with the denser sampling option.
 
-The limit is **0.20 mm at each edge**. Equal and opposite movements can disappear in the average, so the larger edge spread decides the numerical check. The difference spread is a diagnostic for skew. A pass covers the 11 sampled stops. It cannot establish what happened between them or check one-way travel scale.
+```sh
+.venv/bin/python -m openplotter.measure plots/test-80-dense-01 --init tracking --every-return
+python3 firmware/shuttle.py --interval 1 > plots/test-80-dense-01/paused.nc
+```
+
+The optional motion file pauses after the first 199 returns and ends after the last. Review the [bench setup](bench.md#tracking-gate) before moving. Each restart can affect the result. For continuous operation use `--interval 200` with synchronised video of both marks, retaining a clear reference frame at every reversal. Record the method and speed separately. Avoid comparing a paused trial with a continuous trial as a wheel-only change.
+
+The dense file needs the initial observation and **all 200 returns** in order. The ordinary worksheet uses 11 observations, useful for first setup. The analyser rejects a missing, extra or duplicated cycle. A synthetic regression test displaces the left mark by 0.32 mm on returns 43–46, then restores it. Sampling at 40 and 60 misses the entire excursion. The full record identifies return 43 as the first maximum even though the sheet finishes exactly where it started.
+
+1. Follow the [tracking gate](bench.md#tracking-gate). Each cycle moves 180 mm out and 180 mm back. Use a single registered sheet for all 200 returns. Keep pointers fixed to the machine, one at each paper edge. Define positive displacement toward the operator at both sides.
+2. At cycle zero, read both paper marks against their pointers. At each scheduled return, record the two signed values in `tracking.csv` without shifting the paper. Include the final reading after cycle 200. Keep the same origin and units throughout. Do not reset either reading at an intermediate stop.
+3. Record the setup columns and note any slip, damaged paper or changes of conditions. The ordinary CSV has the same header and cycles as the [existing worksheet](tracking.csv). A completed copy can replace the blank file. Any populated stock values must agree with the record. Mark `full_speed` true only for the intended operating speed and acceleration.
+4. Inspect the two edges, especially if the signed values diverge. Complete `no_visible_skew` and `undamaged`. The report reuses [the existing edge calculation](../firmware/tracking.py). It shows the peak-to-peak spread on each side, the cycle numbers of the minimum and maximum, the largest signed change between adjacent observations, its ending cycle, the signed final change and the spread of left minus right.
+
+The limit is **0.20 mm at each edge**. Equal and opposite movements can disappear in the average, so the larger edge spread decides the numerical check. The difference spread is a diagnostic for skew. A pass covers only the sampled positions. It cannot establish what happened between them or check one-way travel scale.
 
 ## B. Ten superimposed ring passes
 
