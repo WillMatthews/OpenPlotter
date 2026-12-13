@@ -27,3 +27,7 @@ python3 -m unittest discover -s tests
 ```
 
 Omit `--render` and the Blender command for just STEP and STL. The CAD script checks solid validity and pairwise intersection before export, including samples with the arms raised and an A4 sheet at either limit and halfway through travel. Those checks cover only the geometry shown. The shuttle generator uses just the Python standard library.
+
+## Offline SVG workflow
+
+[Install the plot command](host/README.md) and try `plot examples/two-pens.svg --preview`. The sender is opt-in. Physical commissioning is still required before streaming.
