@@ -1,0 +1,109 @@
+{
+  "seed": 413,
+  "count": 4096,
+  "baseline_ranges": {
+    "pitch_error_ppm": [
+      -900,
+      900
+    ],
+    "diameter_error": [
+      -0.04,
+      0.04
+    ],
+    "mismatch": [
+      -0.04,
+      0.04
+    ],
+    "radial_runout": [
+      0,
+      0.04
+    ],
+    "phase": [
+      0,
+      6.283185307179586
+    ],
+    "rail_error_300": [
+      -0.2,
+      0.2
+    ],
+    "x_play": [
+      0,
+      0.12
+    ],
+    "y_play": [
+      0,
+      0.15
+    ],
+    "loss_ppm": [
+      -35,
+      35
+    ]
+  },
+  "cases": {
+    "raw": {
+      "frame_pass": 717,
+      "ring_pass": 2849,
+      "both": 526,
+      "including_tracking": 39,
+      "p95_mm": {
+        "side": 0.5363880782167811,
+        "diagonal": 0.2342992850808514,
+        "roller_delta": 0.43704637211224195,
+        "repeat": 0.12831789168223734,
+        "return_y": 0.16737534871570253
+      }
+    },
+    "scale": {
+      "frame_pass": 3558,
+      "ring_pass": 2849,
+      "both": 2480,
+      "including_tracking": 204,
+      "p95_mm": {
+        "side": 0.22519824470460748,
+        "diagonal": 0.23426160338217983,
+        "roller_delta": 0.43704637211226327,
+        "repeat": 0.12835416308894598,
+        "return_y": 0.16731385471568722
+      }
+    },
+    "paired": {
+      "frame_pass": 4096,
+      "ring_pass": 2957,
+      "both": 2957,
+      "including_tracking": 245,
+      "p95_mm": {
+        "side": 0.1267272999784339,
+        "diagonal": 0.23112088041605716,
+        "roller_delta": 0.09136271657875028,
+        "repeat": 0.12475825950250764,
+        "return_y": 0.16728326895830237
+      }
+    },
+    "tuned": {
+      "frame_pass": 4096,
+      "ring_pass": 4096,
+      "both": 4096,
+      "including_tracking": 1596,
+      "p95_mm": {
+        "side": 0.08085318797551366,
+        "diagonal": 0.07216776004551662,
+        "roller_delta": 0.0914236483015003,
+        "repeat": 0.03214295163380416,
+        "return_y": 0.036064028353790495
+      }
+    },
+    "direct_tuned": {
+      "frame_pass": 4096,
+      "ring_pass": 4096,
+      "both": 4096,
+      "including_tracking": 1596,
+      "p95_mm": {
+        "side": 0.08085286912226763,
+        "diagonal": 0.07216777144006414,
+        "roller_delta": 0.09142043267026878,
+        "repeat": 0.03214318978309233,
+        "return_y": 0.03606536341467747
+      }
+    }
+  }
+}
