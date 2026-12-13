@@ -1,5 +1,7 @@
 # Pico WH transport diagnostics
 
+For a square-edge measurement, use the [separate fast edge capture image](../edge_capture/) with the temporary reference wiring.
+
 [![Pico WH on the auxiliary transport PCB](../../electronics/transport/preview.png)](../../electronics/transport/README.md)
 
 Use this firmware to inspect the **Rev A pocket transport** over USB CDC with no motors or servos attached. It reports switch states, thickness ADC, four shaft angles and sampling faults. It cannot run the feeder or accept motion commands. The [transport controller](../transport_control.py) remains an offline model. **Built for RP2040 and tested with simulated sensors. No board has been flashed or measured.**

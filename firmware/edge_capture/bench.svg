@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="546" viewBox="0 0 1000 546">
+<rect width="1000" height="546" rx="15" fill="#f7f5ef"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#183344">
+<text x="36" y="46" font-size="25" font-weight="bold">Edge timing   /   Temporary bench connections</text>
+<text x="36" y="77" font-size="16">Bench only   ·   drive power disconnected   ·   no exit or drop sensors during this test</text>
+<rect x="36" y="105" width="453" height="409" rx="12" fill="#fff"/>
+<rect x="511" y="105" width="453" height="409" rx="12" fill="#fff"/>
+<g font-size="18" font-weight="bold"><text x="60" y="141">Transport inputs</text><text x="535" y="141">Synthetic forward pass</text></g>
+<g font-size="15"><text x="60" y="171">All four sockets use pin 1 ground, pin 3 signal.</text>
+<text x="60" y="200">Pin 2 supplies 3.3 V to the two detectors only.</text>
+<text x="535" y="171">Physical output falls when the sheet arrives.</text>
+<text x="535" y="200">Both reference outputs fall at 1,000 ms.</text></g>
+<g fill="#166d65">
+<rect x="60" y="229" width="94" height="37" rx="6"/><rect x="60" y="288" width="94" height="37" rx="6"/></g>
+<g fill="#233c51"><rect x="60" y="347" width="94" height="37" rx="6"/><rect x="60" y="406" width="94" height="37" rx="6"/></g>
+<g font-size="16" fill="#fff" text-anchor="middle"><text x="107" y="254">J17</text><text x="107" y="313">J18</text><text x="107" y="372">J19</text><text x="107" y="431">J20</text></g>
+<g font-size="16">
+<text x="171" y="254">GP16    ·    Left detector at X −120</text>
+<text x="171" y="313">GP17    ·    Right detector at X +120</text>
+<text x="171" y="372">GP18    ·    Left reference at Y 10</text>
+<text x="171" y="431">GP19    ·    Right reference at Y 10</text>
+<text x="60" y="486" fill="#aa3d21">Leave J19 and J20 pin 2 disconnected.</text></g>
+<path d="M779 219V449" fill="none" stroke="#809098" stroke-dasharray="4 4"/>
+<g stroke-width="3" fill="none" stroke-linejoin="round"><path d="M543 231H689V258H931M543 290H899V317H931" stroke="#166d65"/>
+<path d="M543 349H779V376H931M543 408H779V435H931" stroke="#233c51"/></g>
+<g font-size="15" fill="#a04228"><text x="704" y="246">0.60 ms early</text><text x="789" y="310">0.80 ms late</text></g>
+<text x="535" y="486" font-size="15">Times are bracketed by adjacent GPIO reads.</text>
+</g></svg>

@@ -1,0 +1,22 @@
+cmake_minimum_required(VERSION 3.13)
+set(PICO_BOARD pico_w CACHE STRING "Pico WH uses the Pico W hardware profile")
+if(NOT PICO_BOARD STREQUAL "pico_w")
+    message(FATAL_ERROR "This pin map requires the RP2040 Pico W/WH.")
+endif()
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(openplotter_edges C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+if(NOT TARGET pico_stdio_usb)
+    message(FATAL_ERROR "Initialise the SDK lib/tinyusb submodule for USB CDC.")
+endif()
+add_executable(edges main.c)
+set_target_properties(edges PROPERTIES LINKER_LANGUAGE C)
+target_link_libraries(edges PRIVATE pico_stdlib pico_multicore pico_util)
+target_compile_definitions(edges PRIVATE
+    PICO_STDIO_USB_ENABLE_RESET_VIA_BAUD_RATE=0
+    PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE=0
+    PICO_STDIO_USB_STDOUT_TIMEOUT_US=10000)
+pico_enable_stdio_uart(edges 0)
+pico_enable_stdio_usb(edges 1)
+pico_add_extra_outputs(edges)
