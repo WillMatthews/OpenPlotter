@@ -94,10 +94,16 @@ def color(name):
     return "graphite"
 
 
-CHANGES = {"lean": 6, "socket": 1, "square": 4}
+CHANGES = {"lean": 6, "socket": 1, "square": 4, "glazing": 8}
 
 
 def changes(kind):
+    if kind == "glazing":
+        return {
+            "lipL": "../glazing/lipL",
+            "lipR": "../glazing/lipR",
+            **{f"turn{s}{i}": "../glazing/turn" for s in "LR" for i in range(3)},
+        }
     if kind == "square":
         return {
             "stopL": "../square/stop",

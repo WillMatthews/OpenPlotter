@@ -1,5 +1,7 @@
 # Cabinet · A4 / 01
 
+[Raised lift-off glazing](../cad/glazing/) integrates the ledges and stops into the two trims. Use its smaller acrylic sizes for the hand-feed trial. The original flush dimensions below depend on the hinge supporting the rear edge continuously.
+
 [Cabinet print packs and illustrated bed maps](../cad/printset/) · [Full-width panels and cut lists](../cad/panels/)
 
 ![Left end of the control panel](panel.png)

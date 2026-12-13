@@ -72,6 +72,7 @@ These are small addition or replacement packs. Start with the matching hand pack
 
 | Module | Use | Download | Map |
 |---|---|---|---|
+| [Raised lift-off window](../glazing/) | Replace both lips on hand bed 01. Keep sideL. Use the revised acrylic sizes, six M3 × 8 screws and the original sill. | [Glazing](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/glazing.zip) | [Two beds](glazing.pdf) |
 | [Two removable registration keys](../square/) | Replace roofL and roofR only. Keep apronL on hand bed 04. For sheet panels order the [notched DXF](../square/roof.dxf) in place of the usual roof and print only the orange pair. | [Square](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/square.zip) | [Two beds](square.pdf) |
 | [400 mm guide on printed ends](../../docs/lean/) | Add both rail ends and four motor shims. Use the corresponding rail, pulley orientation, spacers and roller sleeves. Omit the original 350 mm guide and beam. | [Lean](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/lean.zip) | [One bed](lean.pdf) |
 | [Lean A1 controller](../../docs/lean/controller/) | Use the Lean changes above. Replace the DLC32 sled with this longer part. Preserve the two cable saddles. Use the alternate riser and base details. | [Socket](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/socket.zip) | [One bed](socket.pdf) |
