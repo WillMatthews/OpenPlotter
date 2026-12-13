@@ -14,6 +14,8 @@ The example deliberately shows a potential problem. Its assumed 5 ppm one-way cr
 
 ## Reproduce locally
 
+[Run the regression suites](../checks/) to check the host, firmware models, electronics, mechanics and simulations together.
+
 Use Python 3.12 from the project root. The combined environment is for simulation and verification. The ordinary SVG tools still need only the [host dependencies](../host/README.md).
 
 ```sh
