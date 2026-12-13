@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1010" width="1440" height="1010" role="img"><title>Two independent cam contacts</title><desc>Three side views show the keyed cam at rest, peak lift and release stop. A drill layout locates the mounting screw on the cheek. The switch should open again before the cam returns to 26 degrees.</desc><g font-family="DejaVu Sans,Arial,sans-serif">
+<rect x="0" y="0" width="1440" height="1010" rx="0" fill="#f5f4ee"/>
+<text x="40" y="44" fill="#077770" font-size="17" font-weight="700" text-anchor="start">OPENPLOTTER    /    POCKET   •   J11</text>
+<text x="1400" y="44" fill="#077770" font-size="17" font-weight="700" text-anchor="end">GRIT CAM    /    RIGHT SIDE    /    DIMENSIONS IN mm</text>
+<text x="40" y="99" fill="#173449" font-size="40" font-weight="700" text-anchor="start">Read the angle at each cam</text>
+<text x="40" y="136" fill="#506576" font-size="20" font-weight="400" text-anchor="start">The gold cam lifts the arm at its round end. Its straight edge presses the switch only after peak lift.</text>
+<rect x="40" y="161" width="440" height="427" rx="17" fill="#ffffff"/>
+<text x="63" y="204" fill="#173449" font-size="22" font-weight="700" text-anchor="start">0°    Rest</text>
+<circle cx="266" cy="449" r="68.0" fill="#edaa34"/>
+<polygon points="241.54,472.62 116.37,342.99 165.28,295.76 290.46,425.38" fill="#edaa34"/>
+<circle cx="140.8225616432887" cy="319.37496797897506" r="34.0" fill="#edaa34"/>
+<circle cx="140.8225616432887" cy="319.37496797897506" r="3.5" fill="#173449"/>
+<polyline points="266.00,449.00 140.82,319.37" fill="none" stroke="#173449" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+<polygon points="315.00,449.00 290.50,491.44 241.50,491.44 217.00,449.00 241.50,406.56 290.50,406.56" fill="#173449"/>
+<circle cx="266" cy="449" r="25" fill="#d6e8e5"/>
+<circle cx="266" cy="449" r="4" fill="#173449"/>
+<polygon points="342.93,352.69 356.04,349.05 320.15,219.64 307.04,223.27" fill="#077770"/>
+<polygon points="300.75,364.39 342.93,352.69 337.26,332.21 295.07,343.91" fill="#077770"/>
+<polygon points="276.67,277.56 318.86,265.86 307.04,223.27 264.86,234.97" fill="#077770"/>
+<polygon points="263.09,335.14 332.71,315.83 330.44,307.64 260.82,326.95" fill="#edaa34"/>
+<polygon points="285.41,332.92 294.83,330.30 290.51,314.74 281.09,317.35" fill="#173449"/>
+<polygon points="294.96,335.56 335.10,324.43 320.56,272.01 280.42,283.14" fill="#173449"/>
+<polygon points="332.10,313.62 354.21,307.48 352.49,301.26 330.37,307.39" fill="#edaa34"/>
+<polygon points="324.72,287.00 346.83,280.86 345.11,274.64 322.99,280.77" fill="#edaa34"/>
+<circle cx="298.6164700550985" cy="248.54310093901768" r="21" fill="#d6e8e5"/>
+<circle cx="298.6164700550985" cy="248.54310093901768" r="14" fill="#173449"/>
+<circle cx="298.6164700550985" cy="248.54310093901768" r="5" fill="#ffffff"/>
+<rect x="340" y="460" width="114" height="36" rx="8" fill="#506576"/>
+<text x="397" y="484" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">OPEN</text>
+<text x="63" y="558" fill="#506576" font-size="18" font-weight="400" text-anchor="start">Arm down</text>
+<rect x="500" y="161" width="440" height="427" rx="17" fill="#ffffff"/>
+<text x="523" y="204" fill="#173449" font-size="22" font-weight="700" text-anchor="start">24.55°    Peak</text>
+<circle cx="726" cy="449" r="68.0" fill="#edaa34"/>
+<polygon points="693.94,460.32 633.94,290.41 698.06,267.76 758.06,437.68" fill="#edaa34"/>
+<circle cx="665.9962611525868" cy="279.08357547214143" r="34.0" fill="#edaa34"/>
+<circle cx="665.9962611525868" cy="279.08357547214143" r="3.5" fill="#173449"/>
+<polyline points="726.00,449.00 666.00,279.08" fill="none" stroke="#173449" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+<polygon points="770.57,428.64 765.92,477.42 721.35,497.78 681.43,469.36 686.08,420.58 730.65,400.22" fill="#173449"/>
+<circle cx="726" cy="449" r="25" fill="#d6e8e5"/>
+<circle cx="726" cy="449" r="4" fill="#173449"/>
+<polygon points="802.93,352.69 816.04,349.05 780.15,219.64 767.04,223.27" fill="#077770"/>
+<polygon points="760.75,364.39 802.93,352.69 797.26,332.21 755.07,343.91" fill="#077770"/>
+<polygon points="736.67,277.56 778.86,265.86 767.04,223.27 724.86,234.97" fill="#077770"/>
+<polygon points="723.09,335.14 792.71,315.83 790.44,307.64 720.82,326.95" fill="#edaa34"/>
+<polygon points="745.41,332.92 754.83,330.30 750.51,314.74 741.09,317.35" fill="#173449"/>
+<polygon points="754.96,335.56 795.10,324.43 780.56,272.01 740.42,283.14" fill="#173449"/>
+<polygon points="792.10,313.62 814.21,307.48 812.49,301.26 790.37,307.39" fill="#edaa34"/>
+<polygon points="784.72,287.00 806.83,280.86 805.11,274.64 782.99,280.77" fill="#edaa34"/>
+<circle cx="758.6164700550985" cy="248.54310093901768" r="21" fill="#d6e8e5"/>
+<circle cx="758.6164700550985" cy="248.54310093901768" r="14" fill="#173449"/>
+<circle cx="758.6164700550985" cy="248.54310093901768" r="5" fill="#ffffff"/>
+<rect x="800" y="460" width="114" height="36" rx="8" fill="#506576"/>
+<text x="857" y="484" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">OPEN</text>
+<text x="523" y="558" fill="#506576" font-size="18" font-weight="400" text-anchor="start">Arm up, cam still unconfirmed</text>
+<rect x="960" y="161" width="440" height="427" rx="17" fill="#ffffff"/>
+<text x="983" y="204" fill="#173449" font-size="22" font-weight="700" text-anchor="start">30°    At the stop</text>
+<circle cx="1186" cy="449" r="68.0" fill="#edaa34"/>
+<polygon points="1153.01,457.23 1109.42,282.38 1175.40,265.93 1218.99,440.77" fill="#edaa34"/>
+<circle cx="1142.4056744129398" cy="274.1527101250655" r="34.0" fill="#edaa34"/>
+<circle cx="1142.4056744129398" cy="274.1527101250655" r="3.5" fill="#173449"/>
+<polyline points="1186.00,449.00 1142.41,274.15" fill="none" stroke="#173449" stroke-width="1.5" stroke-dasharray="5 5" stroke-linecap="round"/>
+<polygon points="1228.44,424.50 1228.44,473.50 1186.00,498.00 1143.56,473.50 1143.56,424.50 1186.00,400.00" fill="#173449"/>
+<circle cx="1186" cy="449" r="25" fill="#d6e8e5"/>
+<circle cx="1186" cy="449" r="4" fill="#173449"/>
+<polygon points="1262.93,352.69 1276.04,349.05 1240.15,219.64 1227.04,223.27" fill="#077770"/>
+<polygon points="1220.75,364.39 1262.93,352.69 1257.26,332.21 1215.07,343.91" fill="#077770"/>
+<polygon points="1196.67,277.56 1238.86,265.86 1227.04,223.27 1184.86,234.97" fill="#077770"/>
+<polygon points="1192.25,332.60 1252.71,315.83 1250.44,307.64 1189.98,324.41" fill="#edaa34"/>
+<polygon points="1205.41,332.92 1214.83,330.30 1210.51,314.74 1201.09,317.35" fill="#173449"/>
+<polygon points="1214.96,335.56 1255.10,324.43 1240.56,272.01 1200.42,283.14" fill="#173449"/>
+<polygon points="1252.10,313.62 1274.21,307.48 1272.49,301.26 1250.37,307.39" fill="#edaa34"/>
+<polygon points="1244.72,287.00 1266.83,280.86 1265.11,274.64 1242.99,280.77" fill="#edaa34"/>
+<circle cx="1218.6164700550985" cy="248.54310093901768" r="21" fill="#d6e8e5"/>
+<circle cx="1218.6164700550985" cy="248.54310093901768" r="14" fill="#173449"/>
+<circle cx="1218.6164700550985" cy="248.54310093901768" r="5" fill="#ffffff"/>
+<rect x="1260" y="460" width="114" height="36" rx="8" fill="#077770"/>
+<text x="1317" y="484" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">CLOSED</text>
+<text x="983" y="558" fill="#506576" font-size="18" font-weight="400" text-anchor="start">Check both sides separately</text>
+<rect x="40" y="610" width="565" height="354" rx="17" fill="#ffffff"/>
+<text x="64" y="655" fill="#173449" font-size="23" font-weight="700" text-anchor="start">Pilot from the inside face</text>
+<rect x="145" y="715" width="343" height="204" rx="0" fill="#d6e8e5"/>
+<polyline points="145.00,919.00 145.00,715.00 455.00,715.00" fill="none" stroke="#077770" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="247.0350859406925" cy="804.2515186413128" r="7.2" fill="#173449"/>
+<circle cx="247.0350859406925" cy="804.2515186413128" r="2.5" fill="#ffffff"/>
+<polyline points="145.00,804.25 247.04,804.25 247.04,715.00" fill="none" stroke="#506576" stroke-width="1.8" stroke-dasharray="5 4" stroke-linecap="round"/>
+<polyline points="104.00,715.00 138.00,715.00" fill="none" stroke="#506576" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<polyline points="104.00,804.25 138.00,804.25" fill="none" stroke="#506576" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<polyline points="121.00,715.00 121.00,804.25" fill="none" stroke="#506576" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<polyline points="145.00,680.00 145.00,708.00" fill="none" stroke="#506576" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<polyline points="247.04,680.00 247.04,708.00" fill="none" stroke="#506576" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<polyline points="145.00,695.00 247.04,695.00" fill="none" stroke="#506576" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="163" y="683" width="64" height="23" rx="0" fill="#ffffff"/>
+<text x="196" y="701" fill="#173449" font-size="16" font-weight="700" text-anchor="middle">11.337</text>
+<rect x="76" y="749" width="62" height="23" rx="0" fill="#ffffff"/>
+<text x="103" y="767" fill="#173449" font-size="16" font-weight="700" text-anchor="middle">9.917</text>
+<polyline points="257.04,804.25 296.04,804.25" fill="none" stroke="#173449" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="308.0350859406925" y="810.2515186413128" fill="#173449" font-size="17" font-weight="700" text-anchor="start">Ø1.6 × 6.2 deep</text>
+<text x="164" y="747" fill="#077770" font-size="16" font-weight="700" text-anchor="start">Top</text>
+<text x="164" y="893" fill="#077770" font-size="17" font-weight="700" text-anchor="start">Front edge at left</text>
+<rect x="625" y="610" width="775" height="354" rx="17" fill="#173449"/>
+<text x="651" y="655" fill="#ffffff" font-size="23" font-weight="700" text-anchor="start">Measure both transitions</text>
+<text x="651" y="693" fill="#d6e8e5" font-size="17" font-weight="400" text-anchor="start">Bench acceptance windows   /   local cam angle</text>
+<polyline points="815.00,737.00 815.00,861.00" fill="none" stroke="#506576" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="815" y="727" fill="#d6e8e5" font-size="16" font-weight="400" text-anchor="middle">24°</text>
+<polyline points="903.00,737.00 903.00,861.00" fill="none" stroke="#506576" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="903" y="727" fill="#d6e8e5" font-size="16" font-weight="400" text-anchor="middle">25°</text>
+<polyline points="991.00,737.00 991.00,861.00" fill="none" stroke="#506576" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="991" y="727" fill="#d6e8e5" font-size="16" font-weight="400" text-anchor="middle">26°</text>
+<polyline points="1079.00,737.00 1079.00,861.00" fill="none" stroke="#506576" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1079" y="727" fill="#d6e8e5" font-size="16" font-weight="400" text-anchor="middle">27°</text>
+<polyline points="1167.00,737.00 1167.00,861.00" fill="none" stroke="#506576" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1167" y="727" fill="#d6e8e5" font-size="16" font-weight="400" text-anchor="middle">28°</text>
+<polyline points="1255.00,737.00 1255.00,861.00" fill="none" stroke="#506576" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1255" y="727" fill="#d6e8e5" font-size="16" font-weight="400" text-anchor="middle">29°</text>
+<polyline points="1343.00,737.00 1343.00,861.00" fill="none" stroke="#506576" stroke-width="1.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="1343" y="727" fill="#d6e8e5" font-size="16" font-weight="400" text-anchor="middle">30°</text>
+<polyline points="863.40,737.00 863.40,861.00" fill="none" stroke="#edaa34" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+<text x="651" y="773" fill="#ffffff" font-size="17" font-weight="700" text-anchor="start">Opening →</text>
+<rect x="1175.8000000000002" y="750" width="70.39999999999964" height="30" rx="5" fill="#edaa34"/>
+<text x="1163.8000000000002" y="771" fill="#ffffff" font-size="16" font-weight="700" text-anchor="end">28.1–28.9°</text>
+<text x="651" y="840" fill="#ffffff" font-size="17" font-weight="700" text-anchor="start">Returning ←</text>
+<rect x="1035.0" y="817" width="211.19999999999982" height="30" rx="5" fill="#d6e8e5"/>
+<text x="1023.0" y="838" fill="#ffffff" font-size="16" font-weight="700" text-anchor="end">26.5–28.9°</text>
+<text x="651" y="900" fill="#ffffff" font-size="18" font-weight="700" text-anchor="start">The contact must be open by 26° on return.</text>
+<text x="651" y="932" fill="#d6e8e5" font-size="17" font-weight="400" text-anchor="start">Keep checking actual wheel clearance and positive stops.</text>
+</g></svg>

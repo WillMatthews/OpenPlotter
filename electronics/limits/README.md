@@ -44,6 +44,8 @@ Print [left upper](grit_L_up_seat.stl), [left lower](grit_L_down_seat.stl), [rig
 
 ### Independent cam inputs for the pocket
 
+[Two independent cam detectors, drill guides and calibration test](../cam/)
+
 Use [B.J11](../loom/) pin 1 as common return. Pin 2 reads the left cam and pin 3 the right. The board labels RIGHT_OP and RIGHT_CL come from the wing version. Each contact must close independently to ground after the corresponding cam passes peak lift. **Never bridge these inputs to the arm switches.** The tests deliberately duplicate the signals once to reproduce the earlier failure.
 
 The pocket model waits for both arm switches and both cam contacts stable for 4 ms before pickup or outfeed. It checks for both locks released on the return and rejects a lock with its arm down. The simulation assumes closure at 28.5° on a 30° stroke. With 1,600 ms travel the picker has to wait at least 1,524 ms. At 1,800 ms without confirmation the sequence times out on the next scan. [Pico diagnostics](../../firmware/diagnostic/) expose both raw contacts. Measure actual trip and release angles independently and check both cams stay over centre when drive power disappears. The wing logic lacks those extra inputs and remains an earlier study.
