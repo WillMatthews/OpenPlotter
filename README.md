@@ -50,6 +50,7 @@ python3.12 -m venv .cad-env
 .cad-env/bin/python -m pip install -r cad/requirements.txt
 .cad-env/bin/python cad/rig.py --render
 .cad-env/bin/python cad/jig.py
+.cad-env/bin/python cad/plate.py
 .cad-env/bin/python cad/case.py
 .cad-env/bin/python cad/motion.py
 .cad-env/bin/python cad/feeder.py

@@ -8,7 +8,7 @@ This **86 × 106 mm hand jig** tests the bearing fit, pinch pressure and feed di
 
 ## Gather the parts
 
-Print one of each of the 13 STLs in the jig folder. The cheeks use the undriven M1 shape. The arm is the M1 lever. Use the [bearing fit coupon](../cad/out/bearing_coupon.stl) first. The centre pocket assumes Ø22.1. Use four walls in PETG, clean bridges and check bores before installing hardware. The render shows the spring body as an envelope. Threads and hooks are omitted.
+[Download the 13-part jig plate](../cad/out/jig/jig.3mf) or print one of each of the individual STLs. Use only one format. The 3MF contains geometry only, centred on a 256 × 256 bed. Keep the parts separate, preserve Z orientation, and check brim clearance and supports in the slicer. No machine or material presets are bundled. The cheeks use the undriven M1 shape. The arm is the M1 lever. Before printing the full jig, use the [bearing fit coupon](../cad/out/bearing_coupon.stl) first. The centre pocket assumes Ø22.1. Use four walls in PETG, clean bridges and check bores before installing hardware. The render shows the spring body as an envelope. Threads and hooks are omitted.
 
 | Part | Quantity and fit |
 |---|---|
@@ -46,4 +46,4 @@ Stand facing the nut pocket in the blue clevis. The wheel goes on the right. All
 
 ## Reproduce the checks
 
-From the [CAD environment](../README.md) run `.cad-env/bin/python cad/jig.py`. It checks 55 solids, wheel quarter-turns and arm angles 0°, 4° and 8° at both adjustment limits. It also checks printable mesh closure, bed bounds and STEP readback. Threaded sections are represented by their pilot diameters. Spring hooks, thread strength, clamp flex, print tolerances and rolling behaviour need bench testing. Keep the jig hand-driven.
+From the [CAD environment](../README.md) run `.cad-env/bin/python cad/jig.py`. It checks 55 solids, wheel quarter-turns and arm angles 0°, 4° and 8° at both adjustment limits. It also checks printable mesh closure, bed bounds and STEP readback. Then run `.cad-env/bin/python cad/plate.py` to rebuild the 3MF and check its 13 parts, bed placement and 5 mm minimum gap. Threaded sections are represented by their pilot diameters. Spring hooks, thread strength, clamp flex, print tolerances and rolling behaviour need bench testing. Keep the jig hand-driven.
