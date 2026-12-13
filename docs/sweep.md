@@ -1,5 +1,7 @@
 # X carriage travel and service clearances
 
+![Belt-driven pen axis and enlarged view of the rail carriage](hardware/rail.jpg)
+
 [Run the generator](motion.md) and execute `.cad-env/bin/python cad/sweep.py` from the repository root. The [audit](../cad/sweep.py) exits with an error on interference, loss of horn contact, a missed clearance target or an interval it cannot resolve. Numbers below are nominal CAD distances in mm. They do not include print error, bearing play, wiring, belt tension or deflection.
 
 ## Findings

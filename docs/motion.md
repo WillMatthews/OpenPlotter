@@ -1,5 +1,7 @@
 # Integrated motion study
 
+![Belt-driven pen axis and enlarged view of the rail carriage](hardware/rail.jpg)
+
 [Combined STEP](../cad/out/motion/assembly.step) · [Print studies](../cad/out/motion/) · [Generator](../cad/motion.py) · [Travel and mounting checks](sweep.md)
 
 Prove the bare Y drive first. This model checks how the X rail, pen lift, cabinet and pinch wheels fit. It shows a 10 mm pen. The [sweep](sweep.md) also checks a 12 mm barrel with a slim nose.

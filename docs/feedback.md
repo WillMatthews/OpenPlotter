@@ -1,5 +1,7 @@
 # Shaft feedback for four batch rollers
 
+![Magnetic shaft sensor and its matching magnet carrier](hardware/feedback.jpg)
+
 **Try one sensor on the separator first.** Read the angle at the end of the roller tube, so a stalled tube or slipping motor coupling can be detected. Keep the pickup index and paper sensors. An encoder can report a perfect turn while the tyre slips on the page.
 
 [Four shaft interfaces, STEP](../cad/out/feedback/feedback.step) · [Printed parts](../cad/out/feedback/) · [Dimensions and checks](../cad/out/feedback/checks.json) · [Controller trial](transport-control.md)

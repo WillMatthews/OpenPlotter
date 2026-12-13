@@ -1,5 +1,7 @@
 # Removable catch tray
 
+![Catch tray with wings horizontal for plotting and vertical for release](hardware/wings.jpg)
+
 [Tray assembly](../cad/out/tray/catcher.step) · [Printable parts](../cad/out/tray/) · [Source](../cad/tray.py) · [Full machine](../cad/out/batch.step)
 
 Two pivoting shelves support the edges of the moving sheet. After the ink dries, an auxiliary drive rolls the sheet completely out. The shelves then swing down and let the sheet drop face up onto the stack. The leading edge of the stack is accessible through a finger opening. Remove the tray for occasional single sheets.

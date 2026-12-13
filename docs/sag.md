@@ -1,5 +1,7 @@
 # Can a page touch the finished drawings?
 
+![Catch tray with wings horizontal for plotting and vertical for release](hardware/wings.jpg)
+
 **Use flat, long-grain A4 for the first tray trial.** The stiffer direction should run across the 297 mm width. The model predicts that changing grain alone can make the difference between a page hanging on both supports and a page folding through them. Mark the two orientations, compare actual droop and record the ream and humidity.
 
 | Stock scenario | Clear span | During plotting, mm down | After release, mm down | Maximum free strip span |

@@ -1,5 +1,7 @@
 # Removable controller under the paper deck
 
+![Removable controller and power lead arrangement](hardware/sled.jpg)
+
 **Fit the controller through the front.** The MKS DLC32 sits on a printed sled screwed to the base. The vented lower apron, dark throat strip and front wood support come off together. The pen beam, deck, side panels and grip-release shaft can stay in place. The catch tray comes off first. No hatch is needed in the base.
 
 [Controller assembly STEP](../cad/out/electrics/electrics.step) · [Sled STL](../cad/out/electrics/sled.stl) · [Cable saddle STL](../cad/out/electrics/tie_saddle.stl) · [Replacement wood support STEP](../cad/out/electrics/vented_riser.step) · [A4 drilling guide](../cad/out/electrics/drilling.svg)

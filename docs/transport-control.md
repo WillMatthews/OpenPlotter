@@ -1,5 +1,7 @@
 # Bench model for the top feeder and wing tray
 
+![Magnetic shaft sensor and its matching magnet carrier](hardware/feedback.jpg)
+
 The [transport controller](../firmware/transport_control.py) runs one sheet at a time from sensor samples. It proposes a variant using the [common grip cam](release.md). Its interface contains no board imports, pin setup, communications or output drivers. **Keep the mechanism disconnected.** An empty set of requests cannot physically stop motors or keep a wing supported. There is no automatic startup, homing or retry.
 
 ## Reproduce a trial
