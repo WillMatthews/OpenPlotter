@@ -1,0 +1,7 @@
+{
+  "dry_seconds": 15,
+  "jobs": [
+    {"svg": "two-pens.svg", "layer": 1, "copies": 2},
+    {"svg": "two-pens.svg", "layer": 1, "actual_size": true}
+  ]
+}

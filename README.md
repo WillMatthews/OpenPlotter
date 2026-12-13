@@ -33,3 +33,7 @@ Omit `--render` and the Blender command for just STEP and STL. The CAD script ch
 [Install the plot command](host/README.md) and try `plot examples/two-pens.svg --preview`. The sender is opt-in. Physical commissioning is still required before streaming.
 
 [Controller profile and commissioning](firmware/README.md) covers the proposed MKS DLC32 V2.1 with RC servo and manually registered paper.
+
+## Motion and batch work
+
+The [integrated carriage study](docs/motion.md) uses a conservative **260 × 195 mm** area on A4 to clear the pinch wheels. The original brief's 280 mm width remains a stretch goal. The [batch simulator](host/BATCH.md) rehearses single-ink queues and fault handling without moving hardware.
