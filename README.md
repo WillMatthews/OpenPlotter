@@ -6,7 +6,7 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 
 **Prototype status** — This is a Blender render of the CAD assembly. The hardware has not been built or tested. The SVG workflow runs offline. The single-sheet sender requires a commissioned controller. Batch handling is simulated. Start with the [single-wheel hand jig](docs/jig.md) and [paper drive test](docs/bench.md) before buying the rest of the machine.
 
-[Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
+[Assembly drawings · 10 sheets](docs/assembly.pdf) · [Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
 
 ## Choose the hardware
 
@@ -21,6 +21,8 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 The current print area is **260 × 195 mm** on 297 × 210 mm A4. This keeps the pen clear of the pinch wheels. The original 280 mm width remains a stretch goal. Start with 80 gsm stock and a slim 10 mm pen. The plotted artwork is simulated.
 
 See the [plotter community research](docs/community.md), [pen trial](docs/pen-trial.md), [paper sag study](docs/sag.md), [moving clearances](docs/sweep.md) and [virtual plotter](docs/virtual.md) before choosing stock and pens.
+
+[Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
 
 The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access and **247 mm of supported projection in front** for the detachable tray. Check a cardboard mock-up before installing the shelf.
 
@@ -72,3 +74,14 @@ blender -b --python-exit-code 1 -P cad/studio.py -- batch
 ```
 
 The generators sample clearances and check exported geometry. Flexible media, cable routing, fasteners, actual donor parts, motor torque and durability require physical trials.
+
+## Rebuild the drawings
+
+The [A3 assembly set](docs/assembly.pdf) includes shelf clearances, assembly order, an exploded pinch wheel, pen lift and cabinet, both belt reductions, the optional feed and catch modules and a fitting schedule. Use the separate [actual-size base template](docs/base.pdf) for the M1 cheek holes.
+
+```sh
+.cad-env/bin/python -m pip install -r cad/requirements-drawings.txt
+.cad-env/bin/python cad/drawings.py
+```
+
+The generator projects the solids with hidden lines removed. Check all dimension labels after changing the design. The printed dimensions and assembly notes are maintained separately from the projected lines.
