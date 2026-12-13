@@ -16,6 +16,8 @@ Use the **left end** of each drive shaft. The new rear panel keeps the power hol
 
 The [geometry check](route.py) measures minimum distances from straight and circular sections to the installed parts, adjacent cables, plug reservations and the optional USB lead with its taller saddles. It reserves a circular **4.5 mm diameter** around each branch with **6 mm centreline bend radius**. The tightest draw clearance is 0.75 mm at the exit crossing. Check actual wire packing, permitted bend radius, tolerances and slack. A wide ribbon may need the individual wires rearranged. Never force a preassembled cable. The plug regions use the existing rectangular allowances, with the round model beginning 6.5 mm past the mux board edge and ending 5 mm beyond each angle board.
 
+The registered, handoff and eject poses also pass the stationary clearance check. At handoff the transfer route shortens 3.2 mm to 219.3 mm. At eject the exit route shortens 5 mm to 475.5 mm. Those changes have to go into the moving loops. The model does not predict where a loose wire will bow.
+
 ## Electrical limit
 
 The [original 250 mm branch](../angle/sampling.py) is too short for three of these routes. Use one branch at a time. Each socket has the same pin order, ground, 3.3 V, SDA and SCL. Verify pin 1 to pin 1 and absence of shorts with both ends disconnected. The drawing's longer trial lengths allow for termination and movement. Confirm the supplier's length datum. Do not add uncounted extensions or pull-ups.

@@ -4,6 +4,8 @@
 
 [Assembled plotter and service drawings](installed/) · [Wire labels and connectors](loom/) · [Temperature study and probe map](heat/) · [Encoder cable lengths and fit](routes/)
 
+[![Inside the controller bay with all three custom base boards](installed/cutaway.png)](installed/)
+
 Select a board to inspect its populated 3D model, front and back, copper layers, mounting dimensions, schematic and factory files. Each image is a separate view with its own scale.
 
 | Motion | Controls | Transport |
