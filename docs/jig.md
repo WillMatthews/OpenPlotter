@@ -1,5 +1,7 @@
 # Test one grit wheel on a scrap strip
 
+![Bearing coupon, with the index hole at the 22.0 mm end and a loose bearing above the middle pocket](hardware/fit.jpg)
+
 ![Hand-driven jig with a split orange wheel, a white strip and a blue spring adjuster](../cad/out/jig/jig.png)
 
 This **86 × 106 mm hand jig** tests the bearing fit, pinch pressure and feed distance before building the [full M1 rig](bench.md). A 15 × 160 mm strip and a single turn are enough to expose a slipping collar, binding wheel or abrasive seam. Repeat with the second set of rollers on the same shaft to compare them. Only the full-width rig can establish skew and tracking.

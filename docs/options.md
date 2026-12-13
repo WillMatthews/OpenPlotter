@@ -1,5 +1,7 @@
 # Choosing a build
 
+![Economy 20-tooth paper drive and 60-tooth reduction compared at the same angle](hardware/ratios.jpg)
+
 Both designs feed A4 landscape from the front on a common shaft, run over Wi-Fi and take one pen at a time. Use printed parts, stock shafts and cut-to-length profiles. No machined side plates. Keep the left cover removable and attach the pen holder with screws so a later changer can be investigated. No space is promised for a carousel within 420 mm.
 
 **Recommendation** — start with the standard reduction and the economy frame. Use the same 1.8° motors for both axes. Spend the first extra money on a consistent paper grip. A better linear rail cannot fix slip.
