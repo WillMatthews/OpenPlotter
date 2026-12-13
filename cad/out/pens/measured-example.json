@@ -1,0 +1,10 @@
+{
+  "length": 130,
+  "tip_max": 1,
+  "nose_max": 7.8,
+  "lower": 8.3,
+  "upper": 10,
+  "step": 27,
+  "rear_max": 10,
+  "round_grip": true
+}
