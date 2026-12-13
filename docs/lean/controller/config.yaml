@@ -1,0 +1,66 @@
+# Lean A1 only, with normally closed X limit. Verify switch, travel, pulse limits and direction first.
+# Manual paper registration. GPIO35 is an unconfigured diagnostic input.
+board: OpenPlotter Lean A1
+name: OpenPlotter A4 Lean
+kinematics:
+  Cartesian:
+stepping:
+  engine: RMT
+  idle_ms: 255
+  pulse_us: 4
+  dir_delay_us: 2
+  disable_delay_us: 0
+start:
+  must_home: true
+axes:
+  shared_stepper_disable_pin: gpio.21
+  x:
+    steps_per_mm: 80
+    max_rate_mm_per_min: 2400
+    acceleration_mm_per_sec2: 250
+    max_travel_mm: 260
+    soft_limits: true
+    homing:
+      cycle: 2
+      positive_direction: false
+      mpos_mm: 2
+      feed_mm_per_min: 90
+      seek_mm_per_min: 600
+      settle_ms: 300
+    motor0:
+      limit_neg_pin: gpio.34
+      pulloff_mm: 2
+      hard_limits: false
+      stepstick:
+        step_pin: gpio.23
+        direction_pin: gpio.22
+  y:
+    steps_per_mm: 184.083
+    max_rate_mm_per_min: 2400
+    acceleration_mm_per_sec2: 200
+    max_travel_mm: 195
+    soft_limits: true
+    homing:
+      cycle: -1
+      positive_direction: false
+      mpos_mm: 0
+    motor0:
+      stepstick:
+        step_pin: gpio.19
+        direction_pin: gpio.18:low
+  z:
+    steps_per_mm: 100
+    max_rate_mm_per_min: 2400
+    acceleration_mm_per_sec2: 500
+    max_travel_mm: 4
+    soft_limits: true
+    homing:
+      cycle: 1
+      positive_direction: true
+      mpos_mm: 4
+    motor0:
+      rc_servo:
+        output_pin: gpio.32
+        pwm_hz: 50
+        min_pulse_us: 1350
+        max_pulse_us: 1650

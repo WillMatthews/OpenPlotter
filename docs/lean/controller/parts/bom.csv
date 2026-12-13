@@ -1,0 +1,29 @@
+refs,pcb_value,qty,purchase specification,accounted
+U1,DOIT ESP32 30p,1,DOIT DevKit V1 WROOM 30p 25.4 mm incl soldered male pins,controller
+U2 U3,DRV8825,2,3V3 StepStick DRV8825 with 16 male pins and insulated heatsink installation,drivers
+U4,74AHCT125N,1,SN74AHCT125N PDIP14 row pitch 7.62 mm,extra
+J1,SUPPLY,1,Phoenix MKDS 1.5/2-5.08 horizontal 2-way,extra
+J2,EXT_BUCK,1,Phoenix MKDS 1.5/4-5.08 horizontal 4-way,extra
+J3,X_MOTOR,1,JST B4B-XH-A 2.50 vertical 4-pin,extra
+J4,Y_MOTOR,1,JST B4B-XH-A 2.50 vertical 4-pin,extra
+J5,X_LIMIT,1,2.54 mm straight male header 1x2,extra
+J6,TCRT5000,1,2.54 mm straight male header 1x4,extra
+J7,PEN,1,2.54 mm straight male header 1x3,extra
+J8,ARM,1,2.54 mm straight male header 1x2 with removable jumper,extra
+C1 C2,100u 50V,2,100 µF radial 50 V 105 °C Ø10 mm pitch 5 mm,extra
+C3,470u 16V,1,470 µF radial 16 V 105 °C Ø8 mm pitch 3.5 mm,extra
+C4 C5,100n,2,100 nF X7R 25 V radial 5 mm pitch ≤5 × 2.5 × 6 mm,extra
+C6,10n,1,10 nF X7R 25 V radial 5 mm pitch ≤5 × 2.5 × 6 mm,extra
+D1,SB560,1,SB560 Schottky 60 V 5 A DO-201AD 12.7 mm pitch,extra
+R1 R6 R7,4k7,3,4.7 kΩ DIN0207 axial 0.25 W 1% pitch 7.62 mm,extra
+R2,330R,1,330 Ω DIN0207 axial 0.25 W 1% pitch 7.62 mm,extra
+R5 R8,1k,2,1 kΩ DIN0207 axial 0.25 W 1% pitch 7.62 mm,extra
+R3,150R,1,150 Ω DIN0207 axial 0.25 W 1% pitch 7.62 mm,extra
+R4 R9,10k,2,10 kΩ DIN0207 axial 0.25 W 1% pitch 7.62 mm,extra
+R10,220R,1,220 Ω DIN0207 axial 0.25 W 1% pitch 7.62 mm,extra
+-,U1 sockets,2,1x15 2.54 mm through-hole female strip 8.5 mm high 0.64 mm square pin compatible,extra
+-,Driver sockets,4,1x8 2.54 mm through-hole female strip ≥1.5 A per contact compatible with carrier pins,extra
+-,PCB,1,Lean A1 90 × 70 mm two-layer 1.6 mm plated holes 35 µm copper,extra
+-,Motor mates,2,JST XHP-4 and four matching crimp contacts for each motor lead if absent,extra
+-,Buck,1,WAV-29035 5 V fixed off-board,buck5
+-,Supply,1,TP2448 24 V 2 A external brick,brick24

@@ -1,6 +1,8 @@
 # OpenPlotter electronics
 
 [Download all nine assembly jobs](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/electronics/order/OpenPlotter-PCBA.zip) · [Illustrated quote guide](order/)
+[Lean A1 hand-soldered controller, 3D model and layer drawings](../docs/lean/controller/) is a separate option for manual feed. It uses socketed modules and has its own bare-board fabrication archive.
+
 
 **Motion A2 supersedes Motion A1.** Use the [updated drawings and manufacturing files](motion/) and inspect the [paste and drill comparison](stencil/). The other eight designs remain A1.
 
