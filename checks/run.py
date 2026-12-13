@@ -17,6 +17,7 @@ DISCOVER = (
     "docs/lean",
     "docs/paper-encoder",
     "docs/paper-climate",
+    "docs/exit-grip",
     "cad",
     "cad/pen_wire",
 )

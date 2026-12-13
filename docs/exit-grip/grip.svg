@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 570" width="1120" height="570" font-family="DejaVu Sans,sans-serif">
+<rect x="0" y="0" width="1120" height="570" fill="#F2F3EF" rx="0"/>
+<rect x="0" y="0" width="1120" height="106" fill="#123143" rx="0"/>
+<text x="32" y="33" font-size="14" fill="#90D8BF" font-weight="700">OPENPLOTTER    /    POCKET EXIT     +     UNPOWERED CHECK</text>
+<text x="32" y="79" font-size="34" fill="white" font-weight="700">Do both tyres grip the page?</text>
+<text x="751" y="76" font-size="19" fill="white" font-weight="400">X −140 mm     /     X +140 mm</text>
+<rect x="20" y="125" width="531" height="330" fill="white" rx="14"/>
+<rect x="568" y="125" width="531" height="330" fill="white" rx="14"/>
+<text x="42" y="161" font-size="23" fill="#123143" font-weight="700">01    Pull the paper towards you</text>
+<text x="590" y="161" font-size="23" fill="#123143" font-weight="700">02    Check the loaded idler</text>
+<text x="42" y="190" font-size="16" fill="#516C76" font-weight="400">Compare raised and lowered readings.</text>
+<text x="590" y="190" font-size="16" fill="#516C76" font-weight="400">Pin the upper shaft up. Pull the runner level.</text>
+<circle cx="170" cy="257" r="41" fill="#057669"/>
+<circle cx="170" cy="257" r="27.060000000000002" fill="#F8F9F5"/>
+<circle cx="170" cy="257" r="11.889999999999999" fill="#057669"/>
+<path d="M170 227.48L170 217.64" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="170" cy="345" r="41" fill="#123143"/>
+<circle cx="170" cy="345" r="27.060000000000002" fill="#F8F9F5"/>
+<circle cx="170" cy="345" r="11.889999999999999" fill="#123143"/>
+<path d="M170 315.48L170 305.64" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="94" cy="271" r="24" fill="#516C76"/>
+<circle cx="94" cy="271" r="15.84" fill="#F8F9F5"/>
+<circle cx="94" cy="271" r="6.959999999999999" fill="#516C76"/>
+<path d="M94 253.72L94 247.96" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="124" y="299" width="295" height="5" fill="#F0A539" rx="0"/>
+<path d="M421 301L509 301" fill="none" stroke="#B44628" stroke-width="3"/>
+<path d="M499 295L509 301" fill="none" stroke="#B44628" stroke-width="3"/>
+<path d="M499 307L509 301" fill="none" stroke="#B44628" stroke-width="3"/>
+<text x="240" y="251" font-size="17" fill="#057669" font-weight="700">Top tyre stays still</text>
+<path d="M231 247L209 247" fill="none" stroke="#057669" stroke-width="2"/>
+<text x="237" y="358" font-size="17" fill="#123143" font-weight="700">Bottom wheel turns</text>
+<path d="M227 353L210 350" fill="none" stroke="#123143" stroke-width="2"/>
+<text x="389" y="284" font-size="16" fill="#B44628" font-weight="400">4 mm stroke</text>
+<text x="43" y="426" font-size="17" fill="#123143" font-weight="400">Use two strips. Measure one side at a time.</text>
+<circle cx="681" cy="241" r="29" fill="#057669"/>
+<circle cx="681" cy="241" r="19.14" fill="#F8F9F5"/>
+<circle cx="681" cy="241" r="8.41" fill="#057669"/>
+<path d="M681 220.12L681 213.16" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="681" cy="334" r="29" fill="#123143"/>
+<circle cx="681" cy="334" r="19.14" fill="#F8F9F5"/>
+<circle cx="681" cy="334" r="8.41" fill="#123143"/>
+<path d="M681 313.12L681 306.16" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="958" cy="334" r="29" fill="#516C76"/>
+<circle cx="958" cy="334" r="19.14" fill="#F8F9F5"/>
+<circle cx="958" cy="334" r="8.41" fill="#516C76"/>
+<path d="M958 313.12L958 306.16" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="656" y="297" width="387" height="8" fill="#123143" rx="0"/>
+<rect x="740" y="235" width="50" height="62" fill="#FFD893" rx="5"/>
+<path d="M740 244L790 244" fill="none" stroke="#B66D0A" stroke-width="1"/>
+<path d="M740 254L790 254" fill="none" stroke="#B66D0A" stroke-width="1"/>
+<path d="M740 264L790 264" fill="none" stroke="#B66D0A" stroke-width="1"/>
+<path d="M740 274L790 274" fill="none" stroke="#B66D0A" stroke-width="1"/>
+<path d="M740 284L790 284" fill="none" stroke="#B66D0A" stroke-width="1"/>
+<path d="M765 213L765 283" fill="none" stroke="#B44628" stroke-width="3"/>
+<path d="M759 273L765 283" fill="none" stroke="#B44628" stroke-width="3"/>
+<path d="M771 273L765 283" fill="none" stroke="#B44628" stroke-width="3"/>
+<text x="810" y="238" font-size="16" fill="#B44628" font-weight="700">Known mass</text>
+<text x="810" y="260" font-size="16" fill="#516C76" font-weight="400">over the runner</text>
+<path d="M1045 301L1083 301" fill="none" stroke="#B44628" stroke-width="3"/>
+<path d="M1073 295L1083 301" fill="none" stroke="#B44628" stroke-width="3"/>
+<path d="M1073 307L1083 301" fill="none" stroke="#B44628" stroke-width="3"/>
+<path d="M681 375L958 375" fill="none" stroke="#516C76" stroke-width="1"/>
+<path d="M681 368L681 382" fill="none" stroke="#516C76" stroke-width="2"/>
+<path d="M958 368L958 382" fill="none" stroke="#516C76" stroke-width="2"/>
+<text x="731" y="366" font-size="15" fill="#516C76" font-weight="400">100 mm centres</text>
+<text x="590" y="426" font-size="17" fill="#123143" font-weight="400">Allow for drag at the extra support as well.</text>
+<rect x="20" y="473" width="1079" height="79" fill="#DDEDE7" rx="12"/>
+<text x="40" y="505" font-size="21" fill="#057669" font-weight="700">Running pull   −   open baseline   −   2 × rolling drag   =   estimated useful pull</text>
+<text x="40" y="534" font-size="16" fill="#123143" font-weight="400">Use conservative bounds. A down switch can close while the tyre is still 0.23 mm above the sheet.</text>
+</svg>

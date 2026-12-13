@@ -1,0 +1,11 @@
+case,side,closed_g,open_g,runner_g,error_g,drag_mn,share
+illustration,L,12.0,0.4,2.4,0.2,60,0.6
+illustration,R,15.0,0.4,2.4,0.2,60,0.6
+false_down,L,12.0,0.4,2.4,0.2,60,0.6
+false_down,R,0.5,0.4,2.4,0.2,60,0.6
+sticky,L,15.0,0.4,6.5,0.2,60,0.6
+sticky,R,15.0,0.4,2.4,0.2,60,0.6
+large_error,L,12.0,0.4,2.4,1.0,60,0.6
+large_error,R,15.0,0.4,2.4,1.0,60,0.6
+high_drag,L,12.0,0.4,2.4,0.2,150,0.6
+high_drag,R,15.0,0.4,2.4,0.2,150,0.6

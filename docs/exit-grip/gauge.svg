@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 345" width="1060" height="345" font-family="DejaVu Sans,sans-serif" fill="#123143">
+<defs>
+ <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6Z" fill="#B44628"/></marker>
+ <pattern id="ticks" patternUnits="userSpaceOnUse" width="9" height="15"><path d="M0 0V15" stroke="#123143" stroke-width="2"/></pattern>
+</defs>
+<rect width="1060" height="345" fill="#F2F3EF"/>
+<rect x="15" y="15" width="505" height="315" rx="10" fill="white"/>
+<rect x="540" y="15" width="505" height="315" rx="10" fill="white"/>
+<g font-size="21" font-weight="bold">
+<text x="37" y="52">Calibrate by weight</text>
+<text x="563" y="52">Pull along the paper</text>
+</g>
+<g font-size="15">
+<text x="37" y="78">Side view   /   Clamp horizontal, mass hangs freely.</text>
+<text x="563" y="78">Top view   /   Rotate tool 90° about the leaf axis.</text>
+</g>
+<path d="M132 130H396V225M955 133V270H795" stroke="#CBD4D5" stroke-width="15" fill="none"/>
+<path d="M118 135H375M902 136V289" stroke="#809699" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+<path d="M118 135Q250 135 372 191M902 131Q902 194 815 284" stroke="#057669" stroke-width="7" fill="none"/>
+<path d="M75 112H160V156H75ZM875 107H928V157H875Z" fill="#123143"/>
+<rect x="368" y="165" width="82" height="15" transform="rotate(90 401 172)" fill="url(#ticks)"/>
+<rect x="792" y="262" width="136" height="15" fill="url(#ticks)"/>
+<path d="M347 180V234M835 262H685" fill="none" stroke="#B44628" stroke-width="2"/>
+<path d="M330 229H364L375 267H319Z" fill="#F2AA4C"/>
+<circle cx="347" cy="180" r="5" fill="#B44628"/>
+<circle cx="835" cy="262" r="5" fill="#B44628"/>
+<rect x="565" y="245" width="120" height="34" rx="1" fill="#F7CB8A"/>
+<path d="M320 189V225M728 234H820" fill="none" stroke="#B44628" stroke-width="2.6" marker-end="url(#a)"/>
+<g font-size="15">
+<text x="170" y="116">40 mm to thread</text>
+<text x="42" y="194">Thin flexible leaf</text>
+<text x="42" y="219">Fixed ruler behind tip</text>
+<text x="42" y="254">Weigh all hanging material</text>
+<text x="566" y="132">Secure the ruler to the handle.</text>
+<text x="566" y="157">Keep a gap behind the leaf.</text>
+<text x="566" y="182">Read the thread against the scale.</text>
+<text x="711" y="220" fill="#B44628">Move handle</text>
+<text x="588" y="267" font-weight="bold">Paper</text>
+<text x="40" y="307" fill="#057669">Zero again whenever you rotate the tool.</text>
+<text x="567" y="307" fill="#057669">Deflection exaggerated. Use only within calibration.</text>
+</g>
+</svg>

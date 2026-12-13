@@ -8,6 +8,8 @@ This trial replaces the two round eccentrics on the [assisted hanging receiver](
 
 **Try the mechanism by hand on a supported low bench.** The moving roller still needs independent support while unlocked. The flat regions cannot restrain the shaft against a knock. Keep automatic operation disabled. A position switch alone can report success with no grip on the paper.
 
+[Print the two-strip grip test](../../docs/exit-grip/README.md) to check both ends independently before trying a powered handoff.
+
 ## Parts and assembly
 
 1. Use [linkL](linkL.stl) and [linkR](linkR.stl) in place of the two [rod retainer links](../../docs/pocket-stops.md). Replace both [left](exit_slideL.stl) and [right](exit_slideR.stl) slides, [both cams](exit_camR.stl) and the [knob](exit_knob.stl). Retain the pocket rods, sleeves, lower rollers, guides, stops, pins, covers and hardware. This is one alternative set. Replacing a single cam would twist the roller.
