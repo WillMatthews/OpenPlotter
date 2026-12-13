@@ -223,12 +223,13 @@ def rail350():
 
 
 def kit(kind):
+    if kind in ("fitted", "fitted-cut"):
+        parts = rail350() | changes("handle") | changes("visor")
+        for end in "LR":
+            del parts["turn" + end + "2"]
+        return cut(parts) if kind.endswith("-cut") else parts
     if kind == "rail350-cut":
-        parts = rail350()
-        for stem in ("front", "side", "roof", "back"):
-            for suffix in "LR":
-                del parts[stem + suffix]
-        return {**parts, "buck_tab": "../panels/buck_tab"}
+        return cut(rail350())
     if kind == "rail350":
         return rail350()
     if kind in CHANGES:
@@ -252,3 +253,11 @@ def kit(kind):
             for side in "LR":
                 del parts[stem + side]
     return parts
+
+
+def cut(parts):
+    parts = parts.copy()
+    for stem in ("front", "side", "roof", "back"):
+        for suffix in "LR":
+            del parts[stem + suffix]
+    return {**parts, "buck_tab": "../panels/buck_tab"}

@@ -103,7 +103,15 @@ def estimate(path, exe, objects):
     )
 
 
-def run(exe, workers, cut=False, changes=False, rail350=False, rail350_cut=False):
+def run(
+    exe,
+    workers,
+    cut=False,
+    changes=False,
+    rail350=False,
+    rail350_cut=False,
+    fitted=False,
+):
     kinds = tuple(CHANGES) if changes else ("hand", "pocket")
     usage = (
         "usage-changes.csv" if changes else ("usage-cut.csv" if cut else "usage.csv")
@@ -114,6 +122,9 @@ def run(exe, workers, cut=False, changes=False, rail350=False, rail350_cut=False
     if rail350_cut:
         kinds = ("rail350-cut",)
         usage = "usage-rail350-cut.csv"
+    if fitted:
+        kinds = ("fitted", "fitted-cut")
+        usage = "usage-fitted.csv"
     results = []
     with TemporaryDirectory() as tmp, ThreadPoolExecutor(workers) as pool:
         tasks = []
@@ -156,5 +167,14 @@ if __name__ == "__main__":
     group.add_argument("--cut", action="store_true")
     group.add_argument("--rail350", action="store_true")
     group.add_argument("--rail350-cut", action="store_true")
+    group.add_argument("--fitted", action="store_true")
     args = parser.parse_args()
-    run(args.exe, args.workers, args.cut, args.changes, args.rail350, args.rail350_cut)
+    run(
+        args.exe,
+        args.workers,
+        args.cut,
+        args.changes,
+        args.rail350,
+        args.rail350_cut,
+        args.fitted,
+    )

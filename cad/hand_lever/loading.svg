@@ -52,5 +52,5 @@ text{font:20px 'DejaVu Sans',sans-serif;fill:#173644}
 <path d="M839 474V547" stroke="#177570" stroke-width="2" stroke-dasharray="5 4"/>
 <path d="M725 449V487M719 449H731M719 487H731" stroke="#173644" stroke-width="2"/>
 <text x="736" y="474" class="small">28 mm</text>
-<text x="839" y="570" text-anchor="middle">Centre notch on the front seam</text>
+<text x="839" y="570" text-anchor="middle">Centre notch on seam or midpoint mark</text>
 </svg>

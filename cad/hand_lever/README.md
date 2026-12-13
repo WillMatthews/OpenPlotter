@@ -1,5 +1,7 @@
 # Load A4 with the window in place
 
+[Get the complete Rail 350 kit with lever and screen](../fitted/) · Includes the matching assembly guide, print beds and cost sheets for either cabinet.
+
 ![Left lever travel and sheet loading from above](loading.svg)
 
 The [350 mm hand-fed cabinet](../hand/) can use one short lever on the left to release both grit wheels. Two keyed cams turn together under the deck. Past their peak, the springs tend to hold the lever at its upper stop, leaving both hands available to guide a sheet. A separate printed pusher reaches the last **28 mm** under the fascia. The FS90 still requires the open mast slot. The window and front can stay fitted throughout loading.

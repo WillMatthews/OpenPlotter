@@ -1,5 +1,7 @@
 # Hand feed · 350 mm beam
 
+[Get the complete Rail 350 kit with lever and screen](../fitted/) · Includes the matching assembly guide, print beds and cost sheets for either cabinet.
+
 **Before printing the sides and cheeks**, choose how to load paper. For a closed front use the [paired release lever and pusher](../hand_lever/). The basic bench build needs access to both pinch arms with the cover off. The assembly book shows the basic version. [Five cut panels](../panels/rail350/) save about 49 hours of printing. A [smoked front screen](../visor/) fits either shell.
 
 [Download the 17-page A4 build book](assembly.pdf) · Six illustrated sheets, two base templates, eight print maps and a parts checklist. Verify both scale bars on the timber page before marking.

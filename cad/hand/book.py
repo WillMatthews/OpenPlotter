@@ -388,10 +388,19 @@ def cable():
     c.showPage()
 
 
-def close():
+def close(fitted=False):
     page(6, "Close, service and load by hand")
     rect(12, 85, 173, 82, WHITE)
-    text(18, 157, "FRONT ELEVATION    /    TWO REMOVABLE HALVES", 3.1, TEAL, True)
+    text(
+        18,
+        157,
+        "FRONT ELEVATION    /    PRINTED VERSION"
+        if fitted
+        else "FRONT ELEVATION    /    TWO REMOVABLE HALVES",
+        3.1,
+        TEAL,
+        True,
+    )
     s = 0.38
     for side in (-1, 1):
         x = 98.5 if side == 1 else 98.5 - 204 * s
@@ -425,21 +434,27 @@ def close():
         163,
         91,
         "Window",
-        "Fit the raised left and bored right trims. Mount the six swing tabs with M3 × 8 screws. Check that all turn and stay put. Seat a 357 × 99 × 3 pane with four tabs. Keep the narrow storage insert out while the upright is fitted.",
+        "Use four buttons for the 357 × 99 × 3 sloping window. Use the front two M3 × 8 screws for the upright sockets. Leave the 357 × 28 recess empty for their keys. See H07."
+        if fitted
+        else "Fit the raised left and bored right trims. Mount the six swing tabs with M3 × 8 screws. Check that all turn and stay put. Seat a 357 × 99 × 3 pane with four tabs. Keep the narrow storage insert out while the upright is fitted.",
     )
     y = note(
         193,
         y,
         91,
         "Two orange keys",
-        "With the carriage centred and pen raised, isolate power and slide both keys down the roof notches. Raise both pressure arms. Seat a dry sheet against both stops at Y198, centre it across the tracks and lower both arms gently.",
+        "Isolate power at centre with the pen raised. Fit the two roof keys. Open the lever. Feed landscape A4 to both keys with the pusher. See H08."
+        if fitted
+        else "With the carriage centred and pen raised, isolate power and slide both keys down the roof notches. Raise both pressure arms. Seat a dry sheet against both stops at Y198, centre it across the tracks and lower both arms gently.",
     )
     y = note(
         193,
         y,
         91,
-        "Remove and count both keys",
-        "Remove both before any motion. Check that paper did not move. Verify the controller and physical stop on a separate unloaded trial before homing. At park the machine should report X2 Y0 Z4.",
+        "Clear the tools" if fitted else "Remove and count both keys",
+        "Close the lever, pull out the pusher and lift both keys. Count three tools. Verify the physical stop, switch and home on an unloaded trial before running paper through."
+        if fitted
+        else "Remove both before any motion. Check that paper did not move. Verify the controller and physical stop on a separate unloaded trial before homing. At park the machine should report X2 Y0 Z4.",
     )
     note(
         193,

@@ -59,16 +59,16 @@ def colour(name, col):
     return col
 
 
-def meshes(data):
-    CACHE.mkdir(exist_ok=True, parents=True)
+def meshes(data, folder=CACHE):
+    folder.mkdir(exist_ok=True, parents=True)
     files = []
     for name, (p, col, _) in data.items():
         if name.endswith(("_allowance", "_zone")) or name == "sheet":
             continue
-        path = CACHE / (colour(name, col) + "-" + name + ".stl")
+        path = folder / (colour(name, col) + "-" + name + ".stl")
         cq.exporters.export(p, str(path), tolerance=0.03, angularTolerance=0.1)
         files.append(path.name)
-    (CACHE / "manifest.txt").write_text("\n".join(files) + "\n")
+    (folder / "manifest.txt").write_text("\n".join(files) + "\n")
 
 
 def assembly(data):

@@ -1,0 +1,15 @@
+bed,parts,grams,seconds,edge_mm,support
+fitted-01-shell.3mf,3,118.24,41909,3.20,0
+fitted-02-shell.3mf,1,89.00,31812,3.20,0
+fitted-03-shell.3mf,2,118.79,44225,17.20,0
+fitted-04-shell.3mf,2,105.44,36460,26.30,0
+fitted-05-graphite.3mf,26,171.29,64071,2.31,1
+fitted-06-graphite.3mf,11,120.94,42982,4.87,1
+fitted-07-graphite.3mf,2,17.29,5955,69.31,1
+fitted-08-tall.3mf,1,15.50,6611,92.68,1
+fitted-09-orange.3mf,4,46.15,15686,13.20,0
+fitted-cut-01-shell.3mf,2,32.27,10923,55.20,0
+fitted-cut-02-graphite.3mf,31,168.94,62614,3.42,1
+fitted-cut-03-graphite.3mf,7,45.13,15952,33.73,1
+fitted-cut-04-tall.3mf,1,15.50,6611,92.68,1
+fitted-cut-05-orange.3mf,4,46.15,15686,13.20,0

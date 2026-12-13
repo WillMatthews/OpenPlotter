@@ -46,7 +46,7 @@ def book(kind):
     c = Canvas(str(HERE / (kind + ".pdf")), pagesize=(w, h), invariant=1)
     family = (
         "MKS + " + kind.upper()
-        if kind.startswith(("pocket", "hand"))
+        if kind.startswith(("pocket", "hand", "rail350", "fitted"))
         else "CHANGE SET   /   " + kind.upper()
     )
     c.setTitle("OpenPlotter / " + kind + " prototype plates")

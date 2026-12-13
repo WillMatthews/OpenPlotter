@@ -11,7 +11,8 @@ from mathutils import Vector
 
 wiring = concept == "wiring"
 visor = concept == "visor"
-hand = concept == "hand" or wiring or visor
+fitted = concept == "fitted"
+hand = concept == "hand" or wiring or visor or fitted
 if hand:
     concept = ""
 square = concept == "square"
@@ -27,7 +28,7 @@ folder = root / "mesh" / ("basket" if pocket else "batch" if batch else "case")
 if square:
     folder = root / "mesh" / "square"
 if hand:
-    folder = root / "mesh" / "hand"
+    folder = root / "mesh" / ("fitted" if fitted else "hand")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -465,7 +466,11 @@ for name, focus, offset in (
         ]
     )
 ):
-    if visor and name == "return":
+    if fitted:
+        offset = (-435, -870, 365)
+        focus = (-9, 36, 70)
+        scene.cycles.samples = 50
+    if (visor or fitted) and name == "return":
         continue
     if wiring and name != "return":
         continue
@@ -478,6 +483,8 @@ for name, focus, offset in (
     scene.render.filepath = str(root.parent / "docs" / f"{name}.png")
     if hand:
         scene.render.filepath = str(root / "hand" / f"{name}.png")
+        if fitted:
+            scene.render.filepath = str(root / "fitted" / "rail.png")
         if visor:
             scene.render.filepath = str(root / "visor" / "covered.png")
         if name == "return":

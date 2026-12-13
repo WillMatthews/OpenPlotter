@@ -1,5 +1,7 @@
 # Lift-off smoked screen
 
+[Get the complete Rail 350 kit with lever and screen](../fitted/) · Includes the matching assembly guide, print beds and cost sheets for either cabinet.
+
 [![Rail 350 with an upright smoked panel and open pen slot](covered.png)](covered.png)
 
 [Hand machine](../hand/) · [Fitted STEP](visor.step) · [Socket print bed](../printset/visor.zip) · [Print map](../printset/visor.pdf) · [Left](socketL.stl) · [Right](socketR.stl)

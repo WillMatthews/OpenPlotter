@@ -37,6 +37,7 @@ SOURCES = (
     "cad/visor",
     "cad/hand_lever",
     "cad/panels",
+    "cad/fitted",
     "sim",
 )
 
