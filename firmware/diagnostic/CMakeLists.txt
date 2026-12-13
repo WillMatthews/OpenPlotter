@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.13)
+set(PICO_BOARD pico_w CACHE STRING "Pico WH uses the Pico W hardware profile")
+if(NOT PICO_BOARD STREQUAL "pico_w")
+    message(FATAL_ERROR "This pin map requires the RP2040 Pico W/WH.")
+endif()
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(openplotter_diagnostic C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+if(NOT TARGET pico_stdio_usb)
+    message(FATAL_ERROR "Initialise the SDK lib/tinyusb submodule for USB CDC.")
+endif()
+option(FAST_SCAN "400 kHz timing trial, 1800 us schedule" OFF)
+option(CONTACTS_ONLY "No J5 mux or angle boards fitted" OFF)
+add_executable(transport_diag main.c diagnostic.c report.c)
+set_target_properties(transport_diag PROPERTIES LINKER_LANGUAGE C)
+target_link_libraries(transport_diag PRIVATE pico_stdlib pico_multicore hardware_i2c hardware_adc pico_util)
+target_compile_definitions(transport_diag PRIVATE
+    FAST_SCAN=$<BOOL:${FAST_SCAN}> CONTACTS_ONLY=$<BOOL:${CONTACTS_ONLY}>
+    PICO_STDIO_USB_ENABLE_RESET_VIA_BAUD_RATE=0
+    PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE=0
+    PICO_STDIO_USB_STDOUT_TIMEOUT_US=10000)
+pico_enable_stdio_uart(transport_diag 0)
+pico_enable_stdio_usb(transport_diag 1)
+pico_add_extra_outputs(transport_diag)
