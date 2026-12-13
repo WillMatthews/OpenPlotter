@@ -1,5 +1,7 @@
 # Which pens can I use?
 
+![Three split pen collars and a pen seated on the forked height setter](hardware/pens.jpg)
+
 **First trial: a rigid, round, fine pigment liner.** Start with a Sakura Pigma Micron or uni PIN you can measure locally. Buy a single pen. A measured fit, free gravity return and a clean test plot are three separate requirements. No branded pen has passed a physical OpenPlotter test yet.
 
 [Setter and sample collars](../cad/out/pens/) · [Ø8, 10 and 12 collars](../cad/out/motion/) · [Pen trial generator](pen-trial.md) · [Plotter community observations](community.md)

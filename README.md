@@ -6,7 +6,7 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 
 **Prototype status** — This is a Blender render of the CAD assembly. The hardware has not been built or tested. The SVG workflow runs offline. The single-sheet sender requires a commissioned controller. Batch handling is simulated. Start with the [single-wheel hand jig](docs/jig.md) and [paper drive test](docs/bench.md) before buying the rest of the machine.
 
-[Assembly drawings · 10 sheets](docs/assembly.pdf) · [Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
+[Assembly drawings · 1–10](docs/assembly.pdf) · [Assisted assembly · 11–16](docs/assisted.pdf) · [Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
 
 [Interactive batch replay](docs/simulation.md) · [Sample plot](examples/landfall.svg) · [Native FluidNC tests](docs/firmware-sim.md) · [Compare receivers](https://github.com/WillMatthews/OpenPlotter/issues/6)
 
@@ -96,6 +96,7 @@ The [A3 assembly set](docs/assembly.pdf) includes shelf clearances, assembly ord
 ```sh
 .cad-env/bin/python -m pip install -r cad/requirements-drawings.txt
 .cad-env/bin/python cad/drawings.py
+.cad-env/bin/python cad/assisted_drawings.py --project
 ```
 
 The generator projects the solids with hidden lines removed. Check all dimension labels after changing the design. The printed dimensions and assembly notes are maintained separately from the projected lines.

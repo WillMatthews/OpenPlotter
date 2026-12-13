@@ -1,5 +1,7 @@
 # Assisted A4 prototype
 
+[Assembly supplement · sheets 11–16](assisted.pdf) · [Common sheets 1–10](assembly.pdf)
+
 [Whole machine STEP](../cad/out/assisted.step) · [Exit module STEP](../cad/out/exit_lift/exit.step) · [Exit parts](../cad/out/exit_lift/) · [Exit force calculation](../cad/out/exit_lift/load.json)
 
 Use this version to investigate the transfers one at a time. It combines the original shelf case with hand-operated pinch release, transfer and exit lifts, four motor mounts and four shaft sensors. A 0.10 mm page runs across the machine long edge first. The finished stack below it represents nine previous pages. The [offline controller](transport-control.md) can rehearse automatic sequences. A person must still support and operate the mechanisms on this prototype. **Do not start a batch on this hardware.**

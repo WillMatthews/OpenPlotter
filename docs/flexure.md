@@ -1,5 +1,7 @@
 # A second pen lift to test against the sleeve
 
+![Sliding pen sleeve beside the parallel leaf spring alternative](hardware/lifts.jpg)
+
 [Pen down STEP](../cad/out/flexure/lift_0.step) · [Raised STEP](../cad/out/flexure/lift_4.step) · [Print pair](../cad/out/flexure/) · [Spring calculations](../cad/out/flexure/spring.json)
 
 The [plain sleeve](pens.md) is still the first build. If the tip moves sideways under light alternating pressure, substituting two parallel spring strips removes the sliding gap. Both strips bend together when the existing servo lifts the shoulder. The pair guides the clamp while leaving the pen vertical in the ideal model. The new risks are bond reliability, spring fatigue, vibration and a small rearward movement with lift. Keep both versions for comparison.

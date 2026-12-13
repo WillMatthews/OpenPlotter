@@ -1,5 +1,7 @@
 # What plotter users would test first
 
+![Three split pen collars and a pen seated on the forked height setter](hardware/pens.jpg)
+
 **Start with one fine, low-pressure pen, one ream of flat 80 gsm A4 and a drawing that includes real work at its densest.** Prove a single sheet, then two, then ten. Inspect the last sheet as carefully as the first. The cheapest useful upgrade may be a different paper or a better path order.
 
 The accounts below describe particular machines, materials and people. The tests are proposals for OpenPlotter. No physical batch results are available yet. DrawingBots is a [community-curated resource](https://drawingbots.com/about/) and its [supplies catalogue](https://drawingbots.com/knowledge/supplies/) includes affiliate links. Treat it as a shortlist. The comparisons below use public pages, without assuming access to private Discord discussions.

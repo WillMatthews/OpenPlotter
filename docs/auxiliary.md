@@ -1,10 +1,14 @@
 # Small feeder drives and replaceable rubber treads
 
+![Five rings on the indexed flat pickup and five on the round transport hub](hardware/treads.jpg)
+
 **Try one pickup on a scrap of tube before ordering four motors.** A drive shaft nested inside an Ø8 aluminium tube fits the existing width. A slotted cradle leaves the transfer shaft free to move. Ten small O-rings replace the D-shaped donor rollers in this trial. The contact and loaded feed tests are still outstanding.
 
 [Motorised magazine STEP](../cad/out/auxiliary/magazine.step) · [Drive parts](../cad/out/auxiliary/) · [Tread STEP](../cad/out/treads/tyres.step) · [Printable cores](../cad/out/treads/) · [Feeder path](feeder.md)
 
 ## Cut and fit the three shafts
+
+![Tube end, D insert, cradle and motor, exploded and assembled](hardware/motor.jpg)
 
 1. Measure the actual tube first. The [B&Q 8 × 1 mm aluminium tube](https://www.diy.com/departments/aluminium-round-tube-l-1m-dia-8mm-t-1mm/254238_BQ.prd) was listed at £7.70 per metre. Cut 316, 316 and 334, leaving 34 for saw loss and an insert trial. Deburr the ends and check straightness on glass. **Keep solid steel for the precision grit drive.**
 2. Print the alternative right magazine cheek and transfer tower in [the drive folder](../cad/out/auxiliary/). Keep the left parts. Tap two M3 pilots for each motor, spaced 18.5 along Y and symmetric about the shaft centre. Leave the axle bores smooth. Fit a fixed cradle at each of the two magazine stations. Use the slotted one at Y145. The inner faces seat at X155.5 and X164.5. Check printed head clearance with actual screws.
