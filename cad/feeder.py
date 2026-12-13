@@ -19,10 +19,19 @@ STACK_Z = 120
 PICK_Z, PAD_Z = 137, 106
 TRANSFER_Y = 145
 CHEEK_X = 150.5
-ROLL_Y = STACK_FACE - 10
+TYRE_RADIUS = 10
+PICK_FLAT = 5
+ROLL_Y = STACK_FACE - TYRE_RADIUS
+DECK_Z = NIP - 0.2
+# The lowered wheel runs on stock backed by the actual deck.
+TRANSFER_DOWN = DECK_Z + PAPER + TYRE_RADIUS
+TRANSFER_LIFT = 3.2
+REGISTER_Y = 198
+RAMP_REAR, RAMP_FRONT, FLAT_END = 193, 25, 12
 TONGUE = 205.25
 EXIT_Z = 92
 GUIDE_GAP = 1.25
+GUIDE_OUTSET = 0.20
 REST_GAP = 0.14
 REST_REAR = 249
 
@@ -46,6 +55,32 @@ def bend(x, width, inner, outer, *, start=TONGUE, end=EXIT_Z):
         .close()
         .extrude(width)
     )
+
+
+def feed_path():
+    """Continuous nominal sweep with the paper lying on the transfer deck."""
+    turn = bend(
+        -WIDTH / 2,
+        WIDTH,
+        RADIUS - PAPER / 2,
+        RADIUS + PAPER / 2,
+        end=STACK_Z + LENGTH,
+    )
+    lower = [
+        (REGISTER_Y - LENGTH, NIP),
+        (FLAT_END, NIP),
+        (RAMP_FRONT, DECK_Z),
+        (RAMP_REAR, DECK_Z),
+        (TONGUE, NIP),
+    ]
+    upper = [(y, z + PAPER) for y, z in reversed(lower)]
+    run = (
+        cq.Workplane("YZ", origin=(-WIDTH / 2, 0, 0))
+        .polyline(lower + upper)
+        .close()
+        .extrude(WIDTH)
+    )
+    return turn.union(run)
 
 
 def cheek():
@@ -101,7 +136,7 @@ def feeder(loaded=True, transfer_up=True):
     back = block(0, 208, 54, 408, 4, 108).cut(block(0, 208, 54.5, 306, 8, 11))
     back = back.cut(block(0, 208, 4, 352, 8, 10))
     # Lower and upper guide surfaces are separated by GUIDE_GAP.
-    outside = RADIUS + 0.20
+    outside = RADIUS + GUIDE_OUTSET
     inside = outside - GUIDE_GAP
     for sign, side in ((1, "R"), (-1, "L")):
 
@@ -150,7 +185,7 @@ def feeder(loaded=True, transfer_up=True):
     stages = (
         ("pick", ROLL_Y, PICK_Z),
         ("separate", ROLL_Y, PAD_Z),
-        ("relay", TRANSFER_Y, NIP + 10 + PAPER + (3 if transfer_up else 0)),
+        ("relay", TRANSFER_Y, TRANSFER_DOWN + (TRANSFER_LIFT if transfer_up else 0)),
     )
     for stage, y, z in stages:
         length = 334 if stage == "relay" else 316
@@ -159,10 +194,10 @@ def feeder(loaded=True, transfer_up=True):
         add(stage + "_drive", block(length / 2 + 16, y, z, 32, 14, 14), "ink")
         for sign, suffix in ((-1, "L"), (1, "R")):
             x = sign * 80
-            tyre = tube(x, y, z, 20, 20, 8)
+            tyre = tube(x, y, z, 20, 2 * TYRE_RADIUS, 8)
             if stage == "pick":
                 # Parked flat. The active circular arc is turned towards the page to pick.
-                tyre = tyre.cut(block(x, y + 10, z, 24, 10, 22))
+                tyre = tyre.cut(block(x, y + PICK_FLAT + 5, z, 24, 10, 22))
             if stage == "separate":
                 add(
                     "pad" + suffix,
@@ -189,23 +224,20 @@ def validate(parts):
     feeding = full.copy()
     del feeding["stock"]
     feeding.update(feeder(loaded=False, transfer_up=False))
-    path = bend(
-        -WIDTH / 2,
-        WIDTH,
-        RADIUS - PAPER / 2,
-        RADIUS + PAPER / 2,
-        start=-12,
-        end=STACK_Z + LENGTH,
-    )
+    path = feed_path()
+    wheel_z = feeding["relay_tyreR"][0].val().BoundingBox().zmin
+    deck_z = feeding["deck"][0].val().BoundingBox().zmax
+    if abs(wheel_z - deck_z - PAPER) > 1e-5:
+        raise ValueError("transfer wheel misses deck-backed paper or pinches deck")
     # The complete circular envelope catches clashes even during pickup rotation.
     for label, x in (("L", -80), ("R", 80)):
         feeding["pick_tyre" + label] = (
-            tube(x, ROLL_Y, PICK_Z, 20, 20, 8),
+            tube(x, ROLL_Y, PICK_Z, 20, 2 * TYRE_RADIUS, 8),
             "black",
             None,
         )
     check(dict(feeding, feed_path=(path, "paper", None)))
-    for rear in (198, 3):
+    for rear in (REGISTER_Y, REGISTER_Y - 195):
         sheet = block(0, rear - LENGTH / 2, NIP + PAPER / 2, WIDTH, LENGTH, PAPER)
         check(dict(full, active=(sheet, "paper", None)))
     pitch = PAD_Z - BEND_Z + RADIUS * pi / 2 + BEND_Y - TRANSFER_Y

@@ -29,7 +29,7 @@ All coordinates are in mm relative to the [drive rig](bench.md). Negative CAD Y 
 | Separate | A second pair of tyres at Z 106 pull the first sheet past spring-backed friction pads. | Check for doubles independently. A paper-present signal cannot count two sheets together. |
 | Turn | A 29.05 radius centreline turns the leading edge through 90° into a 1.25 channel. It exits above the rear of the existing deck. | No catching on seams, scuffing or excessive curl. |
 | Transfer | Lower a linked pair of compliant rollers at Y +145. Match their surface speed to the separator and main drive. | The next station grips before the previous one releases. |
-| Register | The leading edge crosses the existing sensor at Y +10. Feed another 22 toward the front, through the grit nip. | Confirm the leading edge at −12 and trailing edge at +198. Lift the transfer shaft 3 before plotting. |
+| Register | The leading edge crosses the existing sensor at Y +10. Feed another 22 toward the front, through the grit nip. | Confirm the leading edge at −12 and trailing edge at +198. Lift the transfer shaft 3.2 before plotting. |
 
 The pad-to-grit path is **279.23 mm**, longer than a 210 mm sheet. The transfer divides it into 134.23 and 145 mm spans. Each handover therefore has at least 65 mm of overlap. With a 20 mm tyre the nominal circumference is 62.83 mm. At 20 mm/s start around 19 rpm and calibrate by measuring feed under load. Allow the upstream drive to overrun or slip under controlled pressure during crossover. Two rigid drives with slightly different feeds can buckle a sheet.
 
@@ -44,7 +44,7 @@ The pen line at Y −9 then starts 3 inside the leading edge. Over a 195 stroke 
 3. Join each guide pair with the smooth face inside the paper path. Keep the 0.3 centre gap parallel to travel. Support the outboard edges on the magazine sides. Retain one guide with removable clips for jam access. Smooth the lips. The outer exit ends at Y 205.25, with its upper surface 0.05 above the deck. Shim if the leading edge catches. Check the passage with a waste strip before fitting the drives.
 4. Use cut stock for the long parts below. Keep the backboard fixed and spring-load the pressure plate from behind. Provide a release tab to pull the plate back for loading. Shim both sides equally for measured sheet width. The nominal 301 span gives 2 clearance per side before shimming.
 5. Fit paired tyres to each common axle. Turn by hand first with the drive packages omitted. Adjust the rest and pads using actual stock. The model's 0.14 rest gap is a shim setting between one and two nominal sheet thicknesses. Printer tolerance alone cannot set it reliably. Use an adjustable stop. The pad support and rubber faces in CAD show their nominal contact position. Supply compliance in the hardware.
-6. Test a manual lift of the transfer shaft in the two tower slots. It needs even spring pressure, a cross-linked lift, bearings, stops and a release sensor. The lowered CAD sample is tangent to the nominal floating sheet. Allow another 0.2 descent onto the actual deck and tune under load. Check the moving motor and wiring for clearance in both positions.
+6. Test a manual lift of the transfer shaft in the two tower slots. It needs even spring pressure, a cross-linked lift, bearings, stops and a release sensor. The lowered CAD sample now reaches Z 64.20 at the axle. A 10 radius tyre touches the upper face of 0.10 stock on the Z 54.10 deck. Leave compliant travel for real preload. A rigid stop at Z 64.40 would leave 0.20 of air. Check the moving motor and wiring for clearance in both positions.
 
 | Loose stock or drive | Nominal dimensions and quantities |
 |---|---|
@@ -59,6 +59,8 @@ The pen line at Y −9 then starts 3 inside the leading edge. Over a 195 stroke 
 Test the paper path without buying three drives. A salvaged pickup and separator assembly may reduce tuning and cost. Measure the donor's shaft, radius, pad location and feed before changing the CAD. A wider motor, different roll diameter or thick coupler can invalidate the clearance checks.
 
 ## Checks and acceptance
+
+See the [transport simulation](transport.md) for timing, skew and release checks, and the [bend and traction study](feed-physics.md) for the pressure and friction trials. Match the pickup to the loaded diameter. A perfectly rigid roller just tangent to the front datum may develop no picking force. Test a compliant tyre that stands slightly proud when unloaded and confirm its normal load with both one and ten sheets.
 
 The generator checks solid validity, intersections against the cabinet, the full pickup rotation envelope, an ideal continuous paper path with transfer down, the loaded stack with transfer raised, both sheet limits and printed mesh closure and bed bounds. This does not simulate buckling, separation friction, motor torque or ink drying.
 
