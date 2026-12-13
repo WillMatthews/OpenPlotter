@@ -1,6 +1,6 @@
 # Bench model for the top feeder, hanging pocket and wing tray
 
-[Check measured edge offsets before trusting the timing window](edge-light.md)
+[Check measured edge offsets before trusting the timing window](edge-light.md) · [Replay Pico scans and fault examples](../firmware/transport_replay/)
 
 ![Magnetic shaft sensor and its matching magnet carrier](hardware/feedback.jpg)
 

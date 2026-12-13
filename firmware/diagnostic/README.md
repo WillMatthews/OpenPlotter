@@ -1,5 +1,7 @@
 # Pico WH transport diagnostics
 
+[Replay all sensor scans against the pocket controller and batch coordinator](../transport_replay/)
+
 For a square-edge measurement, use the [separate fast edge capture image](../edge_capture/) with the temporary reference wiring.
 
 [![Pico WH on the auxiliary transport PCB](../../electronics/transport/preview.png)](../../electronics/transport/README.md)

@@ -1,0 +1,8 @@
+{
+  "pages": 1,
+  "plot_ms": 200,
+  "dry_ms": 50,
+  "events": [
+    {"us": 4294976000, "beat": 1, "start": {"path_clear": true, "tray_free": true}}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "empty": [370, 450],
+  "single": [730, 850],
+  "seat_active": 1,
+  "direction": [1, -1, 1, -1],
+  "left_um": [-10, 10],
+  "right_um": [-10, 10],
+  "max_mm_s": 20
+}
