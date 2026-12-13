@@ -1,9 +1,12 @@
 """Blender studio views of the actual cabinet export with illustrative decals and ink."""
 
+import sys
 from math import pi, sin
 from pathlib import Path
 
 import bpy
+
+concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
 root = Path(__file__).resolve().parent
@@ -35,6 +38,39 @@ palette = {
     "paper": "fffdf7",
     "teal": "146886",
 }
+if concept:
+    scene.cycles.samples = 48
+    scene.render.resolution_x = 1344
+    scene.render.resolution_y = 840
+    palette["desk"] = "b4b1a9"
+    palette["screen"] = "090e12"
+    palette.update(
+        {
+            "A": {
+                "bone": "eeeFEB",
+                "slate": "c3c9c7",
+                "ink": "435260",
+                "mint": "19c9af",
+                "smoke": "516a70",
+            },
+            "B": {
+                "bone": "e2e4e7",
+                "ink": "333943",
+                "black": "15191e",
+                "slate": "505863",
+                "sun": "ff9a37",
+                "smoke": "465569",
+            },
+            "C": {
+                "bone": "efdfc2",
+                "ink": "135258",
+                "slate": "2d7174",
+                "mint": "a7ffe3",
+                "sun": "ff712d",
+                "smoke": "4ca599",
+            },
+        }[concept]
+    )
 for key, value in palette.items():
     mat = bpy.data.materials.new(key)
     mat.use_nodes = True
@@ -43,7 +79,7 @@ for key, value in palette.items():
     shader.inputs["Base Color"].default_value = rgba
     shader.inputs["Roughness"].default_value = 0.38
     if key == "smoke":
-        shader.inputs["Transmission Weight"].default_value = 0.83
+        shader.inputs["Transmission Weight"].default_value = 0.18 if concept else 0.83
         shader.inputs["Roughness"].default_value = 0.14
         shader.inputs["IOR"].default_value = 1.49
     if key == "mint":
@@ -61,7 +97,7 @@ def finish(obj, color, bevel=0):
         obj.modifiers.new("Normals", "WEIGHTED_NORMAL")
 
 
-for path in (folder / "manifest.txt").read_text().splitlines():
+for path in [] if concept else (folder / "manifest.txt").read_text().splitlines():
     bpy.ops.wm.stl_import(filepath=str(folder / path))
     color, name = Path(path).stem.split("-", 1)
     obj = bpy.context.object
@@ -113,20 +149,128 @@ def label(x, z, word, size, color="bone", y=-40.12):
     finish(t, color)
 
 
-label(-136, 77, "OpenPlotter", 12)
-for i in range(3):
-    stroke(
-        [(-189 + i * 4, -40.2, 72), (-184 + i * 4, -40.2, 82)],
-        ["sun", "bone", "bone"][i],
-        1.1,
-    )
-label(-73, 76.8, "A4   /   01", 5, "slate")
-for i, word in enumerate(["LOAD", "PAUSE", "PEN"]):
-    label(112 + 29 * i, 67.8, word, 3.9)
-for i in range(3):
-    box((111 + i * 29, -42.6, 79), (6, 0.15, 0.85), "bone")
-for x in (-148.5, 148.5):
-    stroke([(x - 2, -40.15, 41), (x, -40.15, 44), (x + 2, -40.15, 41)], "ink", 0.4)
+if not concept:
+    label(-136, 77, "OpenPlotter", 12)
+    for i in range(3):
+        stroke(
+            [(-189 + i * 4, -40.2, 72), (-184 + i * 4, -40.2, 82)],
+            ["sun", "bone", "bone"][i],
+            1.1,
+        )
+    label(-73, 76.8, "A4   /   01", 5, "slate")
+    for i, word in enumerate(["LOAD", "PAUSE", "PEN"]):
+        label(112 + 29 * i, 67.8, word, 3.9)
+    for i in range(3):
+        box((111 + i * 29, -42.6, 79), (6, 0.15, 0.85), "bone")
+    for x in (-148.5, 148.5):
+        stroke([(x - 2, -40.15, 41), (x, -40.15, 44), (x + 2, -40.15, 41)], "ink", 0.4)
+
+else:
+    from math import cos
+
+    def disc(x, z, r, depth, y, col):
+        bpy.ops.mesh.primitive_cylinder_add(
+            vertices=80,
+            radius=r,
+            depth=depth,
+            rotation=(pi / 2, 0, 0),
+            location=(x, y, z),
+        )
+        finish(bpy.context.object, col, 0.55)
+
+    def lid(z, width, depth, offset, thick, color, bevel):
+        box((0, offset, z), (width, depth, thick), color, bevel)
+        bpy.context.object.rotation_euler.x = 0.055
+
+    def pill(x, y, z, w, h, color):
+        # Capsule in the face plane.
+        box((x, y, z), (w - h, 0.6, h), color)
+        for sign in (-1, 1):
+            disc(x + sign * (w - h) / 2, z, h / 2, 0.6, y, color)
+
+    if concept == "A":
+        # Ceramic white shell, soft radii, diffused status line.
+        box((0, 85, 25), (418, 250, 56), "bone", 14)
+        box((0, 85, 76), (418, 250, 36), "bone", 14)
+        box((0, 88, 55), (397, 236, 15), "ink", 7)
+        for d in (-1, 1):
+            box((d * 187, 86, 57), (44, 245, 34), "bone", 11)
+        lid(94, 398, 224, 85, 12, "bone", 5)
+        lid(102, 352, 143, 64, 5, "smoke", 2.4)
+        pill(0, -40.4, 77, 55, 1.75, "mint")
+        label(-146, 77, "openplotter", 9, "ink", -40.6)
+        disc(168, 77, 9, 2, -40, "slate")
+        disc(168, 77, 8, 2, -41, "bone")
+        stroke(
+            [(166, -42.1, 74), (171, -42.1, 77), (166, -42.1, 80), (166, -42.1, 74)],
+            "teal",
+            0.42,
+        )
+        for x in (125, 143):
+            disc(x, 77, 4.7, 1, -40.1, "slate")
+        for x in (124, 126):
+            box((x, -40.8, 77), (0.6, 0.3, 3.6), "ink")
+        stroke([(141, -40.85, 76), (143, -40.85, 78), (145, -40.85, 76)], "ink", 0.46)
+    elif concept == "B":
+        # Dark tool, flush glass, inset amber OLED and tactile dial.
+        box((0, 85, 23), (416, 248, 56), "ink", 5)
+        box((0, 85, 79), (416, 248, 41), "ink", 5)
+        box((0, 88, 55), (398, 226, 15), "black", 3)
+        for d in (-1, 1):
+            box((d * 190, 86, 55), (36, 243, 31), "ink", 4)
+        lid(100, 416, 245, 85, 8, "black", 3)
+        lid(106, 405, 225, 83, 4, "smoke", 1.5)
+        for i in range(43):
+            box((207, -19 + i * 5.0, 24), (3, 2.1, 40), "slate", 0.7)
+        box((0, -39.6, 79), (399, 2, 30), "black", 0.9)
+        label(-150, 79, "OPENPLOTTER", 8, "bone", -40.8)
+        label(-91, 79, "01", 8, "sun", -40.8)
+        box((101, -40.8, 79), (80, 0.5, 23), "screen")
+        label(100, 82, "03 / 10      68%", 7, "sun", -41.2)
+        box((101, -41.2, 74), (60, 0.3, 0.9), "slate")
+        box((91, -41.5, 74), (40, 0.3, 1.2), "sun")
+        disc(172, 79, 15, 5, -42, "slate")
+        disc(172, 79, 13, 7, -44, "ink")
+        for i in range(40):
+            a = 2 * pi * i / 40
+            box(
+                (172 + 13 * cos(a), -45, 79 + 13 * sin(a)),
+                (0.85, 4, 0.85),
+                "slate",
+                0.25,
+            )
+        box((172, -47.6, 88), (1, 0.35, 5), "sun", 0.1)
+        disc(36, 79, 5, 2, -41, "sun")
+        disc(17, 79, 5, 2, -41, "slate")
+    else:
+        # Ribbed, warm mineral base, contrasting deep-water cassette and physical keys.
+        box((0, 85, 24), (414, 248, 55), "bone", 9)
+        box((0, 85, 77), (418, 250, 37), "ink", 8)
+        box((0, 86, 54), (400, 230, 13), "black", 4)
+        for d in (-1, 1):
+            box((d * 187, 85, 55), (40, 242, 26), "ink", 6)
+        lid(97, 414, 245, 85, 10, "ink", 4)
+        lid(103, 359, 130, 39, 6, "smoke", 2)
+        for i in range(14):
+            box((0, 119 + i * 5.4, 105.5 + i * 0.3), (380, 3, 3), "slate", 1.3)
+        for i in range(92):
+            box((-182 + i * 4, -39.1, 23), (2, 0.95, 31), "bone", 0.46)
+        label(-134, 77, "OpenPlotter", 12, "bone", -40.4)
+        for i in range(3):
+            stroke([(-190 + 4 * i, -40.3, 71), (-184 + 4 * i, -40.3, 83)], "mint", 1.1)
+        pill(115, -40.1, 77, 134, 24, "black")
+        for i, name in enumerate(["LOAD", "HOLD", "PEN"]):
+            x = 78 + 37 * i
+            box((x, -43, 77), (33, 7, 17), "sun" if i == 0 else "bone", 3)
+            label(x, 77, name, 5, "black", -46.65)
+        for i in range(10):
+            box(
+                (7 + i * 3, -40.2, 77),
+                (1.5, 0.4, 6),
+                "mint" if i < 6 else "slate",
+                0.15,
+            )
+    box((0, 86, -9), (385, 222, 16), "black", 6)
 box((0, 0, -19), (5000, 5000, 4), "desk")
 box((0, -34, 54.37), (297, 210, 0.12), "paper")
 for i in range(56):
@@ -161,10 +305,14 @@ bpy.ops.object.camera_add()
 scene.camera = cam = bpy.context.object
 cam.data.clip_end = 5000
 cam.data.lens = 62
-for name, focus, offset in [
-    ("openplotter", (0, 35, 33), (410, -840, 410)),
-    ("panel", (-105, -30, 65), (-165, -320, 86)),
-]:
+for name, focus, offset in (
+    [("option-" + concept, (0, 35, 33), (410, -840, 410))]
+    if concept
+    else [
+        ("openplotter", (0, 35, 33), (410, -840, 410)),
+        ("panel", (-105, -30, 65), (-165, -320, 86)),
+    ]
+):
     cam.location = Vector(focus) + Vector(offset)
     cam.rotation_euler = (-Vector(offset)).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = str(root.parent / "docs" / f"{name}.png")
