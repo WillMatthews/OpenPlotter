@@ -76,7 +76,9 @@ def prepare(path: Path, layer="all", fit=True) -> list[Layer]:
     return layers
 
 
-def program(layer: Layer):
+def program(layer: Layer, *, draw_speed: int = DRAW):
+    if type(draw_speed) is not int or not 1 <= draw_speed <= MOVE:
+        raise ValueError(f"choose whole mm/s between 1 and {MOVE}")
     commands = ["G21 G90 G94"]
     ink = travel = 0.0
     pos = (0.0, 0.0)
@@ -95,7 +97,7 @@ def program(layer: Layer):
         else:
             travel += length
         commands.append(
-            f"G53 G1 X{x + 2:.3f} Y{y:.3f} F{60 * (DRAW if draw else MOVE)}"
+            f"G53 G1 X{x + 2:.3f} Y{y:.3f} F{60 * (draw_speed if draw else MOVE)}"
         )
         pos = point
 
@@ -109,7 +111,7 @@ def program(layer: Layer):
     move((0.0, 0.0), False)
     commands.append("G4 P0.1")
     seconds = (
-        ink / DRAW
+        ink / draw_speed
         + travel / MOVE
         + len(layer.paths) * 2 * (DWELL + 4 / 40)
         + DWELL
