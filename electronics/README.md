@@ -1,5 +1,7 @@
 # OpenPlotter electronics
 
+[Open the 77-page drawing book](boards.pdf) · [Installed optics](paper/locations.svg) · [Cabinet drill guide](transport/mount/base.svg)
+
 Select a board to inspect its populated 3D model, front and back, copper layers, mounting dimensions, schematic and factory files. Each image is a separate view with its own scale.
 
 | Motion | Controls | Transport |
@@ -26,7 +28,7 @@ No board has been uploaded, ordered, electrically commissioned or physically tes
 
 ## Regenerate
 
-Open the native projects for ordinary edits. The design scripts regenerate the sources and overwrite manual PCB edits. Store any change you want to regenerate in the appropriate generator first. The publisher reads the native KiCad files and writes the drawing and fabrication packages. The 3D STEP is generated separately. Use KiCad 9.0.8 with its Python bindings, matching libraries including 3D models, Inkscape, DejaVu Sans, Pillow and ReportLab 5.1.3 available to the same interpreter. Set KiCad's library path variables if installed outside the default locations.
+Open the native projects for ordinary edits. The design scripts regenerate the sources and overwrite manual PCB edits. Store any change you want to regenerate in the appropriate generator first. The publisher reads the native KiCad files and writes the drawing and fabrication packages. The 3D STEP is generated separately. Rebuild the combined book using `/usr/bin/python3 electronics/tools/atlas.py` with pypdf 6.9.2 and the same drawing libraries. Use KiCad 9.0.8 with its Python bindings, matching libraries including 3D models, Inkscape, DejaVu Sans, Pillow and ReportLab 5.1.3 available to the same interpreter. Set KiCad's library path variables if installed outside the default locations.
 
 ```sh
 export PYTHONPATH=electronics/tools

@@ -7,7 +7,7 @@
 | Build stage | What could fail | Test before moving on |
 |---|---|---|
 | One roller | Bearing fit, poor grip, indentation or a tread seam | Use the [coupon and scrap test](jig.md). Measure loaded advance on both rollers, examine the backs of the strips and repeat after cleaning. |
-| Full shaft | A sheet walks sideways, slips or changes length with humidity | [Log both edges](measurements.md) at 0, 20, …, 200 out-and-back cycles. Require ≤0.20 mm spread at each edge including measurement uncertainty. Inspect skew separately. Repeat with the actual guides and hanging sheet. |
+| Full shaft | A sheet walks sideways, slips or changes length with humidity | [Log both edges](measurements.md) at cycle 0 and all 200 returns with `--every-return`. Require ≤0.20 mm spread at each edge including measurement uncertainty. Inspect skew separately. Repeat with the actual guides and hanging sheet. |
 | Pen head | Sleeve binds or tips when the load reverses | Measure play under drag and tip clearance through the full stroke. Plot the [ten-ring sheet](calibration.md) and [ink trial](pen-trial.md). Choose a pressure, speed and dry time for each stock. |
 | Magazine | Two sheets travel together or a corner folds | Test one sheet, nearly empty and full stacks. Vary curl, paper grain, humidity and roller wear. Confirm the double-sheet test rejects two thin pages without rejecting one thick page of the qualified stock. |
 | Handoff | Competing drives buckle the sheet | Measure loaded surface speeds and lift timing. Confirm both sides of each release. Watch the [paper turn](feed-physics.md) and [front edge](entry.md) in both directions. |
@@ -25,6 +25,14 @@
 ![Common shaft, paired rollers and idler](hardware/grit.jpg)
 
 The [reference sensitivity case](mechanics.md) inserts a hypothetical 5 ppm bias per millimetre of total travel. It predicts 0.378 mm return spread over 72 m. The movement budget is just 0.20 mm. A uniform 2.78 ppm bias would use that whole budget before other effects. None of these numbers measures what the proposed wheel will do. Test both common drift and left–right difference. A motor encoder cannot see a page slipping on the grit.
+
+## Electronics for the bench
+
+[![Populated motion controller](../electronics/motion/preview.png)](../electronics/)
+
+[Board drawing book](../electronics/boards.pdf) · [Board selection and fabrication checks](../electronics/) · [Sled and cable fit](../electronics/transport/fit.md) · [Custom controller commissioning](../firmware/motion.md)
+
+The custom electronics build adds two rear feeds for motion and a separate actuator supply. Use its rear panels and cable clearances together. Keep the original DLC32 option separate. The nine designs have passed KiCad checks. The bare PCBs, assembled boards and harnesses have no physical test record. Test one input and one motor stage at a time with the paper path clear. The simulated motion profile does not automate page loading.
 
 ## Latest shelf model
 
