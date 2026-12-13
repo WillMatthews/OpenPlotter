@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPlotter · Batch replay</title>
+<style>
+:root{color-scheme:light;--bg:#eeece5;--sheet:#fffef9;--ink:#172b32;--muted:#53646a;--line:#d3d6d1;--teal:#046e70;--accent:#f86b36}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1260px;margin:auto;padding:26px 32px 48px}
+header,.row,.controls,.subhead{display:flex;align-items:center;gap:14px;justify-content:space-between}
+header{margin-bottom:22px}
+.logo{display:flex;gap:4px;align-items:center;font-size:23px;font-weight:760;letter-spacing:-1px}
+.logo i{width:5px;height:18px;transform:skew(-16deg);background:var(--ink)}
+.logo i:first-child{background:var(--accent)}.logo i:last-child{margin-right:8px}
+h1,h2,p{margin:0}h1{font-size:clamp(21px,2.1vw,30px);line-height:1.3;font-weight:650;letter-spacing:-.7px}
+h2{font-size:16px}p{color:var(--muted)}
+.mono,button,select,output,.eyebrow,.stat b{font-family:ui-monospace,'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+.eyebrow{letter-spacing:1.2px;font-size:12px;text-transform:uppercase;font-weight:bold}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:stretch}
+article{border:1px solid var(--line);background:var(--sheet);border-radius:14px;overflow:hidden;min-width:0}
+.head{padding:18px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.head p{font-size:13px;margin-top:3px}.side{display:grid;gap:16px;min-width:0}
+.dark{background:var(--ink);border:0;color:white}.dark p{color:#b9cdce}
+canvas{display:block;width:100%;height:auto}.controls{padding:14px 20px;flex-wrap:wrap;gap:10px}
+button,select{border:1px solid #bcc6c2;border-radius:7px;cursor:pointer;padding:9px 13px;font-size:14px;color:var(--ink);background:var(--sheet)}
+button#play{background:var(--accent);border-color:var(--accent);font-weight:bold;min-width:90px}
+button:hover,select:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #2f9dcc;outline-offset:3px}
+input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer;margin:0}
+#scrub{padding:0 20px}#time{margin-left:auto}#pos{color:#d6e8e8;font-size:12px;white-space:nowrap}
+#phase{padding:4px 9px;background:#30494e;border-radius:5px;color:#ccf6e1}
+#path{background:#1c333b}
+.tabs{padding:0 18px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-size:12px;padding:6px 11px;background:#27414a;border-color:#577177;color:#d8ebed}
+.tabs [aria-current=true]{background:var(--sheet);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px 20px 17px;gap:14px}
+.stat{border-top:1px solid var(--line);padding-top:9px}.stat b{font-size:21px;font-weight:600;display:block;line-height:1.3;margin-bottom:3px}
+.stat span{color:var(--muted);font-size:12px}
+.note{margin:0 20px 17px;font-size:13px}
+#status{color:#8b391c;background:#fae9db;padding:10px 12px;border-radius:6px}
+#status.ok{background:#e6f2ed;color:#18604f}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:0 20px 16px;font-size:12px}
+.legend b:before{content:'';display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px;background:currentColor}
+#faults{margin-top:16px}.faultrow{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:24px;padding:0 22px 21px}.faultrow select{width:100%;margin-top:6px}
+.faultrow p{font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+#summary{color:var(--teal)}.meta{margin-top:18px;font-size:13px;max-width:1040px}
+#job{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:920px){main{padding:16px}.grid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.faultrow{grid-template-columns:1fr 1fr}.faultrow div:first-child{grid-column:1/-1}.eyebrow{font-size:11px}}
+@media(max-width:640px){main{padding:12px}.side,.faultrow{grid-template-columns:1fr}.logo{font-size:18px}header{flex-wrap:wrap;gap:6px}.head{padding:15px}#time{width:100%;order:-1}.controls{padding:14px;gap:7px}#job{max-width:140px}#pos{font-size:11px}.stat b{font-size:19px}.tabs{padding:0 14px 14px}.eyebrow{letter-spacing:.6px}}
+</style></head>
+<body><main>
+<header><div class="logo"><i></i><i></i><i></i> OpenPlotter</div><div class="eyebrow" id="profile">Offline simulation</div></header>
+<div class="grid">
+<article class="dark">
+<div class="head"><div><h1 id="sheet">Sheet replay</h1><p id="job"></p></div><div class="eyebrow" id="phase"></div></div>
+<canvas id="path" width="1200" height="806" aria-label="Drawing coordinates on an A4 sheet. The horizontal bar marks the grit roller line."></canvas>
+<div class="head"><span class="eyebrow" id="tip"></span><output id="pos"></output></div>
+<div id="scrub"><input type="range" id="slider" aria-label="Batch timeline" min="0" step=".01" value="0"></div>
+<div class="controls">
+<button id="play" type="button">Play</button>
+<select aria-label="Playback rate" id="rate"><option value=".25">0.25×</option><option value="1">1×</option><option selected value="4">4×</option><option value="16">16×</option><option value="64">64×</option></select>
+<button id="reset" type="button">Reset</button>
+<output id="time"></output>
+</div><div class="tabs" id="tabs" aria-label="Jump to a drawing"></div>
+</article>
+<div class="side">
+<article><div class="head"><div><h2>Drawing checks</h2><p>Predicted for this whole sheet</p></div><span class="eyebrow" id="mode"></span></div>
+<div class="stats" id="stats"></div><p id="status" class="note"></p></article>
+<article><div class="head"><div><h2>Temperature over the batch</h2><p id="ambient"></p></div><span class="eyebrow">°C</span></div>
+<canvas id="heat" width="800" height="310" aria-label="Temperature estimates at the two motor mounts, hottest driver and top of case"></canvas>
+<div class="legend" id="legend"></div></article>
+</div></div>
+<article id="faults"><div class="head"><div><h2>Interlock trials</h2><p>Separate failure runs. The player above follows the uninterrupted queue.</p></div><span id="summary" class="eyebrow"></span></div>
+<div class="faultrow"><div><label class="eyebrow" for="fault">Inject a fault</label><select id="fault"></select></div>
+<div><b class="eyebrow">Controller hold</b><p id="reason"></p></div><div><b class="eyebrow">Last confirmation</b><p id="held"></p></div></div></article>
+<p class="meta">Simulated data only. Motion uses planner samples and the selected mechanical assumptions. The sheet stays fixed in this drawing view. Feed and drop positions are schematic. Thermal duty comes from axis time with assumed accessory loads. A completed replay cannot establish physical grip, registration, drying or safe operation.</p>
+</main>
+<script>
+"use strict";
+const d=/*DATA*/;
+const el=id=>document.getElementById(id);
+const text=(id,v)=>el(id).textContent=v;
+const fixed=(v,n=2)=>v.toFixed(n);
+function clock(t){let n=Math.floor(t*10);return Math.floor(n/600)+":"+String(Math.floor(n/10)%60).padStart(2,"0")+"."+n%10}
+const events=d.events,plots=events.filter(e=>e.phase==="plot");
+const starts=plots.map(p=>p.t_s-d.jobs[d.pages[p.sheet-1]].motion.seconds);
+let time=starts[0]+d.jobs[0].motion.seconds*.86,playing=false,previous=0,page=-1;
+el('slider').max=d.seconds;
+text("profile",d.case+"  /  "+d.rig.ratio+":1  /  offline simulation");
+text("mode",d.completed+" × A4");
+text("ambient",d.ambient_c+" °C room  ·  "+d.current_a+" A RMS  ·  "+fixed(d.thermal.mean_heat_w,1)+" W mean");
+function jump(t){time=Math.max(0,Math.min(d.seconds,t));render()}
+function setPlay(flag){
+ playing=flag;text('play',flag?'Pause':'Play');previous=performance.now()
+}
+el('play').onclick=()=>{if(time>=d.seconds)jump(0);setPlay(!playing)};
+el('reset').onclick=()=>{setPlay(false);jump(0)};
+el('slider').oninput=e=>{setPlay(false);jump(+e.target.value)};
+for(const [i,start] of starts.entries()){
+ const b=document.createElement("button");b.textContent="Sheet "+(i+1);
+ b.onclick=()=>{setPlay(false);jump(start+.001)};el("tabs").appendChild(b)
+}
+function tick(now){if(playing){jump(time+Math.min(.2,(now-previous)/1000)*+el('rate').value);if(time>=d.seconds)setPlay(false)}previous=now;requestAnimationFrame(tick)}
+function indexAt(rows,t){
+ let lo=0,hi=rows.length-1;
+ while(lo<hi){const mid=(lo+hi+1)>>1;if(rows[mid][0]<=t)lo=mid;else hi=mid-1}
+ return lo
+}
+function stats(job){
+ const m=job.motion,items=[
+ [fixed(job.ink_mm/1000,2)+" m","Pen-down distance"],
+ [fixed(m.seconds,1)+" s","Plot time"],
+ [fixed(m.max_error_mm,3)+" mm","Peak position error"],
+ [fixed(m.max_skew_mm,3)+" mm","Roller difference"],
+ [fixed(m.traction_reserve_n,2)+" N","Grip reserve per track"],
+ [fixed(m.missed_mm+m.tail_mm,2)+" mm","Missed line + tails"]];
+ el('stats').replaceChildren();
+ for(const [val,desc] of items){let box=document.createElement('div');box.className='stat';
+  for(const [tag,s] of [['b',val],['span',desc]]){let v=document.createElement(tag);v.textContent=s;box.appendChild(v)}el('stats').appendChild(box)}
+ const msg=[];
+ if(!m.valid_grip)msg.push('Insufficient grip. Position estimates are unreliable.');
+ if(m.missed_mm+m.tail_mm>0)msg.push('Review lift timing.');
+ if(!d.tracking.tracking_ok)msg.push('Separate 200-cycle test predicts '+fixed(Math.max(d.tracking.left_spread_mm,d.tracking.right_spread_mm),3)+' mm return spread. Limit 0.20 mm.');
+ if(Object.keys(d.thermal.review_crossings_s).length)msg.push('Thermal review level crossed.');
+ el("status").className=msg.length?'note':'note ok';
+ text("status",msg.join(' ')||'No grip, lift, return or thermal flags in this model.')
+}
+const ink=document.createElement("canvas");
+ink.width=1200;ink.height=806;
+const layer=ink.getContext("2d");
+let lastRows=null,painted=0;
+function drawPath(rows,local,event){
+ const c=el('path').getContext('2d'),w=c.canvas.width,h=c.canvas.height;
+ c.clearRect(0,0,w,h);
+ const s=3.47,x0=(w-297*s)/2,y0=38,xx=x=>x0+s*(x+16.5),yy=y=>y0+s*(207-y);
+ c.fillStyle='#fffef8';c.fillRect(x0,y0,297*s,210*s);
+ c.fillStyle='#f3eee3';for(const x of [0,286])c.fillRect(x0+x*s,y0,11*s,210*s);
+ c.setLineDash([7,6]);c.strokeStyle='#bec7c3';c.lineWidth=1.4;
+ c.strokeRect(xx(2),yy(195),260*s,195*s);c.setLineDash([]);
+ let i=indexAt(rows,local),r=rows[i],next=rows[Math.min(i+1,rows.length-1)];
+ const f=Math.max(0,Math.min(1,(local-r[0])/(next[0]-r[0]||1)));
+ const a=r.map((v,k)=>v+f*(next[k]-v));
+ c.lineWidth=2.25;c.lineCap="round";c.lineJoin='round';
+ function line(x1,y1,x2,y2,color){c.strokeStyle=color;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+ if(lastRows!==rows||i<painted){layer.clearRect(0,0,w,h);painted=0;lastRows=rows}
+ layer.lineWidth=2;layer.lineCap='round';
+ for(let j=painted+1;j<=i;j++){
+  let u=rows[j-1],v=rows[j];if(!v[9])continue;
+  layer.strokeStyle=v[8]?'#096a71':'#dc451b';
+  layer.beginPath();layer.moveTo(xx(u[4]),yy(u[5]));layer.lineTo(xx(v[4]),yy(v[5]));layer.stroke()
+ }
+ painted=i;c.drawImage(ink,0,0);
+ if(next[9])line(xx(r[4]),yy(r[5]),xx(a[4]),yy(a[5]),'#096a71');
+ if(event.phase==='plot'){
+  const cy=yy(a[2]+9);
+  line(x0-20,cy,w-x0+20,cy,'#64838060');
+  c.fillStyle='#172b32';
+  for(const x of [5.5,291.5]){c.beginPath();c.roundRect(x0+x*s-17,cy-17,34,34,7);c.fill()}
+  c.beginPath();c.arc(xx(a[4]),yy(a[5]),a[9]>.5?10:15,0,Math.PI*2);
+  c.fillStyle='#f86b36';c.strokeStyle='#c34218';c.lineWidth=3;
+  if(a[9]>.5)c.fill();else c.stroke()
+ }else{
+  c.fillStyle='#172b32';c.font='bold 23px monospace';c.textAlign='center';c.fillText(event.phase.toUpperCase(),w/2,y0+27)
+ }
+ text('tip',event.phase==='plot'?(a[9]>.5?'Pen down':'Pen lifted'):'Sheet handling');
+ text('pos','X '+fixed(a[1],1)+'   Y '+fixed(a[2],1)+'   Z '+fixed(a[6],2)+' mm')
+}
+function drawHeat(){
+ const c=el('heat').getContext('2d'),values=d.heat;
+ const lo=Math.floor(d.ambient_c/5)*5,hi=Math.ceil(Math.max(lo+10,...Object.values(d.thermal.peak_c))/5)*5;
+ const x=t=>70+t/d.seconds*694,y=v=>260-230*(v-lo)/(hi-lo);
+ const colors=['#086a78','#bd4325','#4b4793','#5e6a56'];
+ const names=['X mount','Y mount','Drivers','Upper air'];
+ c.clearRect(0,0,800,310);c.font='22px monospace';c.fillStyle='#4e6065';c.textAlign='right';
+ for(let j=lo;j<=hi;j+=Math.ceil((hi-lo)/25)*5){
+    c.fillText(j,58,y(j)+7);c.strokeStyle='#ccd3ce';c.lineWidth=1;c.beginPath();c.moveTo(70,y(j));c.lineTo(765,y(j));c.stroke()
+ }
+ c.textAlign='left';c.fillText('0 s',70,296);c.textAlign='right';c.fillText(fixed(d.seconds,1)+' s',765,296);
+ const i=indexAt(values,time),a=values[i],b=values[Math.min(i+1,values.length-1)];
+ const u=(time-a[0])/(b[0]-a[0]||1);
+ const value=(r,k)=>k===2?Math.max(r[3],r[4]):r[[1,2,3,5][k]];
+ el("legend").replaceChildren();
+ colors.forEach((color,k)=>{
+    c.strokeStyle=color;c.lineWidth=3.4;c.beginPath();
+    for(const row of values)c.lineTo(x(row[0]),y(value(row,k)));c.stroke();
+    const v=value(a,k)*(1-u)+value(b,k)*u;
+    c.fillStyle=color;c.beginPath();c.arc(x(time),y(v),6,0,Math.PI*2);c.fill();
+    const item=document.createElement("b");item.style.color=color;item.textContent=names[k]+' '+fixed(v,1)+'°';
+    el('legend').appendChild(item)
+ });
+ c.strokeStyle='#20343c';c.lineWidth=1.5;c.beginPath();c.moveTo(x(time),18);c.lineTo(x(time),260);c.stroke()
+}
+function render(){
+ let event=events.find(e=>e.t_s>time)||{phase:"done",sheet:d.completed};
+ const i=event.sheet-1,j=d.pages[i],job=d.jobs[j];
+ if(page!==i){
+   page=i;text("sheet","Sheet "+String(page+1).padStart(2,"0")+" / "+String(d.completed).padStart(2,"0"));
+   text("job",job.name+" · Layer "+job.layer);
+   Array.from(el("tabs").children).forEach((b,k)=>b.setAttribute("aria-current",k===i));stats(job)
+ }
+ text("time",clock(time)+" / "+clock(d.seconds));text("phase",event.phase);
+ el("slider").value=time;
+ drawPath(d.traces[j],Math.max(0,time-starts[i]),event);drawHeat()
+}
+text("summary",d.failures.length+" held");
+d.failures.forEach((f,i)=>el('fault').appendChild(new Option(f.domain+' / '+f.fault,String(i))));
+function fault(){
+ const f=d.failures[+el("fault").value];text("reason","Sheet "+f.trigger+" · "+f.reason);
+ text("held",f.confirmed+" of "+d.completed+" sheets completed. Held at "+clock(f.at_s)+".")
+}
+el("fault").onchange=fault;fault();render();requestAnimationFrame(tick)
+</script></body></html>

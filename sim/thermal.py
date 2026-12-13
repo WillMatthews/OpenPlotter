@@ -282,17 +282,18 @@ def steady_state(cfg, duty):
     return _step(cfg, conductance(cfg), q, slope, np.zeros(N))[0] + cfg.ambient_c
 
 
-def run_case(cfg, schedule=BATCH, dt_s=5, sample_s=30):
+def run_case(cfg, schedule=BATCH, dt_s=5, sample_s=30, *, duties=None):
     """Return a summary and regularly sampled states, including the final time."""
+    duties = DUTIES if duties is None else duties
     if not schedule or any(not math.isfinite(t) or t < 1e-5 for t in (dt_s, sample_s)):
         raise ValueError("a non-empty schedule and positive time steps are required")
     if any(
-        mode not in DUTIES or not math.isfinite(seconds) or seconds < 1e-5
+        mode not in duties or not math.isfinite(seconds) or seconds < 1e-5
         for mode, seconds in schedule
     ):
         raise ValueError("invalid schedule")
     k = conductance(cfg)
-    weights = {mode: sources(cfg, DUTIES[mode]) for mode, _ in schedule}
+    weights = {mode: sources(cfg, duties[mode]) for mode, _ in schedule}
     rise = np.zeros(N)
     peak = np.zeros(N)
     elapsed = 0.0
@@ -424,6 +425,20 @@ def simulate():
         "idle": (idle, {}),
         "reduced_hold": (idle, {"hold_ratio": 0.5}),
         "lower_current": (BATCH, {"current_a": 0.5}),
+        "original_riser": (BATCH, {"inlet_free": 6.5 / 16}),
+        "tight_carrier": (
+            BATCH,
+            {"inlet_free": 6 / 16, "cooling_scale": 0.75, "driver_cooling": 0.5},
+        ),
+        "tight_low_current": (
+            BATCH,
+            {
+                "inlet_free": 6 / 16,
+                "cooling_scale": 0.75,
+                "driver_cooling": 0.5,
+                "current_a": 0.50,
+            },
+        ),
         "blocked": (BATCH, {"inlet_free": 0, "outlet_free": 0}),
         "hot_shelf": (BATCH, {"ambient_c": 35}),
         "stress": (

@@ -1,0 +1,517 @@
+{
+  "case": "trial",
+  "ambient_c": 23.0,
+  "current_a": 0.65,
+  "rig": {
+    "ratio": 3,
+    "pitch_error_ppm": 150,
+    "diameter_error": 0.004,
+    "mismatch": 0.008,
+    "radial_runout": 0.012,
+    "phase": 1.0,
+    "rail_error_300": 0.06,
+    "x_play": 0.025,
+    "y_play": 0.035,
+    "loss_ppm": 5,
+    "clamp_n": 10,
+    "mu": 0.3,
+    "pen_drag_n": 0.14,
+    "deck_drag_n": 0.32,
+    "roll_coeff": 0.025,
+    "guide_drag_n": 1.3,
+    "mass_x_kg": 0.18,
+    "paper_gsm": 80,
+    "delay_s": 0.025,
+    "lift_rate": 32,
+    "overtravel": 0.12,
+    "rotor_kgm2": 5.4e-06,
+    "shaft_kgm2": 6e-06,
+    "efficiency": 0.85
+  },
+  "pages": [
+    0,
+    0
+  ],
+  "jobs": [
+    {
+      "name": "landfall.svg",
+      "layer": 1,
+      "copies": 2,
+      "ink_mm": 16792.881266938497,
+      "blocks": 11013,
+      "motion": {
+        "x_mNm": 11.334179409597999,
+        "y_mNm": 3.5750128376470593,
+        "x_rpm": 59.87809807876251,
+        "y_rpm": 138.0621193086321,
+        "traction_demand_n": 0.547162907479779,
+        "traction_reserve_n": 2.452837092520221,
+        "seconds": 931.870862461876,
+        "samples": 100091,
+        "max_error_mm": 0.11576751657301412,
+        "max_skew_mm": 0.07550933180638708,
+        "missed_mm": 0.0,
+        "tail_mm": 0.0,
+        "park_y_mm": 0.04791812306894358,
+        "park_x_mm": 0.012495709813606481,
+        "valid_grip": true
+      },
+      "duty": {
+        "x": 0.9350230089252631,
+        "y": 0.9280020563918437,
+        "pen": 0.038213587165667445,
+        "tx": 0.12,
+        "motors": 0,
+        "servos": 0
+      }
+    }
+  ],
+  "dry_s": 15,
+  "seconds": 1955.4051362121334,
+  "completed": 2,
+  "events": [
+    {
+      "sheet": 1,
+      "phase": "inspect",
+      "event": "input_ready_path_clear_tray_free",
+      "t_s": 0.0
+    },
+    {
+      "sheet": 1,
+      "phase": "support",
+      "event": "supports_closed",
+      "t_s": 0.0
+    },
+    {
+      "sheet": 1,
+      "phase": "pickup",
+      "event": "single_sheet",
+      "t_s": 5.635180440267886
+    },
+    {
+      "sheet": 1,
+      "phase": "register",
+      "event": "registered",
+      "t_s": 15.940338986007562
+    },
+    {
+      "sheet": 1,
+      "phase": "plot",
+      "event": "idle_pen_up_parked",
+      "t_s": 947.8112014478835
+    },
+    {
+      "sheet": 1,
+      "phase": "dry",
+      "event": "dwell_elapsed",
+      "t_s": 962.8112014478835
+    },
+    {
+      "sheet": 1,
+      "phase": "eject",
+      "event": "exit_occupied",
+      "t_s": 972.6612014478835
+    },
+    {
+      "sheet": 1,
+      "phase": "clear",
+      "event": "exit_clear",
+      "t_s": 975.8562014478836
+    },
+    {
+      "sheet": 1,
+      "phase": "drop",
+      "event": "supports_open",
+      "t_s": 976.6812014478836
+    },
+    {
+      "sheet": 1,
+      "phase": "settle",
+      "event": "stack_settled",
+      "t_s": 977.3026101014552
+    },
+    {
+      "sheet": 1,
+      "phase": "close",
+      "event": "supports_closed",
+      "t_s": 977.7026101014552
+    },
+    {
+      "sheet": 2,
+      "phase": "inspect",
+      "event": "input_ready_path_clear_tray_free",
+      "t_s": 977.7026101014552
+    },
+    {
+      "sheet": 2,
+      "phase": "support",
+      "event": "supports_closed",
+      "t_s": 977.7026101014552
+    },
+    {
+      "sheet": 2,
+      "phase": "pickup",
+      "event": "single_sheet",
+      "t_s": 983.337790541723
+    },
+    {
+      "sheet": 2,
+      "phase": "register",
+      "event": "registered",
+      "t_s": 993.6429490874627
+    },
+    {
+      "sheet": 2,
+      "phase": "plot",
+      "event": "idle_pen_up_parked",
+      "t_s": 1925.5138115493387
+    },
+    {
+      "sheet": 2,
+      "phase": "dry",
+      "event": "dwell_elapsed",
+      "t_s": 1940.5138115493387
+    },
+    {
+      "sheet": 2,
+      "phase": "eject",
+      "event": "exit_occupied",
+      "t_s": 1950.3638115493386
+    },
+    {
+      "sheet": 2,
+      "phase": "clear",
+      "event": "exit_clear",
+      "t_s": 1953.5588115493385
+    },
+    {
+      "sheet": 2,
+      "phase": "drop",
+      "event": "supports_open",
+      "t_s": 1954.3838115493386
+    },
+    {
+      "sheet": 2,
+      "phase": "settle",
+      "event": "stack_settled",
+      "t_s": 1955.0051362121333
+    },
+    {
+      "sheet": 2,
+      "phase": "close",
+      "event": "supports_closed",
+      "t_s": 1955.4051362121334
+    }
+  ],
+  "failures": [
+    {
+      "domain": "paper",
+      "fault": "failed-pickup",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "pickup: hold (pad not reached)",
+      "at_s": 980.3206039794467,
+      "phase": "pickup"
+    },
+    {
+      "domain": "paper",
+      "fault": "double-feed",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "pickup: hold (double sheet)",
+      "at_s": 983.337790541723,
+      "phase": "pickup"
+    },
+    {
+      "domain": "paper",
+      "fault": "gate-jam",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "pickup: hold (rest_blocked)",
+      "at_s": 977.7026101014552,
+      "phase": "pickup"
+    },
+    {
+      "domain": "paper",
+      "fault": "picker-index",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "pickup: hold (picker did not park)",
+      "at_s": 980.844202755045,
+      "phase": "pickup"
+    },
+    {
+      "domain": "paper",
+      "fault": "late-relay",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "register: hold (lost pad before relay)",
+      "at_s": 989.4262088770535,
+      "phase": "register"
+    },
+    {
+      "domain": "paper",
+      "fault": "sensor",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "register: hold (missing second edge)",
+      "at_s": 992.8379490874627,
+      "phase": "register"
+    },
+    {
+      "domain": "paper",
+      "fault": "skew",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "register: hold (skew at registration)",
+      "at_s": 992.4029490874627,
+      "phase": "register"
+    },
+    {
+      "domain": "paper",
+      "fault": "relay-held",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "register: hold (relay raised timeout)",
+      "at_s": 994.4929490874628,
+      "phase": "register"
+    },
+    {
+      "domain": "paper",
+      "fault": "slip",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "plot: hold (scale error)",
+      "at_s": 1003.4929490874628,
+      "phase": "plot"
+    },
+    {
+      "domain": "paper",
+      "fault": "tracking",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "plot: hold (grit differential exceeds 0.2 mm)",
+      "at_s": 1003.4929490874628,
+      "phase": "plot"
+    },
+    {
+      "domain": "paper",
+      "fault": "jam",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "clear: hold (exit clear timeout)",
+      "at_s": 1955.6638115493386,
+      "phase": "clear"
+    },
+    {
+      "domain": "paper",
+      "fault": "exit-sensor",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "eject: hold (exit did not become occupied)",
+      "at_s": 1950.3638115493386,
+      "phase": "eject"
+    },
+    {
+      "domain": "paper",
+      "fault": "grit-held",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "clear: hold (grit raised timeout)",
+      "at_s": 1951.5138115493387,
+      "phase": "clear"
+    },
+    {
+      "domain": "paper",
+      "fault": "exit-held",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "drop: hold (exit raised timeout)",
+      "at_s": 1954.8338115493386,
+      "phase": "drop"
+    },
+    {
+      "domain": "paper",
+      "fault": "stuck-support",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "drop: hold (wings open timeout)",
+      "at_s": 1954.9838115493385,
+      "phase": "drop"
+    },
+    {
+      "domain": "paper",
+      "fault": "no-drop",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "settle: hold (drop confirmed timeout)",
+      "at_s": 1955.626460874928,
+      "phase": "settle"
+    },
+    {
+      "domain": "paper",
+      "fault": "timeout",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "register: timeout",
+      "at_s": 1002.7026101014552,
+      "phase": "register"
+    },
+    {
+      "domain": "stream",
+      "fault": "alarm",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "plot: hold (ALARM:2)",
+      "at_s": 993.6429490874627,
+      "phase": "plot"
+    },
+    {
+      "domain": "stream",
+      "fault": "reset",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "plot: hold (Grbl 3.0 [FluidNC])",
+      "at_s": 993.6429490874627,
+      "phase": "plot"
+    },
+    {
+      "domain": "stream",
+      "fault": "error",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "plot: hold (error:9)",
+      "at_s": 993.6429490874627,
+      "phase": "plot"
+    },
+    {
+      "domain": "stream",
+      "fault": "disconnect",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "plot: hold (controller disconnected or sent an incomplete response)",
+      "at_s": 993.6429490874627,
+      "phase": "plot"
+    },
+    {
+      "domain": "stream",
+      "fault": "timeout",
+      "confirmed": 1,
+      "trigger": 2,
+      "reason": "plot: hold (missing controller response)",
+      "at_s": 1003.6429490874627,
+      "phase": "plot"
+    }
+  ],
+  "thermal": {
+    "duration_s": 1955.4051,
+    "peak_c": {
+      "x_winding": 43.8091,
+      "y_winding": 45.3667,
+      "x_shell": 40.8754,
+      "y_shell": 42.465,
+      "x_mount": 37.5446,
+      "y_mount": 39.2489,
+      "x_driver": 60.3384,
+      "y_driver": 60.3384,
+      "x_carrier": 55.1332,
+      "y_carrier": 55.1332,
+      "board": 45.5324,
+      "esp32": 49.2069,
+      "buck": 31.2334,
+      "pen": 29.1032,
+      "transport": 26.7977,
+      "beam": 25.4359,
+      "lower_air": 29.5301,
+      "upper_air": 26.3407,
+      "cover": 24.2156,
+      "base": 25.5657
+    },
+    "end_c": {
+      "x_winding": 43.8091,
+      "y_winding": 45.3667,
+      "x_shell": 40.8754,
+      "y_shell": 42.465,
+      "x_mount": 37.5446,
+      "y_mount": 39.2489,
+      "x_driver": 60.3384,
+      "y_driver": 60.3384,
+      "x_carrier": 55.1332,
+      "y_carrier": 55.1332,
+      "board": 45.5324,
+      "esp32": 48.8886,
+      "buck": 31.2334,
+      "pen": 29.0148,
+      "transport": 26.7977,
+      "beam": 25.4359,
+      "lower_air": 29.5301,
+      "upper_air": 26.3407,
+      "cover": 24.2156,
+      "base": 25.5657
+    },
+    "mean_load_steady_c": {
+      "x_winding": 55.2354,
+      "y_winding": 60.7094,
+      "x_shell": 51.8969,
+      "y_shell": 57.3078,
+      "x_mount": 47.5619,
+      "y_mount": 53.0392,
+      "x_driver": 65.4797,
+      "y_driver": 65.4797,
+      "x_carrier": 60.1794,
+      "y_carrier": 60.1794,
+      "board": 50.5192,
+      "esp32": 54.1712,
+      "buck": 35.5295,
+      "pen": 33.651,
+      "transport": 27.7377,
+      "beam": 30.7354,
+      "lower_air": 33.6157,
+      "upper_air": 29.4519,
+      "cover": 25.8078,
+      "base": 29.7759
+    },
+    "steady_flow_l_s": 0.100911,
+    "review_crossings_s": {},
+    "mean_heat_w": 8.1667,
+    "energy_j": {
+      "input": 15969.244705,
+      "structure_to_room": 3292.554661,
+      "ventilation": 297.959118,
+      "stored": 12378.730926,
+      "residual": -0.0
+    }
+  },
+  "transport": {
+    "stations_mm": {
+      "pick": -17,
+      "pad": 14,
+      "turn_in": 36.599999999999994,
+      "turn_out": 82.23163329339175,
+      "relay": 148.23326583766925,
+      "grit": 293.23480420818527
+    },
+    "register_mm": 305.23480420818527,
+    "sensor_y": 10.0,
+    "detector_y": -55,
+    "sensor_shaft_gap_mm": 2.0,
+    "pickup_dead_mm": 10.47197551196598,
+    "pickup_live_mm": 41.8879020478639,
+    "relay_gap_mm": 0.09999999999999432,
+    "contact_spacing_mm": 286.0,
+    "exit_raised_gap_mm": 5.000000000000009,
+    "rim_y": -283.0,
+    "floor_z": -18.0,
+    "open_width_mm": 303.40000000000003,
+    "unsupported_width_mm": 192.0,
+    "open_wing_stack_gap_mm": 7.0,
+    "initial_pen_margin_mm": 3,
+    "final_pen_margin_mm": 12
+  },
+  "tracking": {
+    "left_spread_mm": 0.3774563813,
+    "right_spread_mm": 0.3774531617,
+    "difference_spread_mm": 3.2197e-06,
+    "tracking_ok": false
+  }
+}

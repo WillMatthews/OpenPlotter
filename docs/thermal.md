@@ -2,6 +2,10 @@
 
 **Check the printed Y motor mount before committing to ten sheets.** In the standard geometry, the model puts it at 45 °C after an hour, 50 °C after two hours and 52 °C under the equivalent steady load. The outside cover averages only 26 °C at two hours. A cool lid can hide a hot bracket.
 
+The headline case assumes clear inlets. A projection through the original deck support leaves only 6.5 of 16 slot areas in direct view. Applying that ratio gives a 51.2 °C Y mount and 65.8 °C driver after two hours. A local notch restores the aperture in CAD. Flow can turn around obstructions, and aperture alone cannot establish heat transfer.
+
+As a separate sensitivity check, restrict intake to 6/16, reduce local passive cooling by 25% and halve the driver-to-carrier conductance. The model now reaches **96.6 °C at the driver and 58.9 °C at the Y mount**. At 0.50 A under the same assumptions those peaks fall to 74.4 and 45.2 °C. Driver cooling and actual hold current deserve measurements even with the notch. These are adverse assumptions, not measurements.
+
 The cheapest experiment is to test whether the drive has enough torque at a lower current. Using 0.50 A RMS in place of 0.65 A reduces the predicted two-hour Y mount temperature from 50.4 to 40.3 °C. Check both currents against the actual hardware documentation before testing. The model cannot determine a safe current setting, predict tracking under load or qualify unattended operation.
 
 ![Temperatures over two hours, starting from a 23 degree room](thermal-transient.svg)

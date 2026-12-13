@@ -1,0 +1,6 @@
+{
+  "dry_seconds": 15,
+  "jobs": [
+    {"svg": "landfall.svg", "actual_size": true, "copies": 2}
+  ]
+}

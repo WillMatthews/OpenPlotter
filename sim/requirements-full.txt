@@ -1,0 +1,6 @@
+# From the repository root with Python 3.12
+-r ../cad/requirements.txt
+-r ../cad/requirements-drawings.txt
+-r requirements.txt
+PyYAML>=6,<7
+-e ./host

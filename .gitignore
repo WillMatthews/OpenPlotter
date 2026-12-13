@@ -5,3 +5,5 @@ cad/mesh/
 plots/
 *.egg-info/
 .cad-env/
+
+.sim-env/
