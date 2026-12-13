@@ -1,26 +1,47 @@
 # OpenPlotter
 
-[Build the 350 mm hand machine](cad/hand/) · [Buying checklist](docs/hand-order/) · [Try Studio](host/studio/) · [Visual build selector and editable costs](docs/choose/) · [Print packs](cad/printset/) · [Run the offline checks](checks/)
+A shelf-mounted plotter for landscape A4. Two grit wheels on one shaft move the sheet while the pen travels across it. The usable area is **260 × 195 mm**. The long-term goal is a top loader that plots ten sheets with one pen and collects them in a sewn pocket.
 
-[Build readiness and open tests](docs/readiness.md) · [Interactive PCB viewer](electronics/viewer/) · [PCB drawing book](electronics/boards.pdf) · [KiCad projects and fabrication files](electronics/) · [Complete machine with 19 PCBs](electronics/installed/) · [Wire schedule](electronics/loom/) · [Assembly quote kit](electronics/order/)
+[![Top-loading OpenPlotter with the hanging fabric receiver](docs/fabric.png)](cad/explorer/)
 
-A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet while the pen travels across it. The removable top feeder and catch tray target batches of ten landscape sheets using one pen.
+**Engineering prototype.** This is a CAD render. No hardware has been built or ordered. You can rehearse a queue offline. Loading, transfer and recovery still need supervision. Unattended operation is disabled.
 
-[![OpenPlotter with top feed and the preferred sewn receiver](docs/fabric.png)](docs/fabric.md)
+[Explore both machines in 3D](cad/explorer/) · [Try Studio](host/studio/) · [Build readiness](docs/readiness.md) · [Run the checks](checks/)
 
-[Fabric receiver](docs/fabric.md) · [A4 sewing pattern](docs/fabric-a4.pdf) · [Flat tray alternative](docs/tray.md)
+## Where to start
 
-**Prototype status** — This is a Blender render of the CAD assembly. The hardware has not been built or tested. The SVG workflow runs offline. The single-sheet sender requires a commissioned controller. Batch handling is simulated. Start with the [single-wheel hand jig](docs/jig.md) and [paper drive test](docs/bench.md) before buying the rest of the machine.
+**Test the wheel pair first.** The [£47.94 hand jig](docs/jig.md) uses parts that carry into the Rail build. Check the [bearing and roller fit](docs/grit-sourcing/), compare individual travel, then run [200 full-width returns](docs/measurements.md). Look at each edge separately. The [printable reversal test](host/registration/) can expose a skew that disappears in the average.
+
+[![Rail 350 hand-fed prototype with release lever and lift-off screen](cad/fitted/rail.png)](cad/fitted/)
+
+For a first enclosed build I would use **Rail 350 with the lever and printed shell**. The lever raises both pinch wheels and the fork seats the sheet without opening the case. Choose one [complete download](cad/fitted/) with STEP, print beds, assembly drawings and worksheets. Read [the 11-page guide](cad/fitted/assembly.pdf) before printing. The [optional guides](cad/centre/) cost about 44p per pair.
+
+| Route | Partial UK estimate | What to allow for |
+|---|---:|---|
+| [Lowest-cost study](docs/lean/) | £153.71 parts · £200.99 with sample parcels, cover and plastic | Prototype controller circuit, printed rail supports and sleeve rollers |
+| [Rail 350 bench build](cad/hand/) | £222.18 parts · £274.03 including sample parcels and prints | Access to pinch arms with the cover off |
+| [Rail with lever and screen](cad/fitted/) | £285.16 printed or £275.27 before cut panels | Add the front pane, any [cutting and stock](docs/panel-cost/) and shortfalls against allowances |
+| [Assisted top feed and fabric pocket](docs/assisted.md) | £432.27 in parts | Extra power, delivery and manual intervention |
+| [Assisted with 19 custom PCBs](electronics/installed/) | £589.16–£676.82 including revised power and indicative assembly charges | Bare PCBs, other fees, freight, harness and physical qualification |
+
+These estimates cover different stages. Full automation remains unpriced. [Compare the costs](docs/budget/), [check the order sheet](docs/hand-order/) or [enter your own quotes](docs/choose/). The open decisions cover [batch spending](https://github.com/WillMatthews/OpenPlotter/issues/4) and the [physical wheel trial](https://github.com/WillMatthews/OpenPlotter/issues/5).
+
+## Space and paper handling
+
+The bare hand cabinet is 418 mm wide and 250 mm deep. The upright screen increases depth to 262 mm. Leave 70 mm at the left for the lever, room ahead for paper and access above for the pen and loading keys. For the assisted version allow **320 mm clear depth and 450 mm clear height** plus cable access. The [fabric pocket](docs/fabric.md) needs **400 mm below and 170 mm in front**. Check the actual shelf, wall rails, reach and retention on a low bench first.
+
+[A4 sewing pattern](docs/fabric-a4.pdf) · [Flat tray](docs/tray.md) · [Pen guide](docs/pens.md) · [Plotter community research](docs/community.md) · [Feed physics](docs/feed-physics.md) · [Thermal model](docs/thermal.md)
+
+## Electronics
+
+The hand kits use a bought DLC32. The custom route has [nine KiCad projects](electronics/), a [77-page drawing book](electronics/boards.pdf), [interactive copper viewer](electronics/viewer/), [installed 3D model](cad/explorer/) and [wiring schedule](electronics/loom/). The [assembly quote kit](electronics/order/) contains a Gerber archive, BOM and placements for each job. Use one job at a time. Check the assembler's preview, polarity, stock and cost before ordering.
+
+<details>
+<summary>Engineering references, earlier prototypes and build sequence</summary>
 
 [Hand-feed assembly and base templates](cad/manual/) · [Full-width panel DXFs](cad/panels/) · [3MF print packs and bed maps](cad/printset/) · [Assembly drawings · 1–10](docs/assembly.pdf) · [Assisted assembly · 11–16](docs/assisted.pdf) · [Batch STEP](cad/out/batch.step) · [Manual cabinet](docs/openplotter.png) · [Build options](docs/options.md) · [Batch costs](docs/sourcing.md) · [Original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md)
 
 [Ink registration magnifier](sim/ink_view/) · [Interactive batch replay](docs/simulation.md) · [Sample plot](examples/landfall.svg) · [Native FluidNC tests](docs/firmware-sim.md) · [Compare receivers](https://github.com/WillMatthews/OpenPlotter/issues/6)
-
-## Choose the hardware
-
-The [lowest-cost hand-fed study](docs/lean/README.md) uses printed rail supports and sleeve rollers. Allow **£153.71 for parts**, or £147.71 with suitable offcuts, plus at least £23.43 delivery. The electronics and loaded rail need bench trials.
-
-A [lean hand-fed build](docs/lean.md) keeps the glazed cover and rail at **£197.48 in parts** plus £24.53 known delivery. This uses a longer hand-feed rail. For the top loader check the [separate accessory power estimate](docs/aux-power.md).
 
 ![Paper drive ratio choices](docs/hardware/ratios.jpg)
 
@@ -38,17 +59,26 @@ See the [plotter community research](docs/community.md), [pen selection and fit]
 
 [Motor and roller selection](docs/drivetrain.md) · [Tracking and tolerances](docs/mechanics.md) · [Removable controller](docs/electrics.md) · [Common pinch release](docs/release.md) · [Actuator fixture](docs/actuators.md) · [Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Feed drives and tyres](docs/auxiliary.md) · [Roller lift](docs/relay-lift.md) · [Shaft feedback](docs/feedback.md) · [Assisted mechanism](docs/assisted.md) · [Record a bench trial](docs/measurements.md) · [Transport control](docs/transport-control.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
 
-The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access. The fabric receiver needs **400 mm clear below and 170 mm in front**, plus space for a moving sheet. The flat alternative needs **247 mm of supported projection**. Check a cardboard mock-up before installing the shelf.
 
-The [updated parts comparison](docs/budget/) estimates **£48 for the hand jig, £222 for the glazed rail build and £432 for the assisted fabric pocket**. With the 19 custom boards, the pocket estimates reach £589–£677 with the revised power supply and indicative assembly charges. These partial totals exclude delivery, tools, filament, bare PCB fabrication, additional assembly fees and unresolved hardware. Full automation remains unpriced. The older [calculator](docs/costs.py) covers the wing tray. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
+</details>
 
 ## Try it offline
+
+[![OpenPlotter Studio with a drawing and sheet queue](host/studio/preview.png)](host/studio/)
+
+Open [Studio](host/studio/) to preview SVGs, change pens, rehearse jams and download a manual run. The [batch replay](docs/simulation.md) and [ink magnifier](sim/ink_view/) also run as standalone downloads.
 
 From the repository root with Python 3.12 run
 
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -e ./host
+.venv/bin/plot-studio
+```
+
+For command-line examples and tests run
+
+```sh
 .venv/bin/plot examples/two-pens.svg --preview
 .venv/bin/python -m openplotter.calibration
 .venv/bin/python -m openplotter.batch examples/batch.json
