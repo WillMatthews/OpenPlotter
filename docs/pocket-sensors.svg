@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 866" width="1280" height="866" font-family="DejaVu Sans, sans-serif">
+<title>Checking the hanging receiver with optical and weight measurements</title>
+<desc>A side section locates the beam. A front section shows a tilted sheet that passes both sensor tests. An example timeline shows a separate check of both corners is still required.</desc>
+<rect width="1280" height="866" fill="#f2f5f3"/>
+<text x="34" y="46" text-anchor="start" font-size="33" font-weight="700" fill="#153448">How a drawing can fool two sensors</text>
+<text x="34" y="80" text-anchor="start" font-size="21" font-weight="400" fill="#476274">The centre beam clears and the pocket gains 4.99 g. One corner can still be high.</text>
+<rect x="28" y="108" width="537" height="493" rx="16" fill="white"/>
+<rect x="585" y="108" width="667" height="493" rx="16" fill="white"/>
+<rect x="28" y="620" width="1224" height="223" rx="16" fill="white"/>
+<text x="53" y="147" text-anchor="start" font-size="23" font-weight="700" fill="#153448">Side view   /   X = 0 mm</text>
+<text x="53" y="178" text-anchor="start" font-size="17" font-weight="400" fill="#476274">Mount both optical faces inside the lining.</text>
+<polyline points="147.00,219.00 170.00,545.60 203.35,545.60 320.65,219.00" stroke="#4c728e" stroke-width="8" stroke-linejoin="round" fill="#ebf1f4"/>
+<circle cx="147.0" cy="214.4" r="8" fill="#153448"/>
+<circle cx="320.65" cy="214.4" r="8" fill="#153448"/>
+<polyline points="151.86,288.00 295.87,288.00" stroke="#b4431c" stroke-width="3" stroke-linejoin="round" fill="none" stroke-dasharray="7 4"/>
+<circle cx="151.85915492957747" cy="288.0" r="6" fill="#b4431c"/>
+<circle cx="295.8683098591549" cy="288.0" r="6" fill="#b4431c"/>
+<text x="225" y="269" text-anchor="middle" font-size="17" font-weight="700" fill="#b4431c">125.2 mm</text>
+<polyline points="295.87,288.00 334.00,288.00 350.00,263.00" stroke="#b4431c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<text x="354" y="262" text-anchor="start" font-size="18" font-weight="700" fill="#b4431c">Beam at Z −166</text>
+<polyline points="186.10,545.60 186.10,304.10" stroke="#007566" stroke-width="5" stroke-linejoin="round" fill="none"/>
+<polyline points="186.10,304.10 326.00,322.00 348.00,322.00" stroke="#007566" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<text x="354" y="322" text-anchor="start" font-size="18" font-weight="700" fill="#007566">Seated top</text>
+<text x="354" y="346" text-anchor="start" font-size="17" font-weight="400" fill="#007566">Z −180 nominal</text>
+<text x="354" y="372" text-anchor="start" font-size="17" font-weight="400" fill="#007566">Z −172 limit</text>
+<polyline points="170.00,545.60 203.35,545.60" stroke="#153448" stroke-width="7" stroke-linejoin="round" fill="none"/>
+<polyline points="203.35,545.60 330.00,546.00" stroke="#153448" stroke-width="1.5" stroke-linejoin="round" fill="none"/>
+<text x="340" y="553" text-anchor="start" font-size="17" font-weight="700" fill="#153448">Floor at Z −390</text>
+<text x="53" y="578" text-anchor="start" font-size="16" font-weight="400" fill="#476274">Front to the right. Sensor dots enlarged.</text>
+<text x="610" y="147" text-anchor="start" font-size="23" font-weight="700" fill="#153448">Front view   /   one possible jam</text>
+<text x="610" y="178" text-anchor="start" font-size="17" font-weight="400" fill="#476274">The top right corner sits 20 mm above the other.</text>
+<polyline points="660.91,190.60 660.91,553.00 1141.09,553.00 1141.09,190.60" stroke="#4c728e" stroke-width="6" stroke-linejoin="round" fill="none"/>
+<polyline points="666.60,236.62 1114.05,206.42 1135.40,522.80 687.95,553.00 666.60,236.62" stroke="#476274" stroke-width="2" stroke-linejoin="round" fill="#ecf3f6"/>
+<polyline points="660.91,223.82 1141.09,223.82" stroke="#007566" stroke-width="2" stroke-linejoin="round" fill="none" stroke-dasharray="6 4"/>
+<polyline points="901.00,198.15 901.00,285.73" stroke="#476274" stroke-width="1" stroke-linejoin="round" fill="none" stroke-dasharray="4 5"/>
+<circle cx="901.0" cy="214.76" r="3" fill="#b4431c"/>
+<circle cx="1114.049237125982" cy="206.41979118803067" r="5" fill="#b4431c"/>
+<polyline points="1114.05,206.42 1159.00,191.00" stroke="#b4431c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<text x="1170" y="195" text-anchor="start" font-size="16" font-weight="700" fill="#b4431c">High</text>
+<polyline points="901.00,214.76 872.00,209.00 748.00,209.00" stroke="#b4431c" stroke-width="2" stroke-linejoin="round" fill="none"/>
+<text x="683" y="214" text-anchor="start" font-size="16" font-weight="700" fill="#b4431c">Beam</text>
+<text x="901" y="326" text-anchor="middle" font-size="21" font-weight="700" fill="#153448">Centre clears by 4.0 mm</text>
+<text x="901" y="362" text-anchor="middle" font-size="18" font-weight="400" fill="#476274">The whole sheet can still weigh</text>
+<text x="901" y="388" text-anchor="middle" font-size="18" font-weight="400" fill="#476274">on the same pair of rods.</text>
+<text x="901" y="468" text-anchor="middle" font-size="20" font-weight="700" fill="#b4431c">Inspect both ends of the top edge.</text>
+<text x="610" y="581" text-anchor="start" font-size="16" font-weight="400" fill="#007566">Green dashed line shows the highest permitted stack.</text>
+<text x="53" y="658" text-anchor="start" font-size="23" font-weight="700" fill="#153448">Timing example   /   80 readings per second</text>
+<text x="53" y="688" text-anchor="start" font-size="17" font-weight="400" fill="#476274">Time from confirmed beam clearance. Trial budgets require a bench check.</text>
+<rect x="56.0" width="278.4" y="712" height="47" fill="#4c728e"/>
+<text x="195.2" y="742" text-anchor="middle" font-size="17" font-weight="700" fill="white">Impact and settling</text>
+<rect x="334.4" width="115.99999999999999" y="712" height="47" fill="#476274"/>
+<text x="392.4" y="742" text-anchor="middle" font-size="17" font-weight="700" fill="white">Guard</text>
+<rect x="450.4" width="270.976" y="712" height="47" fill="#007566"/>
+<text x="585.8879999999999" y="742" text-anchor="middle" font-size="17" font-weight="700" fill="white">8 fresh readings</text>
+<rect x="721.376" width="60.31999999999999" y="712" height="47" fill="#b4431c"/>
+<text x="751.536" y="742" text-anchor="middle" font-size="17" font-weight="700" fill="white"></text>
+<rect x="781.696" width="434.3039999999999" y="712" height="47" fill="#dbe6eb"/>
+<text x="998.848" y="742" text-anchor="middle" font-size="17" font-weight="700" fill="#153448">Time left to the 500 ms limit</text>
+<text x="56.0" y="783" text-anchor="middle" font-size="16" font-weight="700" fill="#153448">0</text>
+<text x="334.4" y="783" text-anchor="middle" font-size="16" font-weight="700" fill="#153448">120</text>
+<text x="450.4" y="783" text-anchor="middle" font-size="16" font-weight="700" fill="#153448">170</text>
+<text x="781.696" y="783" text-anchor="middle" font-size="16" font-weight="700" fill="#153448">312.8</text>
+<text x="1216.0" y="783" text-anchor="middle" font-size="16" font-weight="700" fill="#153448">500</text>
+<text x="56" y="821" text-anchor="start" font-size="17" font-weight="400" fill="#b4431c">Orange includes the pulse and clearance check. A further 500 ms dwell follows.</text>
+</svg>

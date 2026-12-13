@@ -1,5 +1,7 @@
 # OpenPlotter
 
+[Build readiness and open tests](docs/readiness.md) · [Shelf assembly STEP](cad/out/shelf/shelf.step)
+
 A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet while the pen travels across it. The removable top feeder and catch tray target batches of ten landscape sheets using one pen.
 
 [![OpenPlotter with top feed and the preferred sewn receiver](docs/fabric.png)](docs/fabric.md)
@@ -85,6 +87,8 @@ python3.12 -m venv .cad-env
 .cad-env/bin/python cad/wing_link.py
 .cad-env/bin/python cad/pocket_lift.py
 .cad-env/bin/python cad/fabric.py
+.cad-env/bin/python cad/pocket_stops.py
+.cad-env/bin/python cad/shelf.py
 .cad-env/bin/python cad/verify.py
 ```
 
