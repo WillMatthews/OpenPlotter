@@ -47,12 +47,16 @@ def place(sheet, im, area):
     sheet.paste(im, (x, y), im)
 
 
+def revision(board):
+    return "A2" if board.name == "motion" else "A1"
+
+
 def plate(board, height):
     bg = Image.new("RGB", (1600, height), PAPER)
     g = ImageDraw.Draw(bg)
     g.text(
         (64, 44),
-        "OPENPLOTTER    /    ELECTRONICS                                         A1   •   PROTOTYPE",
+        f"OPENPLOTTER    /    ELECTRONICS                                         {revision(board)}   •   PROTOTYPE",
         INK,
         font(21, True),
     )
@@ -164,7 +168,7 @@ def book(b, tmp, images, views):
         label(
             w - 36,
             h - 38,
-            f"PCB    /    {b.name.upper()}    /    A1       +       {n:02}",
+            f"PCB    /    {b.name.upper()}    /    {revision(b)}       +       {n:02}",
             10,
             ORANGE,
             True,

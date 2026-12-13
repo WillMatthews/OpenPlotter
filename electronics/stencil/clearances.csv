@@ -1,0 +1,10 @@
+board,mask_openings,paste_openings,drills,mask_web_mm,paste_web_mm,paste_drill_mm,closest_part,minimum_ratio_part,ratio_at_120um
+angle,20,16,8,0.4,0.4,0.425,J1,J1,1.877
+motion,255,234,161,0.2,0.25,0.1,U1,U3,0.822
+mux,78,74,15,0.25,0.25,0.525,J2,U1,1.354
+panel,32,24,15,0.4,0.4,0.675,J1,J1,1.877
+paper-analog,11,6,7,0.85,0.85,0.475,Q1,R2,1.916
+paper-reflect,28,23,11,0.35,0.35,0.33,U1,U1,1.799
+paper-rx,24,19,10,0.35,0.35,0.33,U1,U1,1.799
+paper-tx,8,4,5,0.85,0.85,0.475,D1,R6,1.916
+transport,346,221,273,0.25,0.24,0.3,C15,U4,1.354

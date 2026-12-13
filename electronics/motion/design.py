@@ -1,4 +1,4 @@
-"""OpenPlotter A1 motion board. Front edge at y=70 in these layout coordinates."""
+"""OpenPlotter A2 motion board. Front edge at y=70 in these layout coordinates."""
 
 from pathlib import Path
 import parts as p
@@ -16,6 +16,7 @@ b = Board(
     paper="A2",
     radius=2,
 )
+b.revision = "A2"
 
 
 def at(model, x, y):
@@ -50,7 +51,7 @@ def ic(ref, device, name, x, y, a, names, nets, types, split, sx, sy):
     b.add(ref, device, x, y, a, nets, at(sym, sx, sy))
 
 
-note(b, 25, 22, "OPENPLOTTER    /    MOTION CONTROL     +     A1", 2.8)
+note(b, 25, 22, "OPENPLOTTER    /    MOTION CONTROL     +     A2", 2.8)
 note(b, 25, 38, "01    /    WROOM-32E    +    SERVICE    /    3.3 V", 1.9)
 note(b, 25, 162, "02    /    INPUTS    +    FRONT PANEL", 1.9)
 note(b, 25, 235, "03    /    SEPARATE FUSED LOW-VOLTAGE INPUTS    +    POWER", 1.9)

@@ -1,4 +1,4 @@
-# A1 motion board · driver setpoint and bench limits
+# A2 motion board · driver setpoint and bench limits
 
 ![Motion board component side](preview.png)
 

@@ -228,7 +228,7 @@ def draw(b):
     local = "\n".join(m.source(True) for m in types.values())
     sheet = (
         f'''(kicad_sch (version 20250114) (generator "OpenPlotter") (uuid "{b.root}") (paper "{b.paper}")
-    (title_block (title {q(b.title)}) (rev "A1") (company "OpenPlotter   /   Prototype"))
+    (title_block (title {q(b.title)}) (rev {q(getattr(b, "revision", "A1"))}) (company "OpenPlotter   /   Prototype"))
     (lib_symbols {symbols})
     '''
         + "\n".join(b.additions + lines)

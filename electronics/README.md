@@ -1,5 +1,7 @@
 # OpenPlotter electronics
 
+**Motion A2 supersedes Motion A1.** Use the [updated drawings and manufacturing files](motion/) and inspect the [paste and drill comparison](stencil/). The other eight designs remain A1.
+
 [Interactive copper and pin viewer](viewer/) · [Open the 77-page drawing book](boards.pdf) · [Installed optics](paper/locations.svg) · [Cabinet drill guide](transport/mount/base.svg) · [Parts, assembly costs and stock risks](assembly/)
 
 [Assembled plotter and service drawings](installed/) · [Panel cable path](fascia/) · [Wire labels and connectors](loom/) · [Pocket seating trial](seat/) · [Temperature study and probe map](heat/) · [Encoder cable lengths and fit](routes/)
@@ -20,6 +22,8 @@ Select a board to inspect its populated 3D model, front and back, copper layers,
 **Quantities are for one hanging machine.** The hand-fed build can start with just motion and the front controls. The full prototype has 19 boards across nine designs. The transport render includes the separately fitted Pico WH. Cable leads, power controls, end switches, the independent seating sensor and external supplies need their own hardware. See [build status](../docs/readiness.md) and [optics locations](paper/).
 
 [Board mounting plan](transport/fit.md) · [Motion firmware](../firmware/motion.md) · [Electrical tests](tools/test_assembly.py)
+
+[X home fork](home/) · [Lift and arm switches](limits/) · [Independent cam contacts](cam/) · [Servo seat and cable](../docs/pen-drive.md)
 
 ## Before a quote
 
@@ -50,4 +54,4 @@ KiCad library footprints and associated 3D models are used in the designs under 
 
 Run `/usr/bin/python3 electronics/tools/check_fab.py` with KiCad 9 bindings and `python3 electronics/tools/test_assembly.py` to verify the committed packages. The first reads the native pad positions and drill classes, then parses each archived X2 top copper and Excellon file independently. It also compares the profile bounds, BOM and placement rows. The second checks archive members and selected component centres and rotations.
 
-Across one of each A1 board design, **782 numbered copper pad positions, 473 plated holes and 32 non-plated holes** matched the native projects. Counts include thermal pads and vias. The checks do not reconstruct etched connectivity, aperture shapes or the assembler's feeder orientation. Review the fabrication viewer before ordering.
+Across one of each current board design, **782 numbered copper pad positions, 473 plated holes and 32 non-plated holes** matched the native projects. Counts include thermal pads and vias. The checks do not reconstruct etched connectivity, aperture shapes or the assembler's feeder orientation. Review the fabrication viewer before ordering.

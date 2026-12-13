@@ -4,7 +4,7 @@
 
 ![Warm shelf temperature histories and separate 3.3 V budgets](warm.svg)
 
-These are **estimates for an unbuilt prototype**. The [model](model.py) replaces the generic controller, driver modules and internal buck in the [earlier cabinet study](../../docs/thermal.md) with the [Motion A1](../motion/) and [Transport Rev A](../transport/) boards in the [installed layout](../installed/). It assumes the 12 V and 5.1 V supplies are outside. There is no measured cooling performance, thermal qualification or approval for unattended use.
+These are **estimates for an unbuilt prototype**. The [model](model.py) replaces the generic controller, driver modules and internal buck in the [earlier cabinet study](../../docs/thermal.md) with the [Motion A2](../motion/) and [Transport Rev A](../transport/) boards in the [installed layout](../installed/). It assumes the 12 V and 5.1 V supplies are outside. There is no measured cooling performance, thermal qualification or approval for unattended use.
 
 ## Decide what to buy
 

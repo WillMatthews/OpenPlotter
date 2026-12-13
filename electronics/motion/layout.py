@@ -107,10 +107,11 @@ def stage(b, index, x):
     route(axis + "REF", c(7), (9.675, 1.85), r(3), (9.3, 4.675), r(2), w=0.25)
     route(G, c(7, 2), (11.325, 1.85), r(3, 2), w=0.4)
     via(G, (11.325, 3.05))
+    # Take both via pairs into the masked gap between the can terminals.
     for k, net in enumerate([M, G], 1):
         a, d = b.nodes[c(6, k)]
         for dv in (-0.75, 0.75):
-            end = (a + dv, d + (-2 if k == 1 else 2))
+            end = (a + dv, d + (-2.8 if k == 1 else 2.8))
             b.route(net, c(6, k), end, width=0.7)
             b.via(net, end, 0.6, 0.3)
 
@@ -161,19 +162,21 @@ def power(b):
         (51.365, 33),
         (54.365, 36),
         (83.5, 36),
-        (83.5, 58),
+        (83.5, 55.4),
+        (82.9, 56),
+        (82.9, 58),
         width=1.6,
         layer=B,
     )
     b.route(L, "J8.2", (83.54, 36), width=1.25, layer=B)
     b.route(L, (55.5, 36), (55.5, 49), width=1.2, layer=B)
-    for p in [(55.5, 48), (55.5, 49), (83.5, 56), (83.5, 57), (83.5, 58)]:
+    for p in [(55.5, 48), (55.5, 49), (82.9, 56), (82.9, 57), (82.9, 58)]:
         b.via(L, p)
     b.route(L, "C6.1", (55.5, 49), (57.55, 49), "U4.1", width=0.9)
     b.route(L, (55.5, 48), (55.5, 49), width=0.75)
-    b.route(L, (83.5, 56), (83.5, 58), "C8.1", width=1.2)
+    b.route(L, (82.9, 56), (82.9, 58), "C8.1", width=1.2)
     b.route(V, "U4.3", (62.475, 48.975), "C7.1", width=1)
-    for xx in (63.2, 64.3):
+    for xx in (63.55, 64.3):
         b.via(V, (xx, 48.975))
     for y in (41, 45):
         for x in (58, 60, 62):
@@ -181,9 +184,9 @@ def power(b):
     for pin, px, py in (
         ("C7.2", 64.25, 46.025),
         ("C6.2", 52.3, 46.025),
-        ("C8.2", 80.55, 58),
-        ("C8.2", 80.55, 57),
-        ("C8.2", 80.55, 59),
+        ("C8.2", 81.1, 58),
+        ("C8.2", 81.1, 57),
+        ("C8.2", 81.1, 59),
     ):
         b.via(G, (px, py))
         b.route(G, pin, (px, py), width=0.8)
@@ -283,8 +286,8 @@ def marks(b):
     ]:
         b.text(x, y, label, 0.85)
     b.text(32, 36, "OpenPlotter", 2)
-    b.text(32, 39.8, "MOTION   /   A1", 1)
-    b.text(45, 31.5, "OpenPlotter     +     MOTION   A1", 1.6, back=True)
+    b.text(32, 39.8, "MOTION   /   A2", 1)
+    b.text(45, 31.5, "OpenPlotter     +     MOTION   A2", 1.6, back=True)
     b.text(45, 35, "12V MOTOR    /    5V LOGIC", 1.1, back=True)
     b.text(45, 39, "DISCONNECT POWER BEFORE SERVICE", 0.9, back=True)
     b.text(13.5, 59, "G    TX   RX", 0.9, back=True)

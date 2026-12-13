@@ -1,4 +1,6 @@
-# Motion control · A1
+# Motion control · A2
+
+**Use A2 for review.** Replace any A1 manufacturing files. The [solder paste and drill review](../stencil/) shows how A2 clears the capacitor and regulator pads. The placements and pin map are unchanged.
 
 [![ESP32, both motor drivers, servo interface and rear power connections](preview.png)](drawing.pdf)
 
