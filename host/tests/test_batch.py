@@ -131,5 +131,41 @@ class Batch(unittest.TestCase):
                     read(b)
 
 
+class ManualExport(unittest.TestCase):
+    def test_repeats_are_standalone(self):
+        from openplotter.batch import export
+
+        with TemporaryDirectory() as d:
+            folder = Path(d) / "run"
+            queue = load(MANIFEST)
+            export(queue, folder)
+            self.assertEqual(len(list(folder.glob("*.png"))), 3)
+            self.assertEqual(len(list(folder.glob("*.nc"))), 3)
+            first, second, last = [
+                path.read_text() for path in sorted(folder.glob("*.nc"))
+            ]
+            self.assertEqual(first, second)
+            self.assertNotEqual(first, last)
+            for text in (first, second, last):
+                self.assertTrue(text.startswith("G21 G90 G94\nG53 G1 Z4"))
+                self.assertTrue(
+                    text.endswith("G53 G1 X2.000 Y0.000 F2400\nG4 P0.1\nM2\n")
+                )
+            self.assertIn("15 s", (folder / "run.txt").read_text())
+            with self.assertRaises(ValueError):
+                export(queue, folder)
+            self.assertEqual(first, (folder / "page01.nc").read_text())
+
+    def test_refuse_more_than_tray_capacity(self):
+        from openplotter.batch import Queue, export
+
+        with TemporaryDirectory() as d:
+            folder = Path(d) / "run"
+            queue = load(MANIFEST)
+            with self.assertRaises(ValueError):
+                export(Queue(queue.jobs * 4, queue.color, queue.dry_seconds), folder)
+            self.assertFalse(folder.exists())
+
+
 if __name__ == "__main__":
     unittest.main()

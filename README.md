@@ -34,11 +34,12 @@ python3.12 -m venv .venv
 .venv/bin/plot examples/two-pens.svg --preview
 .venv/bin/python -m openplotter.calibration
 .venv/bin/python -m openplotter.batch examples/batch.json
+.venv/bin/python -m openplotter.batch examples/batch.json --export plots/run-01
 .venv/bin/python -m unittest discover -s host/tests
 .venv/bin/python -m unittest discover -s tests
 ```
 
-Inspect `plots/two-pens.png`. These commands send no motion. Read the [host guide](host/README.md) and [controller commissioning guide](firmware/README.md) before using hardware.
+Inspect `plots/two-pens.png` and the numbered sheets in `plots/run-01`. Choose a fresh run folder each time. These commands send no motion. Read the [host guide](host/README.md) and [controller commissioning guide](firmware/README.md) before using hardware.
 
 ## Rebuild CAD and images
 

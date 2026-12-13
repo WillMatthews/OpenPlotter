@@ -1,4 +1,16 @@
-# Rehearse an A4 batch
+# Prepare an A4 batch
+
+## Prepare files for manual loading
+
+After [installing the host package](README.md), run the following from the repository root.
+
+```sh
+.venv/bin/python -m openplotter.batch examples/batch.json --export plots/run-01
+```
+
+This writes up to ten independent numbered NC files, matching previews and a printable run list. Use a new directory each time. Every sheet is checked before export. A failed export leaves earlier runs alone. Review the previews and complete [commissioning](../firmware/README.md) before any movement. Follow the run list, manually register each sheet and execute one file at a time through the controller. No command is sent by the exporter. Drying and unloading are manual. The stock and space options apply only to the simulation.
+
+## Rehearse automatic feeding offline
 
 This offline simulator checks a single-pen queue and the sequence needed to move each sheet from the top hopper to the output tray. It has no network or machine interface. It cannot verify that the physical feeder separates sheets or that ink has dried.
 

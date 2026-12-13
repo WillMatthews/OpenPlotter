@@ -1,13 +1,14 @@
-"""Offline A4 batch rehearsal. No transport, controller or hardware calls."""
+"""Offline A4 batch rehearsal and manual sheet export. No transport, controller or hardware calls."""
 
 import argparse
 import json
 from dataclasses import dataclass
 from math import isfinite
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from xml.etree.ElementTree import ParseError
 
-from .job import prepare, program
+from .job import Layer, prepare, preview, program
 
 
 @dataclass(frozen=True)
@@ -15,6 +16,7 @@ class Job:
     svg: str
     layer: int
     copies: int
+    drawing: Layer
     ink_mm: float
     seconds: float
 
@@ -75,7 +77,7 @@ def load(path: Path) -> Queue:
         drawing = layers[0]
         color = drawing.color
         _, ink, seconds = program(drawing)
-        jobs.append(Job(svg, drawing.number, copies, ink, seconds))
+        jobs.append(Job(svg, drawing.number, copies, drawing, ink, seconds))
     return Queue(tuple(jobs), color, dry)
 
 
@@ -194,6 +196,43 @@ def simulate(queue, *, stock=10, space=10, fault=None, sheet=1, trace=print):
     return run
 
 
+def export(queue: Queue, directory: Path):
+    """Keep all pages on one physical pen, with one independent file per sheet."""
+    if queue.size > 10:
+        raise ValueError("split manual packs into at most ten sheets")
+    if directory.exists():
+        raise ValueError("choose a new folder to preserve the previous run")
+    directory.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=directory.parent) as scratch:
+        pack = Path(scratch) / "sheets"
+        pack.mkdir()
+        guide = [
+            "OpenPlotter  /  manual batch",
+            f"{queue.size} landscape A4 sheets    pen {queue.color}",
+            "",
+            "Inspect every PNG before running the matching NC file.",
+            "Register each fresh sheet and home. Confirm Idle with MPos 2,0,4.",
+            "Run one file at a time. Wait for the raised pen to park.",
+            f"Allow at least {queue.dry_seconds:g} s and verify the ink is dry.",
+            "Release the rollers, remove the paper and tick off the sheet.",
+            "After any interruption, check the last good sheet before restarting.",
+            "",
+        ]
+        for i in range(1, queue.size + 1):
+            job = queue.page(i)
+            name = f"page{i:02d}"
+            commands, _, _ = program(job.drawing)
+            (pack / f"{name}.nc").write_text(
+                "\n".join([*commands, "M2", ""]), encoding="ascii"
+            )
+            preview([job.drawing], pack / f"{name}.png")
+            guide.append(
+                f"[ ] {name}.nc   {Path(job.svg).name!r}   layer {job.layer}   ~{job.seconds:.0f} s"
+            )
+        (pack / "run.txt").write_text("\n".join(guide) + "\n", encoding="utf8")
+        pack.rename(directory)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
@@ -201,11 +240,22 @@ def main():
     parser.add_argument(
         "--space", type=int, default=10, help="free places in the output tray"
     )
-    parser.add_argument("--fault", choices=FAULTS)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--fault", choices=FAULTS)
+    mode.add_argument(
+        "--export",
+        type=Path,
+        metavar="NEW_FOLDER",
+        help="write a manual feed pack instead of simulating",
+    )
     parser.add_argument("--sheet", type=int, default=1, help="sheet for injected fault")
     args = parser.parse_args()
     try:
         queue = load(args.manifest)
+        if args.export:
+            export(queue, args.export)
+            print(f"Wrote {queue.size} manual sheets to {args.export}")
+            return
         print(
             f"SIMULATION   {queue.size} sheets   {queue.color}   dry delay {queue.dry_seconds:g} s"
         )
