@@ -1,0 +1,56 @@
+group,id,description,qty,unit_gbp,line_gbp,basis,source
+assisted,Adafruit DRV8833 ADA3297,Adafruit DRV8833 ADA3297,2,5.40,10.80,listing,https://thepihut.com/collections/maker-store/products/adafruit-drv8833-dc-stepper-motor-driver-breakout-board
+assisted,Drive adapters and accessory wiring,Transport wiring and connectors,1,15.00,15.00,allowance,../batch-bom.csv
+assisted,Pico W SC0918,Pico W SC0918,1,5.80,5.80,listing,https://thepihut.com/products/raspberry-pi-pico-w
+assisted,angle,Adafruit 6357,4,5.40,21.60,listing,../feedback.md
+assisted,mux,Adafruit 5664,1,3.90,3.90,listing,../feedback.md
+assisted,supply,SC0443 5.1 V accessory supply trial,1,7.70,7.70,listing,https://thepihut.com/collections/raspberry-pi-power-supplies/products/raspberry-pi-psu-uk
+core,Case-Guard panels feet fasteners,Guard panels feet fasteners,1,17,17,allowance,../builds.csv
+core,X-GT2 drive,GT2 drive,1,6,6,allowance,../builds.csv
+core,Y-20T motor pulley,20T motor pulley,1,1.78,1.78,listing,https://www.technobotsonline.com/20-tooth-5mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html
+core,Y-220 mm loop,220 mm loop,1,1.61,1.61,listing,https://www.technobotsonline.com/6mm-wide-gt2-2gt-2mm-pitch-rounded-tooth-profile-220mm-closed-belt.html
+core,Y-60T shaft pulley,60T shaft pulley,1,4.68,4.68,listing,https://www.technobotsonline.com/60-tooth-8mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html
+core,Y-Board risers and deck,Board risers and deck,1,6,6,allowance,../builds.csv
+core,Z-Servo and floating sleeve,Servo and floating sleeve,1,5,5,allowance,../builds.csv
+core,beam,400 mm beam,1,10,10,allowance,../builds.csv
+core,core-collar,8 x 16 x 8 shaft collar,1,1.30,1.30,listing,https://www.emmett-enterprises.com/index.php?main_page=product_info&products_id=5881
+core,core-pinch,4 x 11 x 16 pinch wheel,1,5.00,5.00,allowance,https://digitalzakka.com/product/4x11x16mm-pinch-roller-wheel-for-vinyl-cutting-plotter/
+core,core-spring,Matched extension springs,1,2.00,2.00,allowance,../m1-bom.csv
+core,rail,350 rail with blocks,1,33.02,33.02,listing,https://www.3dprinterdeals.co.uk/item/reliabot-350mm-mgn12-linear-rail-guide-with-2pcs-mgn12h-carriage/B07VHQHLQH
+core,stepper,17HS15-1504S-X1 pair including estimated VAT,1,17.30,17.30,listing,../lean.md
+custom,The Pi Hut roller lever switch 103574,Home and index plus eight end switches - price proxy,10,1.70,17.00,allowance,https://thepihut.com/collections/the-pi-hut/products/micro-switch-w-roller-lever-three-terminal
+custom,brick12,GST60A12-P1J 12 V 5 A bench candidate,1,23.00,23.00,listing,https://thepihut.com/collections/maker-store/products/meanwell-12v-5a-60w-power-supply-gst60a12-p1j
+custom,c13,UK C13 cord,1,3.00,3.00,listing,https://thepihut.com/collections/power-cables
+custom,connector,Cable-side connector basket with estimated VAT,1,16.68,16.68,listing,../../electronics/loom/README.md
+custom,picoWH,Pico WH SC0919,1,6.70,6.70,listing,https://thepihut.com/products/raspberry-pi-pico-w?variant=41952994787523
+custom,regulator,DFR1025 12 V to 5.1 V trial,2,9.10,18.20,listing,https://thepihut.com/collections/voltage-regulators-buck-converters/products/60w-adjustable-dc-dc-buck-converter-module
+jig,film,50 micron PSA sheet,1,5.90,5.90,listing,../grit-sourcing.md
+jig,jig-608,608-2RS 8 x 22 x 7,2,3.07,6.14,listing,https://www.simplybearings.co.uk/products/608-2rs-eu
+jig,jig-collar,8 x 16 x 8 shaft collar,3,1.30,3.90,listing,https://www.emmett-enterprises.com/index.php?main_page=product_info&products_id=5881
+jig,jig-pinch,4 x 11 x 16 pinch wheel,1,5.00,5.00,allowance,https://digitalzakka.com/product/4x11x16mm-pinch-roller-wheel-for-vinyl-cutting-plotter/
+jig,jig-screws,Fasteners spacers hooks and shims,1,8.00,8.00,allowance,../m1-bom.csv
+jig,jig-shaft,8 x 400 mm shaft pair,1,17.00,17.00,listing,https://www.harfington.com/en-gb/products/p-1747393
+jig,jig-spring,Matched extension springs,1,2.00,2.00,allowance,../m1-bom.csv
+module,Control-Switches sensors and wiring,Switches sensors and wiring,1,9,9,allowance,../builds.csv
+module,brick24,TP2448 24 V external supply inc estimated VAT,1,9.92,9.92,listing,../lean.md
+module,buck5,Pen regulator trial WAV-29035,1,2.80,2.80,listing,../lean.md
+module,dlc32,MKS DLC32 V2.1 board variant,1,29.23,29.23,allowance,../lean.md
+module,tmc,TMC2209 V1.3 modules,2,6.30,12.60,listing,../lean.md
+pocket,B and Q drawn 4 mm steel bar 1 m,Smooth pocket rods and exit cam,3,4.10,12.30,listing,https://www.diy.com/departments/varnished-drawn-steel-round-bar-l-1m-dia-4mm/254206_BQ.prd
+pocket,Feed bushes retainers and mounting hardware,Pickup and separator hardware only,1,8.00,8.00,allowance,../batch-bom.csv
+pocket,Free pinch wheels 4 x 11 x 16 mm pair,Free exit wheels pair,1,11.00,11.00,allowance,https://digitalzakka.com/product/4x11x16mm-pinch-roller-wheel-for-vinyl-cutting-plotter/
+pocket,Magazine sheet stock and springs,Magazine sheet stock and springs,1,10.00,10.00,allowance,../batch-bom.csv
+pocket,RS 582-040 EPDM 12 mm ID x 2 mm section bag of ten,RS 582-040 EPDM 12 mm ID x 2 mm section bag of ten,1,9.50,9.50,listing,https://uk.rs-online.com/web/p/gaskets-o-rings/0582040
+pocket,Simply Bearings EPDM 16 mm ID x 2 mm section,Simply Bearings EPDM 16 mm ID x 2 mm section,20,0.35,7.00,allowance,https://www.simplybearings.co.uk/products/2x16-epdm
+pocket,The Pi Hut N20 298 to 1 SKU 102309,The Pi Hut N20 298 to 1 SKU 102309,4,5.00,20.00,listing,https://thepihut.com/products/micro-metal-gearmotor?variant=35654648273
+pocket,floor,Two polypropylene inserts in one pack,1,1.00,1.00,listing,../textiles.md
+pocket,hardware,Transfer threaded rod collars shims fasteners midpoint,1,11.50,11.50,allowance,../relay-lift.md
+pocket,lining,Lining m,1,3.30,3.30,listing,../textiles.md
+pocket,magnet,Five diametric magnets,1,6.83,6.83,listing,../feedback.md
+pocket,outer,Outer fabric m,1,3.70,3.70,listing,../textiles.md
+pocket,pad,Two replacement separation pads,1,6.00,6.00,allowance,../auxiliary.md
+pocket,pick,15 x 2 pickup NBR ring,10,0.29,2.90,listing,../auxiliary.md
+pocket,relay,Transfer 688ZZ,2,3.18,6.36,listing,../relay-lift.md
+pocket,release,M6 grip release kit midpoint,1,8.00,8.00,allowance,../release.md
+pocket,thread,Matching thread,1,2.50,2.50,allowance,../textiles.md
+pocket,tube,8 x 1 mm aluminium tube metre,2,7.70,15.40,listing,../auxiliary.md

@@ -1,5 +1,7 @@
 # What stands between the model and a plot?
 
+[Consolidated costs for the jig, rail and fabric receiver](budget/)
+
 ![Single sheet cabinet and assisted machine](hardware/stages.jpg)
 
 **The first purchase to make count is a matched roller pair.** Grip affects the whole machine. Test the wheels on the [hand jig](jig.md) and then on one common shaft with real paper. Hold off on the batch hardware until that works. No physical test has been recorded here yet.

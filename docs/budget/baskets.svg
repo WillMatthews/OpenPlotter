@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="594" viewBox="0 0 1080 594" role="img" aria-labelledby="title desc">
+<title id="title">One-machine budget comparison in pounds</title>
+<desc id="desc">Separate trial builds. The custom pocket includes minimum assembly quantities, setup and possible feeder charges. The text table lists original currencies.</desc>
+<defs><pattern id="fees" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d9dcec"/><path stroke="#58649d" stroke-width="2" d="M-2 2L2-2M0 8L8 0M6 10L10 6"/></pattern></defs>
+<style>
+text{font:18px 'DejaVu Sans',sans-serif;fill:#183546}
+.sub{font-size:15px}.bold{font-weight:bold}.h{font-size:31px;font-weight:bold}
+</style>
+<rect width="1080" height="594" fill="#f1f3ef"/>
+<rect width="1080" height="90" fill="#183546"/>
+<text x="28" y="45" class="h" style="fill:white">From a hand jig to the fabric pocket</text>
+<text x="28" y="72" style="fill:white">One machine per row   /   partial estimates in GBP   /   13 December 2026</text>
+<rect x="22" y="108" width="1036" height="410" rx="10" fill="white"/>
+<rect x="42" y="130" width="25" height="15" rx="2" fill="#0e7476"/><text class="sub" x="77" y="143">Listed parts</text>
+<rect x="216" y="130" width="25" height="15" rx="2" fill="#e5ac53"/><text class="sub" x="251" y="143">Allowances</text>
+<rect x="411" y="130" width="25" height="15" rx="2" fill="#58649d"/><text class="sub" x="446" y="143">Board order parts + setup + stencil</text>
+<rect x="776" y="130" width="25" height="15" rx="2" fill="url(#fees)"/><text class="sub" x="811" y="143">Possible feeder charges</text>
+<path d="M218.0 190V472" stroke="#d2dcdd"/><text class="sub" x="218.0" y="182" text-anchor="middle">£0</text>
+<path d="M334.0 190V472" stroke="#d2dcdd"/><text class="sub" x="334.0" y="182" text-anchor="middle">£100</text>
+<path d="M450.0 190V472" stroke="#d2dcdd"/><text class="sub" x="450.0" y="182" text-anchor="middle">£200</text>
+<path d="M566.0 190V472" stroke="#d2dcdd"/><text class="sub" x="566.0" y="182" text-anchor="middle">£300</text>
+<path d="M682.0 190V472" stroke="#d2dcdd"/><text class="sub" x="682.0" y="182" text-anchor="middle">£400</text>
+<path d="M798.0 190V472" stroke="#d2dcdd"/><text class="sub" x="798.0" y="182" text-anchor="middle">£500</text>
+<path d="M914.0 190V472" stroke="#d2dcdd"/><text class="sub" x="914.0" y="182" text-anchor="middle">£600</text>
+<text x="43" y="217" class="bold">Hand jig</text>
+<rect x="218.00" y="197" width="38.21" height="29" fill="#0e7476"/>
+<rect x="256.21" y="197" width="17.40" height="29" fill="#e5ac53"/>
+<text x="283.6" y="218" class="bold">£47.94</text>
+<text x="43" y="265" class="bold">Old economy</text>
+<rect x="218.00" y="245" width="38.67" height="29" fill="#0e7476"/>
+<rect x="256.67" y="245" width="170.52" height="29" fill="#e5ac53"/>
+<text x="437.2" y="266" class="bold">£180.34</text>
+<text x="43" y="313" class="bold">Old rail</text>
+<rect x="218.00" y="293" width="80.54" height="29" fill="#0e7476"/>
+<rect x="298.54" y="293" width="189.08" height="29" fill="#e5ac53"/>
+<text x="497.6" y="314" class="bold">£232.43</text>
+<text x="43" y="361" class="bold">Rail core</text>
+<rect x="218.00" y="341" width="136.82" height="29" fill="#0e7476"/>
+<rect x="354.82" y="341" width="120.91" height="29" fill="#e5ac53"/>
+<text x="485.7" y="362" class="bold">£222.18</text>
+<text x="43" y="409" class="bold">Assisted pocket</text>
+<rect x="218.00" y="389" width="288.89" height="29" fill="#0e7476"/>
+<rect x="506.89" y="389" width="212.55" height="29" fill="#e5ac53"/>
+<text x="729.4" y="410" class="bold">£432.27</text>
+<text x="43" y="457" class="bold">Custom pocket</text>
+<rect x="218.00" y="437" width="280.14" height="29" fill="#0e7476"/>
+<rect x="498.14" y="437" width="170.52" height="29" fill="#e5ac53"/>
+<rect x="668.66" y="437" width="154.72" height="29" fill="#58649d"/>
+<rect x="823.38" y="437" width="101.69" height="29" fill="url(#fees)"/>
+<text x="935.1" y="458" class="bold">£609.54</text>
+<path d="M823.3767056931607 466v12h-32" stroke="#58649d" fill="none"/><text x="785.4" y="484" text-anchor="end" class="sub">£521.88 before possible feeder charges</text>
+<text x="30" y="550" class="bold">Still to price</text>
+<text x="179" y="550">Bare PCBs, remaining assembly, delivery, protection, hardware gaps and tests</text>
+<text x="30" y="577" class="sub">ECB reference rates, 11 Dec 2026   •   Both pocket options use hand-operated lifts. Automation is a separate trial.</text></svg>
