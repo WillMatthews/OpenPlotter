@@ -1,0 +1,48 @@
+label,state,board,connector,mate,to,remote board,remote connector,pin 1 onward,wire class,length
+PWR-X,fit,A,J1,clamp,motor supply,,,RAW12 / GND,power,measure
+PWR-A,fit,A,J2,clamp,motion logic and pen,,,RAW5 / GND,power,measure
+STEP-X,fit,A,J3,XHP-4,X stepper,,,X_B2 / X_B1 / X_A1 / X_A2,24-winding,1m supplied; measure
+STEP-Y,fit,A,J4,XHP-4,Y stepper,,,Y_B2 / Y_B1 / Y_A1 / Y_A2,24-winding,1m supplied; measure
+HOME,fit,A,J5,XHP-2,X limit,,,GND / HOME_N,26-contact,measure
+OPEN-A.6,open,A,J6,XHP-3,optional independent centre detector,,,GND / V3V3 / PAPER_N,none,none
+PANEL,fit,A,J7,SHR-06V-S,panel,D,J1,GND / V3V3 / LOAD_N / PAUSE_N / PEN_N / STATUS,28-SH,600mm trial
+PEN,fit,A,J8,M20-1060300,pen servo,,,GND / V5 / SERVO_OUT,servo,measure
+UART,service,A,J9,XHP-3,3V3 USB UART,,,GND / TXD / RXD,26-data,measure
+PICO-1,module,B,J1,Pico WH,Pico WH,,,PICK / NC / GND / SEPARATE / NC / RELAY / NC / GND / EXIT / NC / LIFT_R / LIFT_E / GND / WING_L / WING_R / GRIP / ENABLE / GND / FLT_A / FLT_B,direct,socket
+PICO-2,module,B,J2,Pico WH,Pico WH,,,EDGE_L / EDGE_R / GND / EXIT_BEAM / DROP / SDA / SCL / GND / INDEX / NC / THICK / PAD / GND / AT_RELAY / NC / V3V3 / NC / GND / VSYS / NC,direct,socket
+PWR-B,fit,B,J3,clamp,transport actuators,,,RAW_5V1 / GND,power,measure
+OPEN-B.4,open,B,J4,XHP-2,optional logic supply; baseline USB,,,GND / LOGIC_IN,none,none
+BUS,fit,B,J5,SHR-04V-S,multiplexer,C,J1,GND / V3V3 / SDA / SCL,28-SH,150mm trial
+DENSITY,fit,B,J6,XHP-3,optical DENSITY,7R,J1,GND / V3V3 / ADC_IN,26-optics,measure
+SEAT,trial,B,J7,XHP-4,seat pulse adapter,,,GND / V3V3 / SEAT_DT / SEAT_CLK,26-data,measure
+LIFT-R,fit,B,J8,XHP-3,lift r,,,GND / R_UP / R_DOWN,26-contact,measure
+LIFT-E,fit,B,J9,XHP-3,lift e,,,GND / E_UP / E_DOWN,26-contact,measure
+POCKET,fit,B,J10,XHP-3,pocket,,,GND / LEFT_OP / LEFT_CL,26-contact,measure
+OPEN-B.11,open,B,J11,XHP-3,wing only,,,GND / RIGHT_OP / RIGHT_CL,none,none
+GRIT-L,fit,B,J12,XHP-3,grit l,,,GND / GL_UP / GL_DOWN,26-contact,measure
+GRIT-R,fit,B,J13,XHP-3,grit r,,,GND / GR_UP / GR_DOWN,26-contact,measure
+STOP,fit,B,J14,XHP-2,isolated stop status,,,GND / STOP_OK,26-contact,measure
+INDEX,fit,B,J15,XHP-2,picker index,,,GND / INDEX,26-contact,measure
+STOCK,fit,B,J16,XHP-3,optical STOCK,5R,J1,GND / V3V3 / STOCK,26-optics,measure
+EDGE-L,fit,B,J17,XHP-3,optical EDGE-L,9L,J1,GND / V3V3 / EDGE_L,26-optics,measure
+EDGE-R,fit,B,J18,XHP-3,optical EDGE-R,9R,J1,GND / V3V3 / EDGE_R,26-optics,measure
+EXIT,fit,B,J19,XHP-3,optical EXIT,10,J1,GND / V3V3 / EXIT_BEAM,26-optics,measure
+DROP,fit,B,J20,XHP-3,optical DROP,11R,J1,GND / V3V3 / DROP,26-optics,measure
+PAD,fit,B,J21,XHP-3,optical PAD,6,J1,GND / V3V3 / PAD,26-optics,measure
+RELAY,fit,B,J22,XHP-3,optical RELAY,8,J1,GND / V3V3 / AT_RELAY,26-optics,measure
+TX-STOCK,fit,B,J23,XHP-2,TX-STOCK,5T,J1,GND / V3V3,26-optics,measure
+TX-DROP,fit,B,J24,XHP-2,TX-DROP,11T,J1,GND / V3V3,26-optics,measure
+TX-DENSITY,fit,B,J25,XHP-2,TX-DENSITY,7T,J1,GND / V3V3,26-optics,measure
+DC-PICK,fit,B,J26,XHP-2,PICK gearmotor,,,PICK_A / PICK_B,24-motor,measure
+DC-SEPARATE,fit,B,J27,XHP-2,SEPARATE gearmotor,,,SEPARATE_A / SEPARATE_B,24-motor,measure
+DC-RELAY,fit,B,J28,XHP-2,RELAY gearmotor,,,RELAY_A / RELAY_B,24-motor,measure
+DC-EXIT,fit,B,J29,XHP-2,EXIT gearmotor,,,EXIT_A / EXIT_B,24-motor,measure
+PWM-LIFT_R,fit,B,J30,M20-1060300,LIFT_R servo,,,GND / ACT_5V1 / LIFT_R_OUT,servo,measure
+PWM-LIFT_E,fit,B,J31,M20-1060300,LIFT_E servo,,,GND / ACT_5V1 / LIFT_E_OUT,servo,measure
+OPEN-B.32,open,B,J32,M20-1060300,wing only,,,GND / ACT_5V1 / WING_L_OUT,none,none
+OPEN-B.33,open,B,J33,M20-1060300,wing only,,,GND / ACT_5V1 / WING_R_OUT,none,none
+PWM-GRIP,fit,B,J34,M20-1060300,GRIP servo,,,GND / ACT_5V1 / GRIP_OUT,servo,measure
+ENC-0,fit,C,J2,SHR-04V-S,PICK encoder,1,J1,GND / +3V3 / SD0 / SC0,28-SH,450mm trial per ../routes/
+ENC-1,fit,C,J3,SHR-04V-S,SEPARATE encoder,2,J1,GND / +3V3 / SD1 / SC1,28-SH,400mm trial per ../routes/
+ENC-2,fit,C,J4,SHR-04V-S,RELAY encoder,3,J1,GND / +3V3 / SD2 / SC2,28-SH,250mm trial per ../routes/
+ENC-3,fit,C,J5,SHR-04V-S,EXIT encoder,4,J1,GND / +3V3 / SD3 / SC3,28-SH,550mm trial per ../routes/

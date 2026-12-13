@@ -34,6 +34,8 @@ Use [backL](mount/backL.stl) and [backR](mount/backR.stl) in place of the standa
 
 The model extends the wires 11 mm past the back panel. Allow additional room to turn the cables before the wall, using the actual minimum bend radius and strain relief. The extra rear space under the protruding magazine is useful here. Check this with the shelf rails installed.
 
+For a complete set of shaft sensors, use the [left panel with two additional cable holes](../routes/) and the right panel above. The [USB extension](../installed/#optional-side-exit-for-pico-usb) below the motor replaces both base saddles.
+
 ## Harness order and service
 
 1. With power disconnected and the deck off, check screw and spacer fit. Feed the mux cable through the centre support. J5 exits left and turns through 90° on an 8 mm centreline radius. The cable runs to the rear at X−13, Z11.5, above the right edge of the slide-out sled. The geometric length from board edge to board edge is about 119 mm. Trial a 150 mm lead, securing any slack in the rear bay. The 5 × 3.3 mm bundle reservation clears the top of the sled by only **0.85 mm**. Keep the bundle flat and retained, with no ties around the moving sled. Confirm the entire sled service stroke before proceeding.

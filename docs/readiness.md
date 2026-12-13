@@ -36,7 +36,7 @@ The custom electronics build adds two rear feeds for motion and a separate actua
 
 ## Latest shelf model
 
-[Complete bench assembly](../cad/out/shelf/shelf.step) · [Base](../cad/out/shelf/base.step) · [Long deck](../cad/out/shelf/deck.step) · [Generator](../cad/shelf.py)
+[Installed KiCad assembly](../electronics/installed/) · [Wiring schedule](../electronics/loom/) · [Encoder paths](../electronics/routes/) · [Original DLC32 assembly](../cad/out/shelf/shelf.step) · [Base](../cad/out/shelf/base.step) · [Long deck](../cad/out/shelf/deck.step) · [Generator](../cad/shelf.py)
 
 ![Fabric receiver, end seams and two rods](fabric-detail.png)
 

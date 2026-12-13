@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 742" width="1080" height="742" role="img" aria-labelledby="title desc">
+<title id="title">Pocket loom, assembly reference</title>
+<desc id="desc">Motion plugs and transport plugs, four encoder branches in channel order, optical stations and a key to incompatible XH pinouts. Numbers are board pad numbers.</desc>
+<style>
+text{font:17px 'DejaVu Sans',sans-serif;fill:#17364a}
+.title{font-weight:bold;font-size:30px}
+.h{font-weight:bold;font-size:21px}
+.id{font:bold 16px 'DejaVu Sans Mono',monospace;fill:#0d696b}
+.tag{font:bold 14px 'DejaVu Sans',sans-serif;letter-spacing:2px}
+.small{font-size:15px}
+.white{fill:white}
+.gold{fill:#faab59}
+.rule{stroke:#d1ddde}
+</style>
+<rect width="1080" height="742" fill="#f1f3ef"/>
+<rect width="1080" height="88" fill="#17364a"/>
+<text class="title white" x="28" y="42">Pocket loom</text>
+<text class="white" x="28" y="68">19 boards   /   64 connector positions   /   pad numbers, not a plug-face view</text>
+<text class="tag gold" x="1050" y="40" text-anchor="end">OPENPLOTTER   •   A1</text>
+<g fill="#fff">
+<rect x="24" y="109" width="322" height="402" rx="10"/>
+<rect x="360" y="109" width="368" height="402" rx="10"/>
+<rect x="742" y="109" width="314" height="402" rx="10"/>
+</g>
+<text class="h" x="44" y="145">A   Motion</text>
+<text class="h" x="380" y="145">B   Transport</text>
+<text class="h" x="762" y="145">C   Encoder tree</text>
+<path class="rule" d="M44 160h282m54 0h328m54 0h274M44 393h282M762 330h274"/>
+<text class="id" x="44" y="188">J1<tspan x="44" dy="28">J2</tspan><tspan x="44" dy="28">J3/4</tspan><tspan x="44" dy="28">J5</tspan><tspan x="44" dy="28">J6</tspan><tspan x="44" dy="28">J7</tspan><tspan x="44" dy="28">J8</tspan><tspan x="44" dy="28">J9</tspan></text>
+<text x="106" y="188">12 V motor rail<tspan x="106" dy="28">5.1 V logic + pen</tspan><tspan x="106" dy="28">X / Y steppers</tspan><tspan x="106" dy="28">Home switch</tspan><tspan x="106" dy="28">Leave open</tspan><tspan x="106" dy="28">D.J1   Panel · SH6</tspan><tspan x="106" dy="28">Pen servo</tspan><tspan x="106" dy="28">3.3 V UART · no power</tspan></text>
+<text class="tag" x="44" y="423">A.J3 / J4   •   XH4</text>
+<rect x="44" y="440" width="135" height="47" rx="6" fill="#dceeee"/>
+<rect x="189" y="440" width="137" height="47" rx="6" fill="#fce6c7"/>
+<text class="id" x="60" y="470">1 B2   2 B1</text>
+<text class="id" x="205" y="470">3 A1   4 A2</text>
+<text class="id" x="380" y="188">J1/2<tspan x="380" dy="25">J3</tspan><tspan x="380" dy="25">J5</tspan><tspan x="380" dy="25">J6</tspan><tspan x="380" dy="25">J7</tspan><tspan x="380" dy="25">J8/9</tspan><tspan x="380" dy="25">J10</tspan><tspan x="380" dy="25">J12/13</tspan><tspan x="380" dy="25">J14/15</tspan><tspan x="380" dy="25">J16–25</tspan><tspan x="380" dy="25">J26–29</tspan><tspan x="380" dy="25">J30/31</tspan><tspan x="380" dy="25">J34</tspan></text>
+<text x="461" y="188">Pico WH · USB<tspan x="461" dy="25">5.1 V actuators</tspan><tspan x="461" dy="25">C.J1   Trunk · SH4</tspan><tspan x="461" dy="25">7R   Optical density</tspan><tspan x="461" dy="25">Seat pulse · pin 4 vacant</tspan><tspan x="461" dy="25">Transfer / exit limits</tspan><tspan x="461" dy="25">Fitted / stack clear</tspan><tspan x="461" dy="25">Grit limits · left / right</tspan><tspan x="461" dy="25">Stop status / index</tspan><tspan x="461" dy="25">Optics · see right</tspan><tspan x="461" dy="25">DC · encoder order</tspan><tspan x="461" dy="25">Lift servos · transfer / exit</tspan><tspan x="461" dy="25">Grip · pin 2 vacant</tspan></text>
+<text class="id" x="762" y="188">J1</text>
+<text x="810" y="188">GND   3V3   SDA   SCL</text>
+<path d="M772 200v100h23m-23 -25h23m-23 -25h23m-23 -25h23" fill="none" stroke="#159197" stroke-width="3"/>
+<text class="id" x="805" y="230">J2 → 1<tspan x="805" dy="25">J3 → 2</tspan><tspan x="805" dy="25">J4 → 3</tspan><tspan x="805" dy="25">J5 → 4</tspan></text>
+<text x="895" y="230">Pick<tspan x="895" dy="25">Separate</tspan><tspan x="895" dy="25">Transfer</tspan><tspan x="895" dy="25">Exit</tspan></text>
+<text class="h" x="762" y="365">B   Optical stations</text>
+<text class="id" x="762" y="398">J16–19<tspan x="762" dy="28">J20–22</tspan><tspan x="762" dy="28">J23–25</tspan></text>
+<text x="849" y="398">5R   9L   9R   10<tspan x="849" dy="28">11R   6   8</tspan><tspan x="849" dy="28">5T   11T   7T</tspan></text>
+<text class="small" x="762" y="488">In ascending connector order</text>
+<rect x="24" y="531" width="1032" height="186" rx="10" fill="#17364a"/>
+<text class="tag gold" x="44" y="566">SAME SHELL   /   CHECK BOTH ENDS</text>
+<text class="tag white" x="1036" y="566" text-anchor="end">LEAVE B.J4, J11, J32, J33 OPEN</text>
+<path d="M44 581h992M520 597v98" stroke="#527082"/>
+<text class="white" x="44" y="612">XH2   Switch<tspan x="44" dy="34">XH2   Emitter</tspan><tspan x="44" dy="34">XH2   DC motor</tspan></text>
+<text class="white" x="238" y="612">1   GND<tspan x="238" dy="34">1   GND</tspan><tspan x="238" dy="34">1   OUT A</tspan></text>
+<text class="white" x="370" y="612">2   Sense<tspan class="gold" x="370" dy="34">2   3V3</tspan><tspan x="370" dy="34">2   OUT B</tspan></text>
+<text class="white" x="548" y="612">XH3   Limits<tspan x="548" dy="34">XH3   Optics</tspan><tspan x="548" dy="34">XH3   UART</tspan></text>
+<text class="white" x="681" y="612">1   GND<tspan x="681" dy="34">1   GND</tspan><tspan x="681" dy="34">1   GND</tspan></text>
+<text class="white" x="799" y="612">2   First<tspan class="gold" x="799" dy="34">2   3V3</tspan><tspan x="799" dy="34">2   TX</tspan></text>
+<text class="white" x="913" y="612">3   Second<tspan x="913" dy="34">3   Signal</tspan><tspan x="913" dy="34">3   RX</tspan></text>
+</svg>

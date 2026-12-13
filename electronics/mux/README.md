@@ -27,4 +27,6 @@ The [offline timing model](../angle/sampling.py) checks a 441-clock scan with re
 
 Use one 2.2 kΩ pull-up on each line upstream, already on the transport board. This board has 2.2 kΩ per line on each isolated output. Disable further pull-ups. With a selected 150 mm trunk and 250 mm branch, assumed 100 pF/m cable and 80 pF fixed capacitance, the [RC estimate](https://www.ti.com/lit/an/slva689/slva689.pdf) gives about **115 ns** rise time. The previous 4.7 kΩ branch estimate is 155 ns for the same wiring. The 120 ns screening target is conservative. Check both ends with a low-capacitance probe, including the effect of the probe, contacts and bends. At 3.3 V and 0.4 V low the sink load is about 2.64 mA. Qualify a longer run by measurement. Never enable multiple branches together.
 
+**Use the [installed cable study](../routes/) for the shelf machine.** The 250 mm example only reaches the transfer head. The exit branch needs about 481 mm before service slack. Check all four branches under load.
+
 Run `python3 -m unittest electronics.angle.test_sampling` from the repository root for timing, counters, address isolation and fault tests. The [assembly review](../README.md) still applies.
