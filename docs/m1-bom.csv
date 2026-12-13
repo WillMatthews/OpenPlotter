@@ -1,0 +1,13 @@
+part,quantity,unit_gbp,price_basis,source,notes
+8 x 400 mm shaft pair,1,17.00,listing,https://www.harfington.com/en-gb/products/p-1747393,One spare. Verify slip fit in bearings
+608-2RS 8 x 22 x 7,2,3.07,listing,https://www.simplybearings.co.uk/products/608-2rs-eu,Check fit coupon first
+GT2 110T closed loop 6 mm,1,1.61,listing,https://www.technobotsonline.com/6mm-wide-gt2-2gt-2mm-pitch-rounded-tooth-profile-220mm-closed-belt.html,6001-390
+GT2 20T 5 mm bore,1,1.78,listing,https://www.technobotsonline.com/20-tooth-5mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html,6001-002
+GT2 60T 8 mm bore,1,4.68,listing,https://www.technobotsonline.com/60-tooth-8mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html,6001-046
+8 x 16 x 8 shaft collar,4,1.30,listing,https://www.emmett-enterprises.com/index.php?main_page=product_info&products_id=5881,Two for shaft retention and two experimental grit cores
+4 x 11 x 16 pinch wheel,2,5.00,allowance,https://digitalzakka.com/product/4x11x16mm-pinch-roller-wheel-for-vinyl-cutting-plotter/,Import dimensional reference only. Verify bearing inner race width
+Matched grit surfaces,1,15.00,allowance,,Unresolved. Prefer commercial 8 mm bore grit wheels
+NEMA17 1.8 degree 40 mm body,1,15.00,allowance,,5 mm shaft with at least 24 mm projection
+Matched extension springs,2,2.00,allowance,,Measure force at installed length
+Base and three risers plus smooth deck,1,12.00,allowance,,Use offcuts
+Fasteners spacers hooks and shims,1,8.00,allowance,,See bench notes

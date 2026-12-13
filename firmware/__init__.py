@@ -1,0 +1,1 @@
+"""Bench diagnostics for OpenPlotter."""

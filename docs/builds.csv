@@ -1,0 +1,24 @@
+group,item,economy_gbp,standard_gbp,basis_and_quantity,source
+Y,8 x 400 shaft,17,17,Pair listing one spare,https://www.harfington.com/en-gb/products/p-1747393
+Y,608 bearings,6.14,6.14,Two at 3.07,https://www.simplybearings.co.uk/products/608-2rs-eu
+Y,20T motor pulley,1.78,1.78,One,https://www.technobotsonline.com/20-tooth-5mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html
+Y,20T shaft pulley,1.78,0,One economy,https://www.technobotsonline.com/20-tooth-8mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html
+Y,180 mm loop,1.44,0,One economy,https://www.technobotsonline.com/6mm-wide-gt2-2gt-2mm-pitch-rounded-tooth-profile-180mm-closed-belt.html
+Y,60T shaft pulley,0,4.68,One standard,https://www.technobotsonline.com/60-tooth-8mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html
+Y,220 mm loop,0,1.61,One standard,https://www.technobotsonline.com/6mm-wide-gt2-2gt-2mm-pitch-rounded-tooth-profile-220mm-closed-belt.html
+Y,Collars,5.20,5.20,Four at 1.30 including trial cores,https://www.emmett-enterprises.com/index.php?main_page=product_info&products_id=5881
+Y,Pinch wheels,10,10,Allowance for two - width to resolve,https://digitalzakka.com/product/4x11x16mm-pinch-roller-wheel-for-vinyl-cutting-plotter/
+Y,Grit surfaces,3,15,Allowance for trial abrasive or matched commercial pair,
+Y,Springs,4,4,Allowance for two,
+Y,Motor,12,15,Allowance for one NEMA17,
+Y,Board risers and deck,6,12,Allowance for offcuts or cut stock,
+Y,Fasteners and shims,8,8,Allowance includes pivots and spring hooks,
+X,Guide with carriage and beam,15,43.02,Allowance for V-slot and wheels or 33.02 rail kit plus 10 beam,https://www.3dprinterdeals.co.uk/item/reliabot-350mm-mgn12-linear-rail-guide-with-2pcs-mgn12h-carriage/B07VHQHLQH
+X,Motor,12,15,Allowance for one NEMA17,
+X,GT2 drive,6,6,Allowance for open belt idler and 20T pulley,
+Z,Servo and floating sleeve,5,9,Allowance for one lift assembly,
+Control,FluidNC ESP32 board,25,32,Allowance for two-axis capable board with Wi-Fi,
+Control,Drivers,5,15,Allowance for two A4988 or two TMC2209,
+Control,Power,19,24,Allowance for external UK brick and buck,
+Control,Switches sensors and wiring,9,12,Allowance includes fused inlet and edge sensor,
+Case,Guard panels feet fasteners,8,17,Allowance for printed panels or hinged window and hardware,

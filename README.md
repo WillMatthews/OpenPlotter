@@ -1,0 +1,27 @@
+# OpenPlotter
+
+An A4 landscape pen plotter for a shelf. Two grit wheels on one driven shaft move the paper through a front slot. A future carriage moves the pen across the sheet.
+
+![Paper drive with the belt drive on the right](docs/rig.png)
+
+**M1 · Paper drive prototype.** This is a digital fit study. No physical tracking results yet. Start with the [bench notes](docs/bench.md) and [cost worksheet](docs/m1-bom.csv) before ordering parts. The [original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md) describes the full machine.
+
+- [Compare economy and standard builds, upgrade costs and performance](docs/options.md)
+- [Assembly STEP](cad/out/rig.step) and [individual STEP and STL parts](cad/out/)
+- [Parametric CAD](cad/rig.py) and [Blender scene generator](cad/render.py)
+- [Y shuttle generator](firmware/shuttle.py) and [tests](tests/test_shuttle.py)
+
+## Reproduce
+
+From the repository root, using Python 3.12 and Blender 5.0 for the optional images, run
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r cad/requirements.txt
+.venv/bin/python cad/rig.py --render
+.venv/bin/python cad/verify.py
+blender -b --python-exit-code 1 -P cad/render.py
+python3 -m unittest discover -s tests
+```
+
+Omit `--render` and the Blender command for just STEP and STL. The CAD script checks solid validity and pairwise intersection before export, including samples with the arms raised and an A4 sheet at either limit and halfway through travel. Those checks cover only the geometry shown. The shuttle generator uses just the Python standard library.
