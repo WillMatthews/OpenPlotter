@@ -57,6 +57,7 @@ class Decoder:
         require(self.edges.accepts(0), "insufficient registration margin")
         self.previous = None
         self.edges_us = {}
+        self.sampled_at = {}
         self.origin = None
         self.max_gap = 0
         self.max_age = 0
@@ -87,7 +88,7 @@ class Decoder:
         duration = integer(r["scan_us"], "scan_us", 1, PERIOD - lag)
         age = integer(r["age_us"], "age_us", start + duration - stamp, 100000)
         self.max_age = max(self.max_age, age)
-        integer(r["max_us"], "max_us", duration, PERIOD)
+        peak = integer(r["max_us"], "max_us", duration, PERIOD)
         max_gap = integer(r["max_gap_us"], "max_gap_us", 0, 2000)
         raw = r["frame"]
         require(type(raw) is dict, "missing sensor frame")
@@ -137,6 +138,15 @@ class Decoder:
         if self.previous is None:
             self.origin = times[-1]
             self.baseline = counts[:]
+            require(
+                (scan == 2 and max_gap == 0 and c_change == 0)
+                or (scan > 2 and max_gap > 0),
+                "impossible initial history",
+            )
+            require(
+                all(abs(v) <= 8 * (scan - 2) for v in counts),
+                "impossible initial counts",
+            )
         else:
             old, old_due, old_gpio, old_contacts, old_times = self.previous
             require(
@@ -150,10 +160,27 @@ class Decoder:
                 and max(gaps[1:]) <= max_gap,
                 "sensor gap",
             )
+            require(r["hz"] == self.hz, "changed bus rate")
+            require(
+                peak == max(self.peak, duration)
+                and max_gap == max(self.reported_gap, *gaps[1:]),
+                "inconsistent diagnostic maxima",
+            )
+            require(stamp + age >= self.sent, "USB report clock reversed")
             self.max_gap = max(self.max_gap, max(gaps))
             require(
                 changed == gpio ^ old_gpio and c_change == contacts ^ old_contacts,
                 "hidden or missing transition",
+            )
+        # A mux selection and angle read use 90 SCL clocks per head.
+        # Deselect plus the expander read need another 81. Allow 1 µs
+        # quantisation at each difference, never a zero-cost bus transfer.
+        for earlier, later, clocks in zip(
+            [start, *times[1:-1]], times[1:], (90, 90, 90, 90, 81), strict=True
+        ):
+            require(
+                (later - earlier + 1) * r["hz"] >= clocks * 1_000_000,
+                "impossible bus interval",
             )
         for i, counter in enumerate(self.counters):
             require(
@@ -161,4 +188,14 @@ class Decoder:
                 "signed count disagreement",
             )
         self.previous = scan, due, gpio, contacts, times
-        return (times[-1] - self.origin) // 1000, frame
+        self.sent = stamp + age
+        self.hz = r["hz"]
+        self.peak = peak
+        self.reported_gap = max_gap
+        self.sampled_at = {name: times[-1] for name in POCKET_SWITCHES}
+        for i in LOW + HIGH + (10,):
+            self.sampled_at[POCKET_GPIO[i]] = stamp
+        # ADC conversion ends before I2C starts. The diagnostic records no
+        # finer ADC timestamp, so use the start of the I2C scan.
+        self.sampled_at["thickness"] = start
+        return times[-1], frame

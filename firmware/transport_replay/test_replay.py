@@ -70,7 +70,7 @@ class TestReplay(unittest.TestCase):
             else:
                 self.assertEqual(run.unit.state, "disarmed")
                 self.assertEqual(run.inputs, rest("pocket"))
-                self.assertEqual(run.unit.last, 9)
+                self.assertEqual(run.unit.last - run.reader.origin, 9000)
                 self.assertGreater(run.last_us, 2**32)
 
     def test_direct_and_both_expander_banks(self):

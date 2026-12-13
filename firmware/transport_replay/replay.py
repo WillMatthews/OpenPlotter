@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from firmware.diagnostic.view import describe
-from firmware.transport_control import Transport
+from firmware.transport_control import HEARTBEAT, Transport
 
 from .scans import Decoder, integer, require, vector
 
@@ -97,7 +97,9 @@ class Replay:
 
     def __init__(self, profile, plan=None):
         self.reader = Decoder(profile)
-        self.unit = Transport(4096, receiver="pocket", edge_bounds=self.reader.edges)
+        self.unit = Transport(
+            4096, receiver="pocket", edge_bounds=self.reader.edges, ticks_per_ms=1000
+        )
         self.events = {}
         self.host = None
         if plan is not None:
@@ -106,6 +108,7 @@ class Replay:
             self.dry = plan["dry_ms"]
             self.plot = plan["plot_ms"]
         self.beat = 0
+        self.beat_us = None
         self.samples = 0
         self.transitions = []
         self.last_us = None
@@ -116,7 +119,7 @@ class Replay:
         self.transitions.append(
             {
                 "us": self.last_us,
-                "ms": now,
+                "ms": None if now is None else (now - self.reader.origin) / 1000,
                 "state": u.state,
                 "confirm": u.confirmation,
                 "request": u.request,
@@ -146,7 +149,14 @@ class Replay:
                     next(iter(self.events)) > self.last_us,
                     "host timestamp does not match scan",
                 )
+            if u.active:
+                require(
+                    self.beat_us is not None
+                    and self.last_us - self.beat_us <= HEARTBEAT * 1000,
+                    "heartbeat timeout",
+                )
             if "beat" in e:
+                self.beat_us = self.last_us
                 require(e["beat"] > self.beat, "replayed heartbeat")
                 self.beat = e["beat"]
             before = u.state
@@ -161,7 +171,9 @@ class Replay:
                     abs(diff) <= 8000 and self.reader.edges.accepts(bound),
                     "uncertain registration",
                 )
-            u.tick(now, self.inputs, self.beat, reply)
+            u.tick(
+                now, self.inputs, self.beat, reply, sampled_at=self.reader.sampled_at
+            )
             if u.fault:
                 raise ValueError(u.fault)
             if "start" in e:
@@ -172,7 +184,7 @@ class Replay:
                 u.start(now, **e["start"], plot_ms=self.plot, dry_ms=self.dry)
                 self.at = now
             if u.confirmation:
-                self.host.confirm(u.confirmation, (now - self.at) / 1000)
+                self.host.confirm(u.confirmation, (now - self.at) / 1_000_000)
                 require(not self.host.fault, self.host.fault)
                 self.at = now
             if before != u.state or self.samples == 1 or u.confirmation:

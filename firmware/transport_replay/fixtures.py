@@ -6,7 +6,7 @@ from pathlib import Path
 
 from sim.feeder_trial import Bench
 
-from firmware.transport_control import COUNTERS
+from firmware.transport_control import COUNTERS, Transport
 from firmware.transport_io import POCKET_EXPANDER, POCKET_GPIO
 
 from .scans import HIGH, LOW, PERIOD
@@ -62,9 +62,25 @@ def snapshot(i, values, previous):
     }
 
 
+class PlantClock:
+    """The synthetic plant consumes deadlines in ms, even on a µs controller."""
+
+    def __init__(self, unit):
+        self.control = unit
+
+    @property
+    def since(self):
+        return self.control.since // 1000
+
+    def __getattr__(self, name):
+        return getattr(self.control, name)
+
+
 def trial(plan, pages=1):
     """Reschedule the 2 ms plant's motor timers on the logger's 1.8 ms grid."""
     b = Bench(4096, receiver="pocket")
+    unit = Transport(4096, receiver="pocket", ticks_per_ms=1000)
+    b.unit = PlantClock(unit)
     plan.update(pages=pages, plot_ms=200, dry_ms=50, events=[])
     previous = None
     i = beat = 0
@@ -72,13 +88,18 @@ def trial(plan, pages=1):
         us = BASE + i * PERIOD
         now = i * PERIOD // 1000
         e = {"us": us}
-        if i >= 5:
+        tick = i * PERIOD
+        if i < 5:
+            unit.tick(tick, b.frame, beat)
+        else:
             if not b.unit.active:
                 beat += 1
                 e.update(start={"path_clear": True, "tray_free": True}, beat=beat)
                 b.now = now
-                b.unit.tick(now, b.frame, beat)
-                b.start(plan["dry_ms"], plan["plot_ms"])
+                unit.tick(tick, b.frame, beat)
+                b.plot_ms = plan["plot_ms"]
+                b.pick = None
+                unit.start(tick, **e["start"], dry_ms=plan["dry_ms"], plot_ms=b.plot_ms)
             else:
                 if i % 50 == 0:
                     beat += 1
@@ -90,7 +111,7 @@ def trial(plan, pages=1):
                 reply = b.advance()
                 if reply:
                     e.update(reply=list(reply))
-                b.unit.tick(now, b.frame, beat, reply)
+                unit.tick(tick, b.frame, beat, reply)
             if b.unit.fault:
                 raise RuntimeError(b.unit.fault)
         if len(e) > 1:

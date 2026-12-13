@@ -31,21 +31,21 @@ python -m firmware.transport_replay.replay "$trial/two/scans.jsonl" \
   --profile firmware/transport_replay/examples/profile.json \
   --plan "$trial/two/host.json" > "$trial/result.jsonl"
 tail -1 "$trial/result.jsonl"
-python -m unittest -v firmware.transport_replay.test_replay
+python -m unittest -v firmware.transport_replay.test_replay firmware.transport_replay.test_boundaries tests.test_transport_control
 ```
 
-[The generator](fixtures.py) runs the [feeder bench](../../sim/feeder_trial.py) on a 1.8 ms scan grid, encodes physical polarities and wraps 12-bit angles in both directions. It writes about 15 MB per sheet. A single fixture produced 31,544 scans and reached the following states. The 200 ms plot and 50 ms dry intervals exercise logic only.
+[The generator](fixtures.py) runs the [feeder bench](../../sim/feeder_trial.py) on a 1.8 ms scan grid, encodes physical polarities and wraps 12-bit angles in both directions. It writes about 15 MB per sheet. A single fixture produced 31,546 scans and reached the following states. The 200 ms plot and 50 ms dry intervals exercise logic only.
 
 | Time since first complete scan | Observation |
 |---:|---|
 | 9 ms | Explicit page start, request 1 |
-| 3,511 ms | Pocket present and stack clear, release requested |
-| 38,314 ms | Registration confirmed, mock plot request |
-| 49,086 ms | Exit clear, count the last roller advance |
-| 49,361 ms | Begin raising the exit, watch drop and independent seating signals |
-| 49,968 ms | Beam occupied then clear, lift confirmed up |
-| 50,468 ms | Seating pulse and settling time confirmed |
-| 56,777 ms | Re-park confirmed, page counted, no remaining outputs |
+| 3,511.8 ms | Pocket present and stack clear, release requested |
+| 38,318.4 ms | Registration confirmed, mock plot request |
+| 49,087.8 ms | Exit clear, count the last roller advance |
+| 49,363.2 ms | Begin raising the exit, watch drop and independent seating signals |
+| 49,971.6 ms | Beam occupied then clear, lift confirmed up |
+| 50,472 ms | Seating pulse and settling time confirmed |
+| 56,781 ms | Re-park confirmed, page counted, no remaining outputs |
 
 The test suite checks every pocket input, both cam channels, stop and bridge faults, bad or missing angles, USB truncation, duplicate fields, scan loss during a plot, stale heartbeat, off-grid events, wrong request ticket, ADC gaps and two consecutive pages. Completion needs all eleven confirmations per sheet.
 
@@ -94,7 +94,7 @@ Use the keys in [profile.json](examples/profile.json) with measured values. The 
 
 ## Clocks, host evidence and holds
 
-The [decoder](scans.py) checks the 64-bit direct timestamp, absolute slot from `start_us - late_us`, each head completion and the contact read. It rejects non-increasing streams, skipped slots, gaps over 2,000 µs, stale firmware epochs, changed-bit inconsistencies, age over 100 ms, sticky fault flags and counter disagreements. The software tick uses integer milliseconds relative to the first **completed** frame. It never uses the USB receive clock. This does not make the four head reads simultaneous. Report age covers only the firmware delay before printing. No latency guarantee extends to the host.
+The [decoder](scans.py) checks the 64-bit direct timestamp, absolute slot from `start_us - late_us`, each head completion and the contact read. It rejects non-increasing streams, skipped slots, gaps over 2,000 µs, stale firmware epochs, changed-bit inconsistencies, age over 100 ms, sticky fault flags and counter disagreements. The software tick uses integer microseconds at frame completion. The output column `ms` shows elapsed milliseconds from the first completed frame. It never uses the USB receive clock. This does not make the four head reads simultaneous. Report age covers only the firmware delay before printing. No latency guarantee extends to the host.
 
 The optional JSON plan contains `pages` (1–10), `dry_ms`, `plot_ms` and an ordered list of `events`. Give each event the exact direct-input `us` of the scan on which it is available. Combine fields for that scan. Never round a host arrival backwards or align wall time by guesswork. Without a proven shared time reference, use the passive mode or a clearly labelled synthetic plan. One timing budget applies to all pages.
 
@@ -103,3 +103,20 @@ The optional JSON plan contains `pages` (1–10), `dry_ms`, `plot_ms` and an ord
 - A `reply` is the exact request ticket and response string, for example `[1, "idle_centred_pen_up"]`. Unmatched replies hold. The host confirmation order and 25 s registration allowance match the feeder rehearsal.
 
 Read the first `fault` together with its scan index, the preceding transition, and `last_valid_inputs`. A hold clears requests and simulated intents. Inspect the physical mechanism independently, remove any uncertain sheet, re-establish reference and begin a fresh recording. There is no mid-page restart. A successful mock cycle verifies the supplied evidence against the software policy. Pressure, slip, cutoffs, actuator timing, sensor placement and ink transfer still need separate physical trials.
+
+
+## Timing and recovery checks
+
+[![A 1.8 ms scan grid needs four high readings to confirm four stable milliseconds](boundaries.svg)](boundaries.svg)
+
+The default controller accepts integer milliseconds as before. Replay selects `ticks_per_ms=1000`, passes microseconds to `tick`, `start` and `reset` and leaves the budget arguments in milliseconds. Direct inputs use their GPIO acquisition time. The expander contacts use the final read and the ADC uses the start of the bus scan as its closest available timestamp. A single tick processes one complete observation. A 3.6 ms pulse cannot pass the 4 ms filter simply because its endpoints rounded in different directions. A heartbeat at 250,000 µs meets its deadline. At 250,001 µs the page holds.
+
+The [boundary tests](test_boundaries.py) save every reachable active phase, including pocket events that finish after the exit has lifted. Thirty wing phases and 28 pocket phases each face seven faults, for 406 injections. These are duplicate clocks, excessive scan gaps, repeated sensor timestamps, missing counters, decreasing heartbeats, stale tickets and drive faults. Every case must retain the original failure, clear the pending request, leave the output dictionary empty and refuse immediate reset.
+
+Additional tests exercise the following risks.
+
+- **Impossible timing history.** The four shaft acquisitions need at least 90 SCL clocks each and the remaining transfers need 81, allowing timestamp quantisation. Check the diagnostic's cumulative maxima, bus rate, count history and nondecreasing report clock as well as each fresh gap. Identical readings from a stationary mechanism remain valid. Repeated values alone cannot distinguish a frozen transducer.
+- **Uncertain exit handoff.** Both edges, the relay detector and the thickness station must show stable clearance before requesting exit closure. A one-scan clamp request during a sensor disagreement is a failure.
+- **Recovery after a hold.** A failed scan contributes no valid heartbeat or partial counter update. A second fault invalidates recovery evidence even when the first fault is already latched. After independent inspection require fresh scans, a new heartbeat, stable rest contacts and no observed shaft advance beyond the existing half-pulse tolerance for the full debounce interval. This short observation cannot prove physical standstill. Manual reset only returns the model to disarmed.
+
+Regenerate earlier synthetic logs with the current generator. Its controller now uses the same microsecond clock as replay. An old simulated exit lift that started before the last runout count correctly holds with an exit position fault.

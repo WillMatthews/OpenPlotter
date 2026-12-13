@@ -1,4 +1,4 @@
-"""Offline transport logic. Integer milliseconds and normalised samples only.
+"""Offline transport logic. Integer clocks and normalised samples only.
 
 No I/O, threads, sleeps, automatic startup or recovery. A request describes a
 desired state in a model. It must never be connected directly to a driver.
@@ -194,9 +194,22 @@ class EdgeBounds:
 
 
 class Transport:
-    """Call tick with a complete frame every 1–2 ms, including while disarmed."""
+    """Call tick with a complete frame every 1–2 ms, including while disarmed.
 
-    def __init__(self, counts_per_rev=256, *, receiver="wings", edge_bounds=None):
+    The default clock is integer milliseconds. With ticks_per_ms=1000 pass
+    integer microseconds to tick/start/reset. Duration arguments stay in ms.
+    """
+
+    def __init__(
+        self, counts_per_rev=256, *, receiver="wings", edge_bounds=None, ticks_per_ms=1
+    ):
+        if type(ticks_per_ms) is not int or ticks_per_ms not in (1, 1000):
+            raise ValueError("expected millisecond or microsecond clock")
+        self.ticks_per_ms = ticks_per_ms
+        self.observed = {}
+        self.rest_since = None
+        self.rest_counts = {}
+
         if edge_bounds is not None and type(edge_bounds) is not EdgeBounds:
             raise ValueError("expected EdgeBounds")
         self.edge_bounds = edge_bounds
@@ -244,7 +257,10 @@ class Transport:
         return result
 
     def _stable(self, key, value=True):
-        return self.raw.get(key) == value and self.last - self.changed[key] >= DEBOUNCE
+        return (
+            self.raw.get(key) == value
+            and self.observed[key] - self.changed[key] >= DEBOUNCE * self.ticks_per_ms
+        )
 
     def _grit_ready(self, lifted):
         for side in ("left", "right"):
@@ -255,14 +271,24 @@ class Transport:
         return True
 
     def _base(self):
-        return self._stable("thickness", 0) and all(
-            self._stable(k, k in self.high) for k in self.switches if k != "stock"
+        return (
+            self.rest_since is not None
+            and self.last - self.rest_since >= DEBOUNCE * self.ticks_per_ms
+            and self._stable("thickness", 0)
+            and all(
+                self._stable(k, k in self.high) for k in self.switches if k != "stock"
+            )
         )
 
     def start(self, now, *, path_clear, tray_free, dry_ms, plot_ms):
-        if self.state != "disarmed" or self.last != now or self.beat_at is None:
+        if (
+            type(now) is not int
+            or self.state != "disarmed"
+            or self.last != now
+            or self.beat_at is None
+        ):
             raise RuntimeError("fresh disarmed scan required")
-        if now - self.beat_at > HEARTBEAT or not self._base():
+        if now - self.beat_at > HEARTBEAT * self.ticks_per_ms or not self._base():
             raise RuntimeError("heartbeat or rest positions missing")
         if path_clear is not True or tray_free is not True or not self._stable("stock"):
             raise RuntimeError("clear path, stock and tray space required")
@@ -274,14 +300,18 @@ class Transport:
         self._enter("prepare")
 
     def reset(self, now, *, path_clear, pen_up, homed, suspect_sheet_removed):
-        if self.state != "held" or not all(
-            v is True for v in (path_clear, pen_up, homed, suspect_sheet_removed)
+        if (
+            type(now) is not int
+            or self.state != "held"
+            or not all(
+                v is True for v in (path_clear, pen_up, homed, suspect_sheet_removed)
+            )
         ):
             raise RuntimeError("manual inspection required")
         if (
             self.last != now
             or self.beat_at is None
-            or now - self.beat_at > HEARTBEAT
+            or now - self.beat_at > HEARTBEAT * self.ticks_per_ms
             or not self._base()
         ):
             raise RuntimeError("restore heartbeat and stable clear mechanism")
@@ -295,8 +325,10 @@ class Transport:
             self.request = None
             self.confirmation = None
             self.running.clear()
-            self.raw.clear()
-            self.beat_at = None
+        # Every rejected sample, even during manual recovery, invalidates
+        # earlier proof. Keep the first cause and require a new heartbeat.
+        self.raw.clear()
+        self.beat_at = None
 
     def _enter(self, state, confirmation=None):
         self.state = state
@@ -314,7 +346,7 @@ class Transport:
             elif motor not in self.running:
                 self.running[motor] = (self.last, self.counts[motor + "_count"])
 
-    def _sample(self, now, frame, beat):
+    def _sample(self, now, frame, beat, sampled_at):
         if (
             type(now) is not int
             or now < 0
@@ -322,14 +354,18 @@ class Transport:
             and now <= self.last
         ):
             return "invalid clock"
-        if self.last is not None and now - self.last > MAX_GAP:
+        previous = self.last
+        self.last = now
+        if previous is not None and now - previous > MAX_GAP * self.ticks_per_ms:
             self.raw.clear()
+            self.beat_at = None
             if self.active:
                 return "scan timeout"
-        self.last = now
-        if type(beat) is not int or beat < self.beat:
+        if type(beat) is not int or beat < 0 or beat < self.beat:
             return "invalid heartbeat"
-        if self.active and (self.beat_at is None or now - self.beat_at > HEARTBEAT):
+        if self.active and (
+            self.beat_at is None or now - self.beat_at > HEARTBEAT * self.ticks_per_ms
+        ):
             return "heartbeat timeout"
         if beat > self.beat:
             self.beat = beat
@@ -355,20 +391,49 @@ class Transport:
                 and count - self.stationary[key] > self.scale // 2
             ):
                 return "unexpected shaft motion"
-            self.counts[key] = count
-        for key in self.switches + ("thickness",):
+        keys = self.switches + ("thickness",)
+        if sampled_at is not None:
+            if not isinstance(sampled_at, dict):
+                return "missing sample time"
+            for key in keys:
+                stamp = sampled_at.get(key)
+                if (
+                    type(stamp) is not int
+                    or stamp < 0
+                    or stamp > now
+                    or now - stamp > MAX_GAP * self.ticks_per_ms
+                    or (previous is not None and stamp <= previous)
+                    or (
+                        self.active
+                        and key in self.observed
+                        and stamp - self.observed[key] > MAX_GAP * self.ticks_per_ms
+                    )
+                ):
+                    return "stale or invalid sample time"
+        # Commit the frame only after all four counters and timestamps pass.
+        for key in COUNTERS:
+            self.counts[key] = frame[key]
+        # A moving roller cannot establish a clear rest position. Use the
+        # same half-pulse allowance as the stationary plot interlock.
+        if not self.raw or any(
+            self.counts[k] - self.rest_counts[k] > self.scale // 2 for k in COUNTERS
+        ):
+            self.rest_since = now
+            self.rest_counts = self.counts.copy()
+        for key in keys:
+            self.observed[key] = now if sampled_at is None else sampled_at[key]
             if self.raw.get(key) != frame[key]:
                 self.raw[key] = frame[key]
-                self.changed[key] = now
+                self.changed[key] = self.observed[key]
         for motor, (then, previous) in self.running.items():
             elapsed = now - then
-            if elapsed >= 200:
+            if elapsed >= 200 * self.ticks_per_ms:
                 count = self.counts[motor + "_count"]
                 # 20 mm/s at 256 counts/rev. Generous trial speed window.
                 rate = (102 if motor == "exit" else 81) * self.scale
                 if (
                     not 7 * rate * elapsed
-                    <= 10000 * (count - previous)
+                    <= 10000 * (count - previous) * self.ticks_per_ms
                     <= 13 * rate * elapsed
                 ):
                     return motor + " speed"
@@ -540,13 +605,18 @@ class Transport:
             return "paper still in path"
         return None
 
-    def tick(self, now, frame, heartbeat, reply=None):
+    def tick(self, now, frame, heartbeat, reply=None, *, sampled_at=None):
         self.confirmation = None
-        error = self._sample(now, frame, heartbeat)
+        error = self._sample(now, frame, heartbeat, sampled_at)
         if error:
-            self.raw.clear()
+            # A sequence seen on a rejected scan (including late/duplicate
+            # clocks) cannot be re-used as a new beat during recovery.
+            if type(heartbeat) is int and heartbeat > self.beat:
+                self.beat = heartbeat
             return self.stop(error)
         if not self.active:
+            if reply is not None:
+                self.stop("unexpected host response")
             return
         s = self.state
         elapsed = now - self.since
@@ -555,7 +625,7 @@ class Transport:
             limit = 2 * self.plot_ms + 10000
         elif s == "dry":
             limit = self.dry_ms + MAX_GAP
-        if elapsed > limit:
+        if elapsed > limit * self.ticks_per_ms:
             if self.pocket and s in ("fall", "land", "settle"):
                 reason = {
                     "wait": "drop missing",
@@ -577,7 +647,7 @@ class Transport:
             or reply != (self.serial, REPLIES[s])
         ):
             return self.stop("unexpected host response")
-        if elapsed >= MINIMUM.get(s, 0):
+        if elapsed >= MINIMUM.get(s, 0) * self.ticks_per_ms:
             self._step(s, elapsed, reply)
 
     def _step(self, s, elapsed, reply):
@@ -626,14 +696,17 @@ class Transport:
             if both:
                 self.latched_edges.update(("edge_left", "edge_right"))
                 delta = self.changed["edge_right"] - self.changed["edge_left"]
-                if self.edge_bounds is not None and not self.edge_bounds.accepts(delta):
+                if self.edge_bounds is not None and not self.edge_bounds.accepts(
+                    ((abs(delta) + self.ticks_per_ms - 1) // self.ticks_per_ms)
+                    * (1 if delta >= 0 else -1)
+                ):
                     return self.stop("uncertain registration")
-            if not both and elapsed >= SKEW_WINDOW:
+            if not both and elapsed >= SKEW_WINDOW * self.ticks_per_ms:
                 return self.stop("missing edge")
             if (
                 both
                 and abs(self.changed["edge_left"] - self.changed["edge_right"])
-                > SKEW_WINDOW
+                > SKEW_WINDOW * self.ticks_per_ms
             ):
                 return self.stop("skew")
             if (
@@ -652,7 +725,7 @@ class Transport:
             if not (on("edge_left") and on("edge_right") and on("exit_beam", False)):
                 return self.stop("invalid sheet at park")
             enter("dry", "idle_pen_up_parked")
-        elif s == "dry" and elapsed >= self.dry_ms:
+        elif s == "dry" and elapsed >= self.dry_ms * self.ticks_per_ms:
             self.seen_exit = False
             enter("eject", "dwell_elapsed")
         elif s == "eject":
@@ -664,6 +737,8 @@ class Transport:
                     self.seen_exit
                     and on("edge_left", False)
                     and on("edge_right", False)
+                    and on("at_relay", False)
+                    and on("thickness", 0)
                 ):
                     return self.stop("missing exit occupancy or tail")
                 enter("lower_exit", "exit_occupied")
@@ -695,8 +770,8 @@ class Transport:
         elif self.pocket and s == "settle":
             if (
                 self.delivery == "done"
-                and elapsed >= 500
-                and self.last - self.seated_at >= 500
+                and elapsed >= 500 * self.ticks_per_ms
+                and self.last - self.seated_at >= 500 * self.ticks_per_ms
             ):
                 enter("grip", "sheet_seated")
         elif s == "raise_exit" and on("exit_up"):
@@ -707,7 +782,7 @@ class Transport:
             enter("land")
         elif s == "land" and on("drop", False):
             enter("settle")
-        elif s == "settle" and elapsed >= 500:
+        elif s == "settle" and elapsed >= 500 * self.ticks_per_ms:
             enter("close", "stack_settled")
         elif s == "close" and on("left_closed") and on("right_closed"):
             enter("grip")
