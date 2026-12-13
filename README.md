@@ -1,6 +1,6 @@
 # OpenPlotter
 
-[Build readiness and open tests](docs/readiness.md) · [Shelf assembly STEP](cad/out/shelf/shelf.step)
+[Build readiness and open tests](docs/readiness.md) · [KiCad boards and drawings](electronics/) · [Shelf assembly STEP](cad/out/shelf/shelf.step)
 
 A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet while the pen travels across it. The removable top feeder and catch tray target batches of ten landscape sheets using one pen.
 
