@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 540" width="1180" height="540">
+<title>Catalogue parts and indicative assembly fees in US dollars</title>
+<desc>Two alternative quantities for the parts, and separate examples of setup and feeder fees.</desc>
+<rect width="1180" height="540" rx="12" fill="#f7f5ee"/>
+<style>text{font:19px sans-serif;fill:#20394b}.h{font:bold 25px sans-serif}.n{font:bold 19px monospace}.s{font:17px sans-serif}</style>
+<text x="38" y="49" class="h">Assembly planning   /   USD</text>
+<rect x="728" y="30" width="23" height="18" fill="#188377"/><text x="760" y="47">Hand-fed</text>
+<rect x="944" y="30" width="23" height="18" fill="#355774"/><text x="976" y="47">Pocket</text>
+<path d="M38 76H1142M38 288H1142" stroke="#9daeb1"/>
+<text x="38" y="124">Installed parts</text><text x="38" y="149" class="s">Actual machine quantities</text>
+<rect x="325" y="107" width="97.4" height="22" fill="#188377" rx="3"/><text class="n" x="433.4" y="125">$16.27</text>
+<rect x="325" y="136" width="337.1" height="22" fill="#355774" rx="3"/><text class="n" x="673.1" y="154">$56.31</text>
+<text x="38" y="219">Parts with spare boards</text><text x="38" y="244" class="s">At least two of each design</text>
+<rect x="325" y="202" width="194.8" height="22" fill="#188377" rx="3"/><text class="n" x="530.8" y="220">$32.54</text>
+<rect x="325" y="231" width="511.4" height="22" fill="#355774" rx="3"/><text class="n" x="847.4" y="249">$85.43</text>
+<text x="38" y="334">Setup and stencils</text><text x="38" y="359" class="s">One job per design</text>
+<rect x="325" y="317" width="116.3" height="22" fill="#188377" rx="3"/><text class="n" x="452.3" y="335">$19.42</text>
+<rect x="325" y="346" width="523.2" height="22" fill="#355774" rx="3"/><text class="n" x="859.2" y="364">$87.39</text>
+<text x="38" y="429">Potential feeder charges</text><text x="38" y="454" class="s">All extended SMT entries</text>
+<rect x="325" y="412" width="275.7" height="22" fill="#188377" rx="3"/><text class="n" x="611.7" y="430">$46.05</text>
+<rect x="325" y="441" width="680.0" height="22" fill="#355774" rx="3"/><text class="n" x="1016.0" y="459">$113.59</text>
+<text x="38" y="511" class="s">The first two rows are alternative parts scenarios. Fees assume Economic service eligibility. Bare boards and delivery excluded.</text></svg>

@@ -30,7 +30,7 @@ The [reference sensitivity case](mechanics.md) inserts a hypothetical 5 ppm bias
 
 [![Populated motion controller](../electronics/motion/preview.png)](../electronics/)
 
-[Board drawing book](../electronics/boards.pdf) · [Board selection and fabrication checks](../electronics/) · [Sled and cable fit](../electronics/transport/fit.md) · [Custom controller commissioning](../firmware/motion.md)
+[Board drawing book](../electronics/boards.pdf) · [Board selection and fabrication checks](../electronics/) · [Assembly cost and sourcing](../electronics/assembly/) · [Sled and cable fit](../electronics/transport/fit.md) · [Custom controller commissioning](../firmware/motion.md)
 
 The custom electronics build adds two rear feeds for motion and a separate actuator supply. Use its rear panels and cable clearances together. Keep the original DLC32 option separate. The nine designs have passed KiCad checks. The bare PCBs, assembled boards and harnesses have no physical test record. Test one input and one motor stage at a time with the paper path clear. The simulated motion profile does not automate page loading.
 
