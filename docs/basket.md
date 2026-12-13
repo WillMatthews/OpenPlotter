@@ -1,5 +1,7 @@
 # A hanging receiver for the shelf
 
+**Preferred version** · [Sewn pocket, pattern and loaded checks](fabric.md). Use the original card pattern below for a quick fit trial.
+
 ![CAD study showing a long-grain sheet hanging over the pocket](basket.png)
 
 **Worth a supervised bench trial with long-grain A4 and powered ejection. Gravity-only ejection fails the drag screen.** This optional layout trades 77 mm less rigid projection and two fewer moving supports for a pocket hanging 374 mm below the shelf top. It keeps the original cabinetry, the batch fascia position and the moving-paper grit drive. [OpenPrinter](https://www.opentools.studio/) supplied the idea of a hanging receiver. The dimensions, checks and folding pattern here are specific to OpenPlotter.
@@ -9,6 +11,8 @@
 ![Side elevation with predicted sheet shapes during plotting and ejection](../cad/out/basket/side.svg)
 
 ## What changes
+
+[Paper entry and curl](entry.md) · [Fabric selection](textiles.md)
 
 Replace both swinging wings, their floor and shoes with two fixed side links, four rods and a folded pocket. Reuse the 390 × 8 exit axle, two driven tyres, two free idlers and the [batch guards and fascia](tray.md). Two extra free wheels at Y −46 control lift just outside the case. Their 10 mm faces sit over the uninked margins at X ±140. The two smooth sleeves below the sheet support its unprinted back. The exit tyres stay raised while drawing, including on return strokes.
 

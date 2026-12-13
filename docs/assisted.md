@@ -1,5 +1,7 @@
 # Assisted A4 prototype
 
+![Locations of the three left controls and close-up of the grit release](hardware/controls.jpg)
+
 [Assembly supplement · sheets 11–16](assisted.pdf) · [Common sheets 1–10](assembly.pdf)
 
 [Whole machine STEP](../cad/out/assisted.step) · [Exit module STEP](../cad/out/exit_lift/exit.step) · [Exit parts](../cad/out/exit_lift/) · [Exit force calculation](../cad/out/exit_lift/load.json)
@@ -22,6 +24,8 @@ Use the original [assembly drawings](assembly.pdf) for common parts. Start with 
 The model includes round clearance and fastener envelopes, simplified bought components, a shelf, paper and electrical keep-out volumes. It lacks final wiring, electronics for the batch accessories, switches, powered lift linkages, a wing lock, validated platen pressure and most enclosure attachments. The STEP is a design review file. Real hardware, adhesive and wall brackets still need checking.
 
 ## Assemble the exit by hand
+
+![Raised and engaged positions of the motorised exit rollers](hardware/exit.jpg)
 
 All dimensions are mm. Positive X is right. Work with power disconnected and the guard off. Support the wings independently. The plate under each slider is part of the floor. A 2 mm relief on its inboard edge clears the idler seat at the end of the wing swing.
 

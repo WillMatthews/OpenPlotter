@@ -9,7 +9,8 @@ import bpy
 concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
-pocket = concept == "basket"
+fabric = concept == "fabric"
+pocket = concept == "basket" or fabric
 batch = concept == "batch" or pocket
 if batch:
     concept = ""
@@ -77,7 +78,7 @@ if concept:
     )
 if pocket:
     palette.update(desk="d2cfc5", birch="ceb597", felt="65798B", rail="847d72")
-    scene.cycles.samples = 96
+    scene.cycles.samples = 48 if fabric else 96
     scene.render.resolution_x = 1250
     scene.render.resolution_y = 1450
 for key, value in palette.items():
@@ -107,6 +108,8 @@ def finish(obj, color, bevel=0):
 
 
 for path in [] if concept else (folder / "manifest.txt").read_text().splitlines():
+    if fabric and path == "felt-pocket.stl":
+        continue
     bpy.ops.wm.stl_import(filepath=str(folder / path))
     color, name = Path(path).stem.split("-", 1)
     obj = bpy.context.object
@@ -327,6 +330,11 @@ if pocket:
             y, z = [a * (1 - t) + b * t for a, b in zip(path[i], path[i + 1])]
             pts.append((246 * (f - 0.5), y - 0.15, z + 0.15))
         stroke(pts, "sun" if 26 <= k <= 31 else "teal", 0.25)
+    if fabric:
+        sys.path.insert(0, str(root))
+        from fabric_scene import sew
+
+        sew(finish, stroke)
     box((0, -85, -285), (297, 0.8, 210), "paper")
 else:
     if batch:
@@ -383,7 +391,12 @@ scene.camera = cam = bpy.context.object
 cam.data.clip_end = 5000
 cam.data.lens = 62
 for name, focus, offset in (
-    [("basket", (0, 10, -12), (670, -1360, 275))]
+    [
+        ("fabric", (0, 10, -12), (670, -1360, 275)),
+        ("fabric-detail", (65, -138, -225), (392, -543, 167)),
+    ]
+    if fabric
+    else [("basket", (0, 10, -12), (670, -1360, 275))]
     if pocket
     else [("batch", (0, -10, 128), (730, -1435, 738))]
     if batch
@@ -396,6 +409,10 @@ for name, focus, offset in (
         ]
     )
 ):
+    if name == "fabric-detail":
+        scene.render.resolution_x = 1250
+        scene.render.resolution_y = 930
+        cam.data.lens = 55
     cam.location = Vector(focus) + Vector(offset)
     cam.rotation_euler = (-Vector(offset)).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = str(root.parent / "docs" / f"{name}.png")

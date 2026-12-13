@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 790" width="1280" height="790" font-family="DejaVu Sans, sans-serif">
+<title>Pocket entry at X 140, current deck and longer trial</title>
+<rect width="1280" height="790" fill="#f3f6f5"/>
+<text x="42" y="48" text-anchor="start" font-size="31" font-weight="700" fill="#122f42">How a curled sheet meets the pocket rollers</text>
+<text x="42" y="85" text-anchor="start" font-size="20" font-weight="400" fill="#446375">Side sections at X = 140 mm    /    Travel to the right    /    Downward curl radius 250 mm    /    Long grain</text>
+<rect x="30" y="115" width="590" height="580" rx="18" fill="white"/>
+<text x="54" y="158" text-anchor="start" font-size="25" font-weight="700" fill="#b2461e">A    Current pocket</text>
+<text x="54" y="192" text-anchor="start" font-size="20" font-weight="400" fill="#446375">22 mm to roller centre</text>
+<clipPath id="c30"><rect x="30" y="215" width="590" height="435"/></clipPath><g clip-path="url(#c30)">
+<circle cx="254" cy="334.80000000000007" r="70" fill="#dce8ea" stroke="#446375" stroke-width="2"/>
+<circle cx="254" cy="334.80000000000007" r="28" fill="#446375"/>
+<text x="254" y="379.80000000000007" text-anchor="middle" font-size="16" font-weight="700" fill="#122f42">Guide</text>
+<circle cx="464" cy="525.2" r="112" fill="#dce8ea" stroke="#446375" stroke-width="2"/>
+<circle cx="464" cy="525.2" r="28" fill="#446375"/>
+<text x="464" y="597.2" text-anchor="middle" font-size="16" font-weight="700" fill="#122f42">Idler</text>
+<circle cx="464" cy="229.79999999999995" r="112" fill="#dce8ea" stroke="#446375" stroke-width="2"/>
+<circle cx="464" cy="229.79999999999995" r="56" fill="#446375"/>
+<text x="464" y="300.79999999999995" text-anchor="middle" font-size="16" font-weight="700" fill="#122f42">Drive up</text>
+</g>
+<rect x="51.0" y="416" width="105.0" height="28" fill="#122f42"/>
+<text x="100" y="436" text-anchor="middle" font-size="16" font-weight="700" fill="white">Deck</text>
+<polyline points="51.00,415.30 156.00,415.30 158.58,415.30 161.16,415.30 163.74,415.31 166.32,415.32 168.90,415.32 171.48,415.33 174.06,415.35 176.64,415.36 179.22,415.38 181.80,415.40 184.38,415.42 186.96,415.44 189.54,415.46 192.12,415.49 194.70,415.51 197.28,415.54 199.86,415.58 202.44,415.61 205.02,415.64 207.60,415.68 210.18,415.72 212.76,415.76 215.34,415.81 217.92,415.85 220.50,415.90 223.08,415.95 225.66,416.00 228.24,416.05 230.82,416.11 233.40,416.16 235.98,416.22 238.56,416.28 241.14,416.35 243.72,416.41 246.30,416.48 248.88,416.55 251.46,416.62 254.04,416.69 256.62,416.77 259.20,416.85 261.78,416.93 264.36,417.01 266.94,417.09 269.52,417.18 272.10,417.27 274.68,417.36 277.26,417.45 279.84,417.54 282.42,417.64 285.01,417.74 287.59,417.84 290.17,417.94 292.75,418.05 295.33,418.16 297.91,418.27 300.49,418.38 303.07,418.49 305.65,418.61 308.23,418.73 310.81,418.85 313.39,418.97 315.97,419.10 318.55,419.23 321.13,419.36 323.71,419.49 326.29,419.63 328.87,419.76 331.45,419.90 334.03,420.05 336.61,420.19 339.19,420.34 341.77,420.49 344.35,420.64 346.93,420.80 349.51,420.96 352.09,421.12 354.67,421.28 357.25,421.44 359.83,421.61 362.41,421.78 364.99,421.96 367.57,422.13 370.15,422.31 372.73,422.49 375.31,422.68 377.89,422.86 380.47,423.05 383.05,423.24 385.63,423.44 388.21,423.64 390.79,423.84 393.37,424.04 395.95,424.25 398.53,424.46 401.11,424.67 403.69,424.88 406.27,425.10 408.85,425.32 411.43,425.55" fill="none" stroke="#b2461e" stroke-width="4"/>
+<circle cx="411.43000000000006" cy="425.5487972821702" r="6" fill="#b2461e"/>
+<path d="M408.43000000000006,430.5487972821702 L312,503" stroke="#b2461e" stroke-width="2" stroke-dasharray="none"/>
+<text x="55" y="530" text-anchor="start" font-size="37" font-weight="700" fill="#b2461e">32.3°</text>
+<text x="55" y="561" text-anchor="start" font-size="18" font-weight="400" fill="#446375">First contact angle</text>
+<text x="55" y="607" text-anchor="start" font-size="26" font-weight="700" fill="#122f42">-0.91 mm</text>
+<text x="55" y="636" text-anchor="start" font-size="17" font-weight="400" fill="#446375">Loose tail at deck on return</text>
+<text x="55" y="673" text-anchor="start" font-size="18" font-weight="700" fill="#b2461e">Below the deck lip</text>
+<rect x="660" y="115" width="590" height="580" rx="18" fill="white"/>
+<text x="684" y="158" text-anchor="start" font-size="25" font-weight="700" fill="#04756b">B    Longer deck trial</text>
+<text x="684" y="192" text-anchor="start" font-size="20" font-weight="400" fill="#446375">7 mm to roller centre</text>
+<clipPath id="c660"><rect x="660" y="215" width="590" height="435"/></clipPath><g clip-path="url(#c660)">
+<circle cx="884" cy="334.80000000000007" r="70" fill="#dce8ea" stroke="#446375" stroke-width="2"/>
+<circle cx="884" cy="334.80000000000007" r="28" fill="#446375"/>
+<text x="884" y="379.80000000000007" text-anchor="middle" font-size="16" font-weight="700" fill="#122f42">Guide</text>
+<circle cx="1094" cy="525.2" r="112" fill="#dce8ea" stroke="#446375" stroke-width="2"/>
+<circle cx="1094" cy="525.2" r="28" fill="#446375"/>
+<text x="1094" y="597.2" text-anchor="middle" font-size="16" font-weight="700" fill="#122f42">Idler</text>
+<circle cx="1094" cy="229.79999999999995" r="112" fill="#dce8ea" stroke="#446375" stroke-width="2"/>
+<circle cx="1094" cy="229.79999999999995" r="56" fill="#446375"/>
+<text x="1094" y="300.79999999999995" text-anchor="middle" font-size="16" font-weight="700" fill="#122f42">Drive up</text>
+</g>
+<rect x="681.0" y="416" width="315.0" height="28" fill="#122f42"/>
+<rect x="786" y="416" width="210" height="28" fill="#04756b"/>
+<text x="891.0" y="436" text-anchor="middle" font-size="16" font-weight="700" fill="white">+15 mm</text>
+<text x="730" y="436" text-anchor="middle" font-size="16" font-weight="700" fill="white">Deck</text>
+<polyline points="681.00,415.30 996.00,415.30 996.71,415.30 997.42,415.30 998.12,415.30 998.83,415.30 999.54,415.30 1000.25,415.30 1000.96,415.30 1001.67,415.30 1002.37,415.31 1003.08,415.31 1003.79,415.31 1004.50,415.31 1005.21,415.31 1005.92,415.31 1006.62,415.32 1007.33,415.32 1008.04,415.32 1008.75,415.32 1009.46,415.33 1010.16,415.33 1010.87,415.33 1011.58,415.33 1012.29,415.34 1013.00,415.34 1013.71,415.34 1014.41,415.35 1015.12,415.35 1015.83,415.36 1016.54,415.36 1017.25,415.36 1017.96,415.37 1018.66,415.37 1019.37,415.38 1020.08,415.38 1020.79,415.39 1021.50,415.39 1022.20,415.40 1022.91,415.40 1023.62,415.41 1024.33,415.41 1025.04,415.42 1025.75,415.43 1026.45,415.43 1027.16,415.44 1027.87,415.45 1028.58,415.45 1029.29,415.46 1029.99,415.47 1030.70,415.47 1031.41,415.48 1032.12,415.49 1032.83,415.49 1033.54,415.50 1034.24,415.51 1034.95,415.52 1035.66,415.53 1036.37,415.53 1037.08,415.54 1037.79,415.55 1038.49,415.56 1039.20,415.57 1039.91,415.58 1040.62,415.59 1041.33,415.59 1042.03,415.60 1042.74,415.61 1043.45,415.62 1044.16,415.63 1044.87,415.64 1045.58,415.65 1046.28,415.66 1046.99,415.67 1047.70,415.68 1048.41,415.69 1049.12,415.70 1049.83,415.72 1050.53,415.73 1051.24,415.74 1051.95,415.75 1052.66,415.76 1053.37,415.77 1054.07,415.78 1054.78,415.80 1055.49,415.81 1056.20,415.82 1056.91,415.83 1057.62,415.85 1058.32,415.86 1059.03,415.87 1059.74,415.88 1060.45,415.90 1061.16,415.91 1061.87,415.92 1062.57,415.94 1063.28,415.95 1063.99,415.97 1064.70,415.98 1065.41,415.99 1066.11,416.01" fill="none" stroke="#04756b" stroke-width="4"/>
+<circle cx="1066.1145454545454" cy="416.00756224365034" r="6" fill="#04756b"/>
+<path d="M1063.1145454545454,421.00756224365034 L942,503" stroke="#04756b" stroke-width="2" stroke-dasharray="none"/>
+<text x="685" y="530" text-anchor="start" font-size="37" font-weight="700" fill="#04756b">15.5°</text>
+<text x="685" y="561" text-anchor="start" font-size="18" font-weight="400" fill="#446375">First contact angle</text>
+<text x="685" y="607" text-anchor="start" font-size="26" font-weight="700" fill="#122f42">+0.10 mm</text>
+<text x="685" y="636" text-anchor="start" font-size="17" font-weight="400" fill="#446375">Loose tail at deck on return</text>
+<text x="685" y="673" text-anchor="start" font-size="18" font-weight="700" fill="#04756b">Nominal clearance</text>
+<text x="42" y="736" text-anchor="start" font-size="19" font-weight="400" fill="#122f42">Coloured trace shows the advancing tip. A negative return margin predicts a strike during a loose re-feed.</text>
+<text x="42" y="768" text-anchor="start" font-size="18" font-weight="400" fill="#446375">The sheet stays captured during ordinary reversals. Neither case proves capture of a folded corner.</text>
+</svg>

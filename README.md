@@ -2,7 +2,9 @@
 
 A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet while the pen travels across it. The removable top feeder and catch tray target batches of ten landscape sheets using one pen.
 
-![OpenPlotter with the proposed top feeder, long pen and catch tray](docs/batch.png)
+[![OpenPlotter with top feed and the preferred sewn receiver](docs/fabric.png)](docs/fabric.md)
+
+[Fabric receiver](docs/fabric.md) · [A4 sewing pattern](docs/fabric-a4.pdf) · [Flat tray alternative](docs/tray.md)
 
 **Prototype status** — This is a Blender render of the CAD assembly. The hardware has not been built or tested. The SVG workflow runs offline. The single-sheet sender requires a commissioned controller. Batch handling is simulated. Start with the [single-wheel hand jig](docs/jig.md) and [paper drive test](docs/bench.md) before buying the rest of the machine.
 
@@ -30,7 +32,7 @@ See the [plotter community research](docs/community.md), [pen selection and fit]
 
 [Motor and roller selection](docs/drivetrain.md) · [Tracking and tolerances](docs/mechanics.md) · [Removable controller](docs/electrics.md) · [Common pinch release](docs/release.md) · [Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Feed drives and tyres](docs/auxiliary.md) · [Roller lift](docs/relay-lift.md) · [Shaft feedback](docs/feedback.md) · [Assisted mechanism](docs/assisted.md) · [Record a bench trial](docs/measurements.md) · [Transport control](docs/transport-control.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
 
-The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access and **247 mm of supported projection in front** for the detachable tray. Check a cardboard mock-up before installing the shelf.
+The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access. The fabric receiver needs **400 mm clear below and 170 mm in front**, plus space for a moving sheet. The flat alternative needs **247 mm of supported projection**. Check a cardboard mock-up before installing the shelf.
 
 The illustrated rail and glazing bring the core estimate to **£232**, or **£262 with a hand-operated tray**. A fully automated version with those parts is estimated at **£435**. The £195 target mix (£398 automated) would need a cheaper guide and cover. Prices exclude shipping, filament and tools. Run `python3 docs/costs.py` for a breakdown. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
 

@@ -18,6 +18,8 @@ One preferred motor and driver total **£13.51** and two sets **£27.02** before
 
 ## Motor drawings and loads
 
+![Common shaft and the free upper wheel over a driven lower wheel](hardware/grit.jpg)
+
 Both are 1.8° two-phase bipolar motors with four M3 holes on a 31 ±0.1 mm square, minimum tapped depth 4.5 mm, a Ø22 × 2 pilot and a 42.3 mm maximum square face. The shafts are Ø5 mm with a 15 ±0.25 mm flat measured back from the end. The flat leaves 4.5 ±0.1 mm thickness. Check the actual screw engagement and avoid bottoming. The X shelf is 3 mm thick and the Y mounting web 5 mm.
 
 | Manufacturer drawing | Body, mm | Shaft from face, mm | A/phase | Ω/phase at 25 °C | mH/phase at 1 kHz | Holding N·m |

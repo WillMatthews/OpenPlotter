@@ -1,5 +1,7 @@
 # Lift the transfer rollers together
 
+![Transfer tower and separated spring, bearing, cam and cover](hardware/relay.jpg)
+
 Turn the scalloped dial on the left wall through **127° clockwise when viewed from the left**. Two eccentrics raise the transfer shaft, both bearings, the slotted cradle and its motor. Reverse to feed. Springs set the pressure independently at either end. The motor moves with the right bearing block, keeping the D-shaped drive insert free of lifting duty.
 
 [Assembly STEP](../cad/out/relay_lift/relay_lift.step) · [Print files](../cad/out/relay_lift/) · [Generator](../cad/relay_lift.py) · [Calculations](../cad/out/relay_lift/screen.json)
