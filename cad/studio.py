@@ -9,7 +9,8 @@ import bpy
 concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
-hand = concept == "hand"
+wiring = concept == "wiring"
+hand = concept == "hand" or wiring
 if hand:
     concept = ""
 square = concept == "square"
@@ -425,7 +426,7 @@ cam.data.lens = 62
 for name, focus, offset in (
     [
         ("rail350", (0, 37, 68), (371, -834, 425)),
-        ("return", (117, -14, 84), (125, -283, 190)),
+        ("return", (136, -23, 60), (121, -305, 147)),
     ]
     if hand
     else [
@@ -451,6 +452,8 @@ for name, focus, offset in (
         ]
     )
 ):
+    if wiring and name != "return":
+        continue
     if name == "fabric-detail":
         scene.render.resolution_x = 1250
         scene.render.resolution_y = 930
@@ -464,6 +467,11 @@ for name, focus, offset in (
             bpy.data.objects["frontR"].hide_render = True
             bpy.data.objects["lipR"].hide_render = True
             bpy.data.objects["frontL"].hide_render = True
+            for obj in bpy.data.objects:
+                if obj.type in ("FONT", "CURVE") or obj.name.startswith(
+                    ("turnR", "pinR")
+                ):
+                    obj.hide_render = True
     if square:
         scene.render.filepath = str(root / "square" / f"{name}.png")
         if name == "section":

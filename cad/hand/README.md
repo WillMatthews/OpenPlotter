@@ -1,5 +1,7 @@
 # Hand feed · 350 mm beam
 
+[Download the 17-page A4 build book](assembly.pdf) · Six illustrated sheets, two base templates, eight print maps and a parts checklist. Verify both scale bars on the timber page before marking.
+
 [Buying checklist and partial costs](../../docs/hand-order/) · [Power and lead options](../../docs/hand-order/power.md)
 
 [Installed STEP and timber parts](rail350.zip) · [44 prints on eight beds](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/rail350.zip) · [Bed maps](../printset/rail350.pdf) · [Print manifest](../printset/rail350.csv) · [Full-size base templates](../manual/base.pdf)
@@ -30,6 +32,8 @@ Isolate power including USB. Remove the sheet and keys. Support the unit, releas
 
 ## Fit the short return
 
+![The right-hand servo power return with the front, trim and buttons hidden](return.png)
+
 The fixed guide and lower clamp now print into the sill. Use the [moving mast, rack, tab, both caps and strap instructions](../pen_wire/#check-before-printing) through the lower clamp. Both legs of the flexible loop leave to the left. The two 11 mm lands are outside the 233.69 mm rolling length. Keep the wires free to slide on their backing. Set the stock plug and pigtail on the moving upright, clear of the window.
 
 1. From the lower clamp route the gathered wires **right** at Y−29 Z102. Use soft flat lacing through the two slots at X70 and 145. The channel floor drops to Z99.85 for a 3.8 mm bundle. A first flat-strip channel fouled the round bundle. Check the revised 0.25 mm floor allowance and smooth the entrances.
@@ -42,7 +46,7 @@ The fixed guide and lower clamp now print into the sill. Use the [moving mast, r
 
 The assembly passed solid intersection checks at centre with both keys loaded and in one drawing pose. STEP readback counted 192 valid solids. All 44 print volumes matched the corresponding installed geometry within 0.042%. The [audit](audit.py) checks both vertical key pulls, face and sled sweeps, and 186 translation intervals on the lead, seat and adjacent structures. It uses a rigid return, checks selected tool positions and leaves the compliant bend to the [separate model](../pen_wire/). The numbers exclude build tolerances. The paper and regulator are envelopes. The switch trip, warm voltage, retention, paper tracking and actual drawing quality remain unmeasured.
 
-Run from the repository root in the [CAD and simulation environment](../../docs/simulation.md). The mesh cache is local.
+Run from the repository root in the [CAD and simulation environment](../../docs/simulation.md). The mesh cache is local. The last command needs ReportLab and Poppler’s `pdfunite`.
 
 ```sh
 export PYTHONPATH=cad
@@ -51,4 +55,5 @@ python -m hand.audit
 python cad/printset/changes.py rail350
 python cad/printset/slice.py --rail350
 blender -b --factory-startup --python-exit-code 1 --python cad/studio.py -- hand
+python cad/hand/book.py
 ```
