@@ -1,5 +1,7 @@
 # Electronics in the shelf plotter
 
+[Inspect the 19 boards and 277 placements in the offline 3D viewer](../../cad/explorer/)
+
 [Download the complete STEP assembly](installed.step.zip) · [Open the service drawing](layout.svg) · [Mounting hardware and drilling guide](../transport/fit.md)
 
 [Connector and wire schedule](../loom/) · [Encoder loom overlay and alternate rear panel](../routes/) · [USB service lead](#optional-side-exit-for-pico-usb)

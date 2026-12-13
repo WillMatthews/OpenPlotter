@@ -1,0 +1,314 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Rail 350 · OpenPlotter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153540;background:#f5f4ef;font:15px/1.45 system-ui,sans-serif}
+header,nav,.row,.foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding:18px 3%;background:#16343e;color:white}
+header strong{font-size:20px;letter-spacing:-.8px}header i{height:22px;width:7px;transform:skew(-24deg);background:#eb733b;box-shadow:10px 0 #efece3;margin:0 17px 0 5px}
+header span{margin-left:auto;font:12px monospace;letter-spacing:1px}
+nav{padding:13px 3%;background:white;border-bottom:1px solid #daddd7}
+button,select,input{font:inherit;accent-color:#08766f;max-width:100%;cursor:pointer}
+button,select{border:1px solid #cbd6d1;background:#fff;padding:7px 13px;color:inherit;border-radius:6px;font-size:14px}
+button:hover{border-color:#117269}button[aria-pressed=true]{background:#126961;color:white;border-color:#126961}
+nav button{font-weight:600}nav button:last-child{margin-left:auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;min-height:calc(100vh - 132px)}
+section{min-width:0;display:flex;flex-direction:column}
+.viewport{position:relative;min-height:480px;flex:1;background:radial-gradient(ellipse at 53% 42%,#fffef9,#e4e4dd)}
+canvas{display:block;position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#loading{position:absolute;inset:45% 12% auto;text-align:center;color:#ad471e}
+.tag,.hint{position:absolute;left:23px;top:20px;pointer-events:none}
+.hint{top:auto;bottom:16px;font-size:12px;color:#516565}
+.tag b{font:600 12px monospace;letter-spacing:1px;display:block;color:#116a65}
+h1{font-size:23px;margin:3px 0;letter-spacing:-.6px}
+aside{background:white;padding:20px;border-left:1px solid #daddd7}
+h2{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:#206b64;margin:0 0 9px}
+#part{width:100%}#facts{min-height:82px;font-size:13px;margin:9px 0 6px;overflow-wrap:anywhere}
+#facts strong{color:#a44317}
+hr{margin:17px 0;border:none;border-top:1px solid #dce1dd}
+#layers{display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:13px}
+#layers label{cursor:pointer;display:flex;gap:4px;align-items:center}
+#layers label:last-child{grid-column:1/-1}
+.slide{width:100%;margin:5px 0 12px}output{margin-left:auto;font:13px monospace}
+.foot{background:#fff;border-top:1px solid #daddd7;padding:14px 22px}
+#note{font-size:14px;flex:1;min-width:220px}
+.tools{display:flex;gap:5px;flex-wrap:wrap}
+#count{margin-left:auto;font:12px monospace;color:#4d6563}
+small{font-size:12px;color:#576964}
+@media(max-width:850px){main{display:block}.viewport{height:55vh;min-height:350px}aside{border:0}nav{gap:5px}nav button{padding:7px 9px}header span{font-size:10px}#facts{min-height:0}.hint{left:12px}.tag{left:12px;top:10px}.foot{padding:12px}.tools{width:100%}}
+</style>
+<header><i></i><strong>OpenPlotter</strong> Rail 350 <span>3D / PROTOTYPE</span></header>
+<nav aria-label="Machine state"><button data-mode=0>Load</button><button data-mode=1>Grip</button><button data-mode=2>Plot</button><button data-mode=3>Service</button><button id=reset>Reset view</button></nav>
+<main><section>
+<div class=viewport>
+<canvas aria-label="Rail 350 model. Use arrow keys to orbit and plus or minus to zoom." tabindex=0></canvas>
+<div id=loading>Preparing geometry…</div>
+<div class=tag><b id=stage></b><h1 id=title></h1></div>
+<div class=hint>Drag to turn · Shift-drag to pan · Scroll to zoom · Tap a part</div>
+</div>
+<div class=foot><div id=note></div>
+<div class=tools><button id=front>Front</button><button id=topview>Top</button><button id=minus aria-label="Zoom out">−</button><button id=plus aria-label="Zoom in">+</button></div>
+</div></section>
+<aside>
+<div id=boards hidden><h2>Board finder</h2><select style="width:100%;margin-bottom:16px" id=board aria-label="Board location"></select></div>
+<div class=row><h2>Part finder</h2><span id=count></span></div>
+<select id=part aria-label="Select part"><option value="">Pick a part</option></select>
+<div id=facts aria-live=polite></div>
+<div class=row><button id=solo>Isolate</button><button id=all>Show all</button></div>
+<hr><h2>Show assemblies</h2><div id=layers></div>
+<hr>
+<div id=service hidden><div class=row><label for=travel>Service step</label><output id=step></output></div>
+<input class=slide id=travel type=range min=0 max=3 step=1 value=0></div>
+<div class=row><label for=explode>Separate groups</label><output id=pct></output></div>
+<input class=slide id=explode type=range min=0 max=100 value=0>
+<div class=row><label for=section>Cut from right</label><output id=cut></output></div>
+<input class=slide id=section type=range min=-305 max=305 value=305>
+<small>Model coordinates in mm. Separated views illustrate assembly. Check real fits on the bench.</small>
+</aside></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const pocket="__MACHINE__"==="pocket";
+const poses=__INDEX__, encoded="__CAD__";
+const view=document.querySelector("canvas"), gl=view.getContext("webgl2",{antialias:true,alpha:true});
+let mode=0, yaw=-.48, pitch=.45, zoom=1, pan=[0,0], picked="", solo=false;
+const visible=new Set(), meshes=[], groups=[...new Set(poses[0].map(p=>p.group))].sort();
+const states=[
+ ["Seat the sheet","Raise the lever. The fork seats one sheet against both orange keys. The pen is up. Check both wheels stay open."],
+ ["Close the wheels","Both cams are down. The fork is out. Remove both keys and verify alignment before enabling motion."],
+ ["Follow the pen","The pen is down at X −46 mm. The sheet has travelled 127 mm from the loading position. Hide the shell to see the cable return."],
+ ["Remove the controller","Park with the pen up. Remove paper and keys. Isolate all power including USB. Support the unit on a low bench."]];
+const serviceNotes=[states[3][1],"Support the face. Remove three E screws from below. Draw the face and timber forward together by 40 mm.","Lift the freed assembly clear. Disconnect and secure leads. Remove the four D screws under the sled.","Withdraw the sled 160 mm. Check clearance above and below. The wiring and plug movements need a physical trial."];
+const hints={"Loading":"H08 · Remove both keys and the fork before motion.","Glazing":"H07 · Check end capture and thermal expansion.","Release":"H09 · Test both stops and check the nut fit.","Shell":"H06 · Keep the slot clear and face removable.","Power & control":"H05 · Measure minimum voltage at the servo.","Pen & cable":"H04 · Check free movement and cable curvature.","Chassis":"H02 · Verify template scale and timber thickness.","X travel":"H03 · Verify home overrun and belt alignment.","Grit drive":"H03 · Compare loaded advance at both edges."};
+let program, loc={}, frame=0;
+function current(){return poses[pocket?0:mode]}
+const treatments=[["See the whole machine","Assisted top feed, grit drive and fabric receiver. The model shows a single drawing pose. Select a board to inspect its parts."],["Under the deck","The enclosure and upper mechanisms are hidden. Check the three boards against the mounting drawing. The controls board sits behind the fascia."],["Follow the sheet","The magazine and exit sit above the receiver. Orange PCBs sense drive rotation. The optical boards monitor the paper."],["Locate the electronics","The 19 boards remain at their installed coordinates. Pick a board in the list for a closer look. Wiring is omitted."]];
+function boardFocus(){
+ const key=$("board").value;
+ if(!key){setMode(mode);return}
+ reset();$("board").value=key;
+ for(const box of $("layers").querySelectorAll("input"))box.disabled=true;
+ const p=current().find(o=>o.board===key&&o.ref==="pcb");
+ $("title").textContent=key.replaceAll("_"," ");
+ $("note").textContent="Installed orientation. Choose a component to identify its assembly code. Isolate shows one part. Show all restores the overview.";
+ select(p.name);filters();
+}
+function shader(type,src){
+ const obj=gl.createShader(type);gl.shaderSource(obj,src);gl.compileShader(obj);
+ if(!gl.getShaderParameter(obj,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(obj));return obj;
+}
+function setup(){
+ program=gl.createProgram();
+ gl.attachShader(program,shader(gl.VERTEX_SHADER,`#version 300 es
+ layout(location=0) in vec3 point;
+ uniform vec3 rightAxis,upAxis,eye,centre,offset;
+ uniform vec2 scale,pan;
+ out vec3 objectPos;
+ void main(){
+ objectPos=point*${pocket?"0.02":"0.01"};
+ vec3 p=objectPos+offset-centre;
+ gl_Position=vec4(vec2(dot(p,rightAxis),dot(p,upAxis))*scale+pan,-dot(p,eye)/1600.,1.);
+ }`));
+ gl.attachShader(program,shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 objectPos;
+ uniform vec4 colour;
+ uniform vec3 eye;
+ uniform float cut;
+ uniform bool picking;
+ out vec4 pixel;
+ void main(){
+ if(objectPos.x>cut)discard;
+ if(picking){pixel=colour;return;}
+ vec3 n=normalize(cross(dFdx(objectPos),dFdy(objectPos)));
+ float diffuse=max(0.,dot(n,normalize(vec3(-.48,-.47,.83))));
+ float shine=pow(max(0.,dot(n,normalize(eye+vec3(-.5,-.4,.8)))),30.);
+ float edge=pow(1.-abs(dot(n,eye)),3.);
+ pixel=vec4(colour.rgb*(.67+.36*diffuse+.12*n.z)+.105*shine+.048*edge,colour.a);
+ }`));
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ for(const k of ["rightAxis","upAxis","eye","centre","offset","scale","pan","colour","cut","picking"])loc[k]=gl.getUniformLocation(program,k);
+ gl.enable(gl.DEPTH_TEST);gl.disable(gl.DITHER);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+}
+function geometry(data){
+ const dv=new DataView(data);let at=0;
+ while(at<data.byteLength){
+  const vertices=dv.getUint32(at,true), count=dv.getUint32(at+4,true);at+=8;
+  const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Int16Array(data,at,vertices*3),gl.STATIC_DRAW);at+=vertices*6;
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.SHORT,false,0,0);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(data,at,count),gl.STATIC_DRAW);at+=2*count;
+  meshes.push({vao,count});
+ }
+}
+function shift(obj){
+ const n=obj.name,step=+$("travel").value;
+ if(pocket){
+  if($("board").value&&obj.board!==$("board").value)return null;
+  const f=+$("explode").value/100;
+  const separation={"Chassis":[0,0,-80],"Shell":[0,0,200],"Feeder":[0,110,125],"Transfer":[0,-100,30],"Grit drive":[0,-48,0],"Carriage":[0,-40,120],"X travel":[0,40,80],"Paper":[0,-130,10],"Receiver":[0,-130,-100]};
+  return (separation[obj.group]||[0,0,0]).map(x=>x*f);
+ }
+ if(mode===3){
+  if(n.startsWith("riser_screw")&&step>0||n.startsWith("base_screw")&&step>1)return null;
+  if(["frontL","frontR","riser_-30"].includes(n))return step>1?null:[0,-40*step,0];
+  if(step===3&&/^(sled|dlc32|board_screw|dc_socket|usb_socket|tf_socket)/.test(n))return [0,-160,0];
+ }
+ const f=+$("explode").value/100;
+ const side=Math.sign(obj.bounds[0]+obj.bounds[3]);
+ const offsets={
+ "Shell":n.startsWith("roof")?[side*20,50,140]:n.startsWith("back")?[0,145,0]:n.startsWith("side")?[side*135,0,0]:[0,-155,0],
+ "Glazing":/^(socket|visor)/.test(n)?[0,-108,95]:[0,0,110],
+ "Loading":n==="pusher"?[0,-185,0]:n==="sheet"?[0,0,46]:[0,0,205],
+ "Power & control":[0,-102,-60],"Grit drive":[0,0,0],"Release":[0,-72,0],
+ "Pen & cable":[0,-35,105],"X travel":[0,70,64],"Chassis":n==="deck"?[0,68,27]:[0,0,-112]};
+ return offsets[obj.group].map(x=>x*f);
+}
+function draw(hit=false){
+ if(!meshes.length)return;
+ const w=view.width,h=view.height,aspect=w/h;
+ gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch);
+ gl.uniform3f(loc.rightAxis,c,s,0);gl.uniform3f(loc.eye,s*a,-c*a,b);gl.uniform3f(loc.upAxis,-s*b,c*b,a);
+ const extent=mode===3?1.16:1+ +$("explode").value/145;
+ let mid=[0,mode===3?14:60,76],span=Math.max(558,395*aspect)*extent;
+ if(pocket){
+  mid=[0,38,10];span=Math.max(725,1000*aspect)*extent;
+  if(mode===1){mid=[22,46,38];span=Math.max(490,346*aspect)*extent}
+  if(mode===3){mid=[0,44,70];span=Math.max(655,765*aspect)*extent}
+  if($("board").value){
+   const list=current().filter(o=>o.board===$("board").value);
+   const lo=[0,1,2].map(i=>Math.min(...list.map(o=>o.bounds[i]))),hi=[0,1,2].map(i=>Math.max(...list.map(o=>o.bounds[i+3])));
+   mid=lo.map((v,i)=>(v+hi[i])/2);span=1.22*Math.hypot(...lo.map((v,i)=>hi[i]-v))*Math.max(1,aspect);
+  }
+ }
+ if(solo){
+  const p=current().find(p=>p.name===picked),q=p&&shift(p);
+  if(q){const d=p.bounds;mid=q.map((x,i)=>x+(d[i]+d[i+3])/2);span=Math.max(3,Math.hypot(...q.map((_,i)=>d[i+3]-d[i])))*1.28*Math.max(1,aspect);}
+ }
+ gl.uniform3fv(loc.centre,mid);gl.uniform2f(loc.scale,2*zoom/span,2*zoom*aspect/span);
+ gl.uniform2fv(loc.pan,pan);gl.uniform1f(loc.cut,+$("section").value);gl.uniform1i(loc.picking,hit?1:0);
+ let count=0;
+ for(const glass of [false,true]){
+  if(glass&&!hit)gl.enable(gl.BLEND);
+  current().forEach((p,i)=>{
+   if(!visible.has(p.group)||solo&&p.name!==picked||glass!==["window","visor"].includes(p.name))return;
+   const v=shift(p);if(!v||p.bounds[0]>+$("section").value)return;
+   const mesh=meshes[p.mesh];gl.bindVertexArray(mesh.vao);gl.uniform3fv(loc.offset,v);
+   const selected=p.name===picked;
+   const rgb=selected?[1,.36,.055]:p.color.match(/../g).map(x=>parseInt(x,16)/255);
+   if(hit)gl.uniform4f(loc.colour,((i+1)&255)/255,((i+1)>>8)/255,0,1);else gl.uniform4f(loc.colour,...rgb,glass&&!selected?.46:1);
+   gl.drawElements(gl.TRIANGLES,mesh.count,gl.UNSIGNED_SHORT,0);count++;
+  });
+ }
+ gl.disable(gl.BLEND);$("count").textContent=count+" shown";
+}
+function redraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}
+function home(){yaw=-.48;pitch=.45;zoom=1;pan=[0,0];redraw()}
+function select(name){
+ const p=current().find(o=>o.name===name);
+ if(!p){name="";solo=false}
+ picked=name;$("part").value=name;$("solo").disabled=!p;
+ $("solo").textContent=solo?"Return":"Isolate";
+ if(p){
+  visible.add(p.group);
+  const dims=p.bounds.slice(3).map((x,i)=>(x-p.bounds[i]).toFixed(1)).join(" × ");
+  const code=p.bed?"Printed shell · Bed "+p.bed[0]+" · Part "+p.bed[1]:p.component?p.component.join(" · "):p.kind||"CAD reference";
+  const label=document.createElement("strong");label.textContent=code;
+  const info=pocket?p.board?"Installed at "+p.board+" · "+p.ref:p.group:hints[p.group];
+  $("facts").replaceChildren(label,document.createElement("br"),dims+" mm · X Y Z",document.createElement("br"),info);
+ }else $("facts").textContent=pocket?"Pick a part to see its installed dimensions and LCSC code where available.":"Choose a part for its installed size, assembly page and print location where available.";
+ for(const box of $("layers").querySelectorAll("input"))box.checked=visible.has(box.value);
+ redraw();
+}
+function filters(){
+ $("cut").value=+$("section").value===305?"Off":"X "+$("section").value;
+ $("pct").value=$("explode").value+"%";
+ $("step").value=$("travel").value+" / 3";
+ if(!$("board").value)$("note").textContent=pocket?treatments[mode][1]:mode===3?serviceNotes[+$("travel").value]:states[mode][1];
+ const available=current().filter(p=>shift(p)).sort((a,b)=>a.name.localeCompare(b.name));
+ $("part").replaceChildren(new Option("Pick a part",""),...available.map(p=>new Option(p.name,p.name)));
+ if(!available.some(p=>p.name===picked))select("");
+ redraw();
+}
+function reset(){
+ $("board").value="";
+ for(const box of $("layers").querySelectorAll("input"))box.disabled=false;
+ if(pocket)$("title").textContent=treatments[mode][0];
+ groups.forEach(g=>visible.add(g));$("explode").value=0;$("section").value=305;$("travel").value=0;
+ select("");home();filters();
+}
+function setMode(i){
+ mode=i;$("service").hidden=pocket||i!==3;$("explode").disabled=!pocket&&i===3;
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.mode)===i));
+ $("stage").textContent="0"+(i+1)+" / RAIL 350";$("title").textContent=states[i][0];reset();
+ if(pocket){
+  $("stage").textContent="0"+(i+1)+" / ASSISTED";
+  const keep=[groups,["Controllers"],["Feeder","Transfer","Paper","Grit drive","Optics","Encoders","Receiver"],["Controllers","Optics","Encoders"]][i];
+  visible.clear();keep.forEach(g=>visible.add(g));select("");
+  if(i===1){yaw=0;pitch=1.38}
+ }
+}
+function pick(e){
+ const rect=view.getBoundingClientRect(),pixel=new Uint8Array(4);
+ draw(true);gl.readPixels(Math.floor((e.clientX-rect.left)*view.width/rect.width),view.height-1-Math.floor((e.clientY-rect.top)*view.height/rect.height),1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);
+ select(current()[pixel[0]+256*pixel[1]-1]?.name||"");
+}
+function scale(f){zoom=Math.max(.45,Math.min(10,zoom*f));redraw()}
+function orbit(x,y){yaw+=x;pitch=Math.max(-1.57,Math.min(1.57,pitch+y));redraw()}
+function bind(){
+ if(pocket){
+  document.title="Assisted pocket · OpenPlotter";
+  document.querySelector("header").childNodes[2].textContent=" Assisted pocket ";
+  $("boards").hidden=false;
+  $("board").add(new Option("All boards",""));
+  for(const key of [...new Set(current().map(o=>o.board).filter(Boolean))].sort()){
+   $("board").add(new Option(key.replaceAll("_"," "),key));
+  }
+  $("board").onchange=boardFocus;
+  document.querySelectorAll("[data-mode]").forEach(b=>b.textContent=["Whole","Base","Paper","PCBs"][+b.dataset.mode]);
+ }
+ groups.forEach(group=>{
+  const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.value=group;
+  box.onchange=()=>{if(box.checked)visible.add(group);else{visible.delete(group);if(current().find(p=>p.name===picked)?.group===group)select("")}redraw()};
+  label.append(box,group);$("layers").append(label);
+ });
+ document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setMode(+b.dataset.mode));
+ $("part").onchange=e=>{if(solo)home();select(e.target.value)};
+ $("solo").onclick=()=>{solo=!solo;home();select(picked)};
+ $("all").onclick=()=>setMode(pocket?0:mode);$("reset").onclick=()=>setMode(mode);
+ $("front").onclick=()=>{home();yaw=pitch=0};$("topview").onclick=()=>{home();yaw=0;pitch=Math.PI/2};
+ $("minus").onclick=()=>scale(.8);$("plus").onclick=()=>scale(1.25);
+ $("explode").oninput=$("section").oninput=$("travel").oninput=filters;
+ let drag;
+ view.onpointerdown=e=>{view.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,0]};
+ view.onpointermove=e=>{
+  if(!drag)return;
+  const x=e.clientX-drag[0],y=e.clientY-drag[1];drag=[e.clientX,e.clientY,drag[2]+Math.abs(x)+Math.abs(y)];
+  if(e.shiftKey){pan[0]+=2*x/view.clientWidth;pan[1]-=2*y/view.clientHeight;redraw()}else orbit(-x*.009,y*.009);
+ };
+ view.onpointerup=e=>{if(drag&&drag[2]<4)pick(e);drag=null};
+ view.onpointercancel=()=>drag=null;
+ view.onwheel=e=>{e.preventDefault();scale(Math.exp(-e.deltaY*.001))};
+ view.onkeydown=e=>{
+  const turns={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.15],ArrowDown:[0,-.15]};
+  if(turns[e.key]){e.preventDefault();orbit(...turns[e.key])}
+  else if(e.key==="+")scale(1.2);else if(e.key==="-")scale(1/1.2);
+ };
+ new ResizeObserver(()=>{
+  const r=Math.min(devicePixelRatio,2);view.width=Math.round(view.clientWidth*r);view.height=Math.round(view.clientHeight*r);redraw()
+ }).observe(view);
+}
+async function start(){
+ if(!gl)throw Error("WebGL 2 is unavailable. Enable graphics acceleration or open the assembly PDF.");
+ setup();
+ const bytes=Uint8Array.from(atob(encoded),x=>x.charCodeAt(0));
+ const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+ geometry(data);bind();setMode(0);$("loading").hidden=true;
+}
+start().catch(err=>{$("loading").textContent=err.message;console.error(err)});
+</script></html>

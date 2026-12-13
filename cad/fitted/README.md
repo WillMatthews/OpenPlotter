@@ -1,5 +1,7 @@
 # Rail 350 with lever and screen
 
+[Turn the machine in 3D, look up printed parts and rehearse controller removal](../explorer/)
+
 [![Assembled CAD with printed panels, left release handle and smoked screen](rail.png)](assembly.pdf)
 
 [Read the 11-page A4 assembly guide](assembly.pdf) · [Watch the loading sequence in diagrams](../hand_lever/) · [Prove the wheels first](../../docs/jig.md)

@@ -40,6 +40,7 @@ SOURCES = (
     "cad/panels",
     "cad/fitted",
     "cad/centre",
+    "cad/explorer",
     "sim",
 )
 
