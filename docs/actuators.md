@@ -1,5 +1,7 @@
 # Test the three controls on a low bench
 
+[140° cam trial for the pocket](../cad/exit_cam/) · [Cam setup and timing sheet](../cad/exit_cam/timing.pdf)
+
 ![Geared grip pinion and direct transfer servo on removable stands](hardware/actuators.jpg)
 
 [Assembly overlay](../cad/out/actuators/bench.step) · [Six printable parts](../cad/out/actuators/) · [A4 stand template](../cad/out/actuators/guide.svg) · [Force and travel model](../sim/servo_trial.py)

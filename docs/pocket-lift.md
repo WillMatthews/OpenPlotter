@@ -1,5 +1,7 @@
 # Powered exit for the hanging pocket
 
+[Compare the original eccentrics with the 140° exit cams](../cad/exit_cam/) before printing the two links and slides.
+
 ![Powered roller lowered onto its free idler](hardware/exit.jpg)
 
 [Receiver assembly](../cad/out/pocket_lift/pocket_lift.step) · [Four replacement prints](../cad/out/pocket_lift/) · [Load cases](../cad/out/pocket_lift/load.json) · [Generator](../cad/pocket_lift.py)

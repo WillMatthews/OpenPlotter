@@ -26,6 +26,7 @@ SOURCES = (
     "electronics",
     "firmware",
     "cad/exit_trial",
+    "cad/exit_cam",
     "cad/pick_trial",
     "cad/square",
     "cad/glazing",

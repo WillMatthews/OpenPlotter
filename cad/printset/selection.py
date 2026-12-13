@@ -94,10 +94,25 @@ def color(name):
     return "graphite"
 
 
-CHANGES = {"lean": 6, "socket": 1, "square": 4, "glazing": 8, "wire": 15}
+CHANGES = {"lean": 6, "socket": 1, "square": 4, "glazing": 8, "wire": 15, "cam": 7}
 
 
 def changes(kind):
+    if kind == "cam":
+        return {
+            **{
+                k: "../exit_cam/" + k
+                for k in (
+                    "exit_camR",
+                    "exit_slideL",
+                    "exit_slideR",
+                    "linkL",
+                    "linkR",
+                    "exit_knob",
+                )
+            },
+            "exit_camL": "../exit_cam/exit_camR",
+        }
     if kind == "wire":
         return {
             "seat": "pen_drive/seat",

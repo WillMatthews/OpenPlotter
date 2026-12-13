@@ -66,6 +66,12 @@ The cut-panel option saves over 50 hours for either machine. It saves cash only 
 python cad/printset/cost.py --kg 20 --watt 100 --rate 0.25 --quote 15
 ```
 
+## Optional pocket changes
+
+[140° exit cams](../exit_cam/) · [Download four beds](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/cam.zip) · [Bed map](cam.pdf)
+
+Replace both links on pocket beds 04 and 05, both cams and slides on bed 10 and the exit knob on bed 13. Keep the other parts on those beds. If using cut panels, match the same seven names in the [pocket cut manifest](pocket-cut.csv). Check the first cam before printing the large panels.
+
 ## Optional hand-feed changes
 
 These are small addition or replacement packs. Start with the matching hand pack. The archive contains the named beds and an inventory. [Slicing results](usage-changes.csv) use the same settings as above.

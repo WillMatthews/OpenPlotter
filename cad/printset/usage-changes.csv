@@ -1,6 +1,6 @@
 bed,parts,grams,seconds,edge_mm,support
 lean-01-graphite.3mf,6,20.37,6193,98.70,1
-socket-01-graphite.3mf,1,37.61,15172,55.70,1
+socket-01-graphite.3mf,1,37.61,15171,55.70,1
 square-01-shell.3mf,2,105.44,36460,26.30,0
 square-02-orange.3mf,2,18.30,6882,88.00,0
 glazing-01-shell.3mf,2,32.31,10893,55.20,0
@@ -8,3 +8,7 @@ glazing-02-graphite.3mf,6,3.06,1278,106.21,0
 wire-01-shell.3mf,1,16.12,5505,55.20,0
 wire-02-graphite.3mf,13,25.75,10660,48.75,1
 wire-03-tall.3mf,1,15.50,6611,92.68,1
+cam-01-shell.3mf,1,37.90,12842,25.20,1
+cam-02-shell.3mf,1,37.87,12933,25.20,1
+cam-03-graphite.3mf,4,14.60,5369,92.70,1
+cam-04-orange.3mf,1,2.90,1316,116.65,1
