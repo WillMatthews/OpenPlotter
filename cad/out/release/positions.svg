@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="495" viewBox="0 0 720 330"><rect width="720" height="330" fill="#faf8f2"/><g font-family="sans-serif" fill="#1d3544"><text x="25" y="30" font-size="20" font-weight="bold">OpenPlotter  /  pinch release</text><text x="25" y="51" font-size="12">Right side, front to the left. Cam on the outside of each arm. Covers and spacers hidden.</text><g transform="translate(180 371) scale(3.9 -3.9)">
+<path d="M-37 54.30H35" stroke="#299a91" stroke-width=".55"/>
+<circle r="8.3" cy="46" fill="#b8925d"/>
+<circle r="4" cy="46" fill="#677880"/>
+<path d="M-25.000 62.400 L-25 27" stroke="#1d3544" stroke-width="2" stroke-dasharray=".65 1.1"/>
+<path d="M-25.000 62.400 L-25 27" stroke="#1d3544" stroke-width=".4"/>
+<rect x="-30" y="22" width="10" height="8" rx="2" fill="#526779"/>
+<g transform="rotate(-0.000 27 62.4)">
+<circle cy="62.4" r="8" fill="#172f3e"/>
+<rect x="-34" y="55.4" width="68" height="14" rx="4" fill="#658e97" fill-opacity=".83"/>
+<circle cy="62.4" cx="27" r="2.5" fill="#e7e7d9"/>
+<circle cy="62.4" r="3.5" fill="#e7e7d9"/>
+<circle cy="62.4" cx="-25" r="2.75" fill="#203745"/>
+</g>
+<path d="M-15.5 40.5 L-30.227 55.750" stroke="#d0643e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="-15.5" cy="40.5" r="8" fill="#d0643e"/>
+<circle cx="-15.5" cy="40.5" r="5" fill="#ede3ce"/>
+<circle cx="-15.5" cy="40.5" r="3" fill="#1d3544"/>
+</g>
+<text text-anchor="middle" x="180" y="311" font-size="14">GRIP   /   0° handle   /   0.00 mm lift</text><g transform="translate(535 371) scale(3.9 -3.9)">
+<path d="M-37 54.30H35" stroke="#299a91" stroke-width=".55"/>
+<circle r="8.3" cy="46" fill="#b8925d"/>
+<circle r="4" cy="46" fill="#677880"/>
+<path d="M-24.851 66.337 L-25 27" stroke="#1d3544" stroke-width="2" stroke-dasharray=".65 1.1"/>
+<path d="M-24.851 66.337 L-25 27" stroke="#1d3544" stroke-width=".4"/>
+<rect x="-30" y="22" width="10" height="8" rx="2" fill="#526779"/>
+<g transform="rotate(-4.342 27 62.4)">
+<circle cy="62.4" r="8" fill="#172f3e"/>
+<rect x="-34" y="55.4" width="68" height="14" rx="4" fill="#658e97" fill-opacity=".83"/>
+<circle cy="62.4" cx="27" r="2.5" fill="#e7e7d9"/>
+<circle cy="62.4" r="3.5" fill="#e7e7d9"/>
+<circle cy="62.4" cx="-25" r="2.75" fill="#203745"/>
+</g>
+<path d="M-15.5 40.5 L-20.629 61.070" stroke="#d0643e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="-15.5" cy="40.5" r="8" fill="#d0643e"/>
+<circle cx="-15.5" cy="40.5" r="5" fill="#ede3ce"/>
+<circle cx="-15.5" cy="40.5" r="3" fill="#1d3544"/>
+</g>
+<text text-anchor="middle" x="535" y="311" font-size="14">RELEASE   /   30° handle   /   2.04 mm lift</text></g></svg>

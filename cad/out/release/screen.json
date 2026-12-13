@@ -1,0 +1,121 @@
+{
+  "geometry": {
+    "first_loaded_deg": 4.75,
+    "peak_at_deg": 24.55,
+    "peak_arm_deg": 4.913918764883249,
+    "peak_lift_mm": 2.3127919485853052,
+    "open_lift_mm": 2.044145170518792,
+    "closed_toe_mm": 1.708217505873085,
+    "overcentre_deg": 5.449999999999999,
+    "spring_travel_mm": 4.454265975053181,
+    "stop_free_deg": 0.22036851857148865,
+    "key_half_play_deg": 1.0077951414783755
+  },
+  "ideal": {
+    "pinch_per_wheel_N": 10.014814814814816,
+    "peak_spring_N": 6.759153488310304,
+    "peak_contact_N": 8.979712672112411,
+    "peak_rod_Nmm": 261.22326665107266,
+    "peak_open_Nmm": 261.22326665107266,
+    "peak_close_Nmm": 159.2053560395063,
+    "end_open_Nmm": -159.2053560395063,
+    "peak_hand_N": 4.83746790094579,
+    "twist_deg": 0.8561975322866222,
+    "torsion_MPa": 12.814108361540072,
+    "midshaft_bending_mm": 0.22113268232539526,
+    "midshaft_weight_mm": 0.08180400355098591
+  },
+  "nominal": {
+    "pinch_per_wheel_N": 10.014814814814816,
+    "peak_spring_N": 6.759153488310304,
+    "peak_contact_N": 10.850521126255806,
+    "peak_rod_Nmm": 343.7959118073885,
+    "peak_open_Nmm": 343.7959118073885,
+    "peak_close_Nmm": 301.28385096034555,
+    "end_open_Nmm": -58.9152052960584,
+    "peak_hand_N": 6.366590959396084,
+    "twist_deg": 1.1268414757744416,
+    "torsion_MPa": 16.864646570854223,
+    "midshaft_bending_mm": 0.26720285257333,
+    "midshaft_weight_mm": 0.08180400355098591,
+    "angle_reserve_deg": 2.087199722697318
+  },
+  "heavy": {
+    "pinch_per_wheel_N": 13.481481481481481,
+    "peak_spring_N": 9.67283455138909,
+    "peak_contact_N": 18.30317343963216,
+    "peak_rod_Nmm": 651.5749940028721,
+    "peak_open_Nmm": 581.0235752264208,
+    "peak_close_Nmm": 651.5749940028721,
+    "end_open_Nmm": 1.3757206203382852,
+    "peak_hand_N": 12.06620359264578,
+    "twist_deg": 2.1356325151163134,
+    "torsion_MPa": 31.962515000531027,
+    "midshaft_bending_mm": 0.45073043933160317,
+    "midshaft_weight_mm": 0.08180400355098591,
+    "angle_reserve_deg": 1.0784086833554465
+  },
+  "fault_tests": {
+    "fully_open": {
+      "cams": [
+        {
+          "cam_deg": 30,
+          "wheel_lift_mm": 2.044145170518792,
+          "past_peak": true
+        },
+        {
+          "cam_deg": 30,
+          "wheel_lift_mm": 2.044145170518792,
+          "past_peak": true
+        }
+      ],
+      "clearance_screen": true
+    },
+    "stuck": {
+      "cams": [
+        {
+          "cam_deg": 30,
+          "wheel_lift_mm": 2.044145170518792,
+          "past_peak": true
+        },
+        {
+          "cam_deg": 0,
+          "wheel_lift_mm": 0.0,
+          "past_peak": false
+        }
+      ],
+      "clearance_screen": false
+    },
+    "late": {
+      "cams": [
+        {
+          "cam_deg": 30,
+          "wheel_lift_mm": 2.044145170518792,
+          "past_peak": true
+        },
+        {
+          "cam_deg": 24,
+          "wheel_lift_mm": 2.310560581504438,
+          "past_peak": false
+        }
+      ],
+      "clearance_screen": false
+    },
+    "stop_missing": {
+      "cams": [
+        {
+          "cam_deg": 35,
+          "wheel_lift_mm": 0.9434532145586552,
+          "past_peak": true
+        },
+        {
+          "cam_deg": 35,
+          "wheel_lift_mm": 0.9434532145586552,
+          "past_peak": true
+        }
+      ],
+      "clearance_screen": false
+    }
+  },
+  "intervals": 171
+}
