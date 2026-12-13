@@ -32,5 +32,6 @@ Use `--interval 20` only for the coarse check with `000`, `020`, …, `200`. Use
 - The second command will initially report **unverified**. Complete [the physical measurement record](measurements.md) including observations, stock and an independent point-error bound. Test repeated static images, then move a separate rigid target through known displacements near both paper dots. Compare against an independent calibrated instrument. Include the uncertainty of the stage, optical error, timing, centring and changes during the trial. If the setup cannot resolve the 0.20 mm gate including uncertainty, use closer views or mechanical indicators.
 
 ## What the test can show
+[Plot the measured drift and skew](registration-trials.md) and compare with four modelled failure patterns.
 
 The [synthetic tests](../sim/test_witness.py) move the camera and one mark independently. In a 201-frame fixture the left dot shifts by 0.32 mm on returns 43–46, then recovers. The extracted range is within 0.006 mm of the injected value on the generated discs. The right range is below 0.006 mm. Other fixtures exercise a projective transform and reject missing, repeated and unstable evidence. **This result is for synthetic images.** The camera, print and paper still need a physical trial. A successful return can hide one-way scale error. Measure the independent 180 mm stroke as well.

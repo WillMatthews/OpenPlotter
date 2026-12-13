@@ -20,7 +20,7 @@
 
 ## Where the simulation disagrees with the target
 
-[How commercial grit drives worked](registration-physics.md) · [What builders tried](registration-practice.md)
+[How commercial grit drives worked](registration-physics.md) · [What builders tried](registration-practice.md) · [Paper tracking with a camera](witness.md) · [Sampling stress test](registration-trials.md)
 
 ![Common shaft, paired rollers and idler](hardware/grit.jpg)
 
