@@ -57,7 +57,7 @@ Generate a [transport report](../docs/transport.md) with the same sheet count an
 .venv/bin/python -m openplotter.replay examples/batch.json /tmp/transport.json --stream-fault disconnect --fault-sheet 2 --fault-at 5
 ```
 
-The first replay should finish three sheets in about 311 simulated seconds. The second should hold on page two with one confirmed sheet. Replay prints a JSON timeline of coordinator confirmations and exits with 0 on success, 1 on hold and 2 for invalid input. To try a transport failure, add `--fault no-drop --fault-sheet 2` to the CAD command. That command writes a partial report and exits with 1. Replay it without a stream fault.
+The first replay should finish three sheets in about 318 simulated seconds. The second should hold on page two with one confirmed sheet. Replay prints a JSON timeline of coordinator confirmations and exits with 0 on success, 1 on hold and 2 for invalid input. To try a transport failure, add `--fault no-drop --fault-sheet 2` to the CAD command. That command writes a partial report and exits with 1. Replay it without a stream fault.
 
 Every sheet starts with path clearance and a closed-support confirmation. The bridge checks intermediate CAD events in order, including the single-sheet check, transfer release, exit engagement and both roller releases. After registration it checks every shuttle reversal and return for transport failures. On a successful shuttle it substitutes the [virtual controller](../docs/virtual.md) time for the drawing in place of the shuttle time. The real host sender runs only against an in-memory link, beginning and ending at Idle and machine position 2,0,4. An interrupted stream blocks drying and ejection. A completed stream still needs the full drying delay, an occupied then clear exit, a confirmed drop and closed supports.
 
@@ -73,3 +73,11 @@ The host tests include single-sheet and ten-sheet cases, missing transitions, ti
 HOST_PACKAGES=$(.venv/bin/python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
 PYTHONPATH="host:cad:$HOST_PACKAGES" .cad-env/bin/python -m unittest discover -s host/tests -p test_replay.py
 ```
+
+## Fabric receiver
+
+![Lined receiver and suspension rods](../docs/fabric-detail.png)
+
+Use `python -m openplotter.batch examples/batch.json --receiver pocket` for the host-only rehearsal. The hardware confirmations then require an attached pocket with clear stack space, a complete drop pulse, independent seating and the receiver ready again. A closed-wing message cannot substitute for any of them. Try `--fault no-seat --sheet 2`.
+
+For [CAD transport replay](../docs/transport.md#fabric-pocket-mode), the convenience function reads the receiver name from the report. Construct a persistent `Replay(queue, receiver="pocket")` for retries. A conflicting report is rejected. No live batch wiring or automatic recovery is enabled.

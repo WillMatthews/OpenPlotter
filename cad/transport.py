@@ -38,6 +38,39 @@ FAULTS = (
 )
 
 
+POCKET_FAULTS = tuple(k for k in FAULTS if k != "stuck-support") + (
+    "missing-pocket",
+    "blocked-pocket",
+    "missed-mouth",
+    "blocked-beam",
+    "no-seat",
+    "hung-page",
+)
+
+
+def faults(receiver):
+    if receiver == "wings":
+        return FAULTS
+    if receiver == "pocket":
+        return POCKET_FAULTS
+    raise ValueError("unknown receiver")
+
+
+@lru_cache(maxsize=64)
+def pocket_tip(length, rigidity, curl, tilt):
+    import basket
+
+    x, z, _ = basket.drape(length, rigidity, curl, tilt)
+    return float(basket.EXIT_Y - x[-1]), float(basket.MID - z[-1])
+
+
+@lru_cache(maxsize=32)
+def mouth(length, rigidity, curl, tilt):
+    import fabric
+
+    return fabric.capture(rigidity, curl, tilt, sag=0.45, length=length)
+
+
 @lru_cache(maxsize=1)
 def geometry():
     """Read roller and tray extrema from the generated solids once per process."""
@@ -132,6 +165,10 @@ def stroke_time(distance, speed, acceleration):
 class Sheet:
     def __init__(self, run, index, fault):
         self.run = run
+        self.pocket = run["inputs"]["receiver"] == "pocket"
+        self.seated = False
+        stock = run["stock"]
+        self.rigidity = stock["modulus_mpa"] * f.WIDTH * stock["thickness_mm"] ** 3 / 12
         self.number = index
         self.fault = fault
         self.geo = run["geometry"]
@@ -151,6 +188,21 @@ class Sheet:
     def event(self, name, **details):
         y, z = yz(self.lead, self.s)
         rear, rz = yz(self.lead - f.LENGTH, self.s)
+        if self.pocket and y < tray.EXIT_Y:
+            y, z = pocket_tip(
+                tray.EXIT_Y - y, self.rigidity, self.p["curl"], self.p["tilt"]
+            )
+            if name in ("drop beam broken", "drop beam clear"):
+                # Reference pose only. Neither beam transition measures orientation.
+                y = rear = -85.0
+                z = self.geo["drop_beam_z"] - (
+                    f.LENGTH if name == "drop beam clear" else 0
+                )
+                rz = z + f.LENGTH
+            if self.seated:
+                y = rear = -85
+                z = self.geo["floor_z"]
+                rz = z + f.LENGTH
         self.run["events"].append(
             dict(
                 sheet=self.number,
@@ -185,7 +237,11 @@ class Sheet:
 
     def pick(self):
         self.event("path clear")
-        self.event("supports closed")
+        if self.pocket:
+            self.wait("pocket fitted", 0.1, self.fault == "missing-pocket")
+            self.wait("stack clear", 0.1, self.fault == "blocked-pocket")
+        else:
+            self.event("supports closed")
         failed = self.run["feed_limit"]
         if failed or self.fault == "gate-jam":
             raise Hold(failed or "rest_blocked")
@@ -340,6 +396,9 @@ class Sheet:
         self.lead = min(stop, self.lead + command * self.feed)
         rear = self.s["grit"] - self.lead + f.LENGTH
         self.report["tail_y"] = rear
+        if self.pocket:
+            self.pocket_drop(rear)
+            return
         self.report["rim_margin_mm"] = (
             rear - f.LENGTH - self.geo["rim_y"] - abs(self.slope) * f.WIDTH / 2
         )
@@ -369,6 +428,33 @@ class Sheet:
         self.wait("wings closed", 0.4)
         self.report["completed"] = True
 
+    def pocket_drop(self, rear):
+        residual = max(0, rear - tray.EXIT_Y)
+        length = f.LENGTH - residual
+        self.report["release_residual_mm"] = residual
+        self.report["guaranteed_throw_mm"] = 0.0
+        if self.geo["open_width_mm"] <= f.WIDTH + 2 * abs(self.slope) * f.LENGTH:
+            raise Hold("insufficient pocket width")
+        hit, depth, room = mouth(length, self.rigidity, self.p["curl"], self.p["tilt"])
+        self.report.update(insertion_mm=depth, wall_clearance_mm=room)
+        if not hit or self.fault == "missed-mouth":
+            raise Hold("sheet misses pocket")
+        self.wait("exit raised", 0.6, self.fault == "exit-held")
+        # Synthetic pulse times for a vertical sheet translating under gravity.
+        # A real pulse can overlap the lift, and must be latched before sampling.
+        beam = self.geo["drop_beam_z"]
+        top = f.NIP + f.PAPER / 2
+        start = sqrt(2 * (top - f.LENGTH - beam) / 9810)
+        clear = sqrt(2 * (top - beam) / 9810)
+        floor = sqrt(2 * (top - f.LENGTH - self.geo["floor_z"]) / 9810)
+        self.report["ideal_vertical_fall_s"] = floor
+        self.wait("drop beam broken", start, self.fault == "no-drop")
+        self.wait("drop beam clear", clear - start, self.fault == "blocked-beam")
+        self.seated = self.fault != "no-seat"
+        self.wait("sheet seated", floor - clear + 0.5, not self.seated)
+        self.wait("pocket ready", 0.15, self.fault == "hung-page")
+        self.report["completed"] = True
+
 
 def simulate(
     sheets=10,
@@ -389,19 +475,25 @@ def simulate(
     cycles=1,
     stock=None,
     ring_picker=False,
+    receiver="wings",
+    curl=0.0,
+    tilt=0.0,
 ):
     """Simulate full-stroke reversals for one to ten A4 pages. Never send motion."""
     values = locals().copy()
     del values["stock"]
-    if fault is not None and fault not in FAULTS:
+    allowed = faults(receiver)
+    if fault is not None and fault not in allowed:
         raise ValueError("unknown fault")
     if not all(type(n) is int for n in (sheets, fault_sheet, cycles)) or not (
         1 <= fault_sheet <= sheets <= f.SHEETS and 1 <= cycles <= 200
     ):
         raise ValueError("check counts: 1..10 sheets and 1..200 cycles")
     for k, v in values.items():
-        if k != "fault" and (
-            not isfinite(v) or v < 0 and k not in ("skew_mm", "diameter_difference_mm")
+        if k not in ("fault", "receiver") and (
+            not isfinite(v)
+            or v < 0
+            and k not in ("skew_mm", "diameter_difference_mm", "curl", "tilt")
         ):
             raise ValueError(f"invalid {k}")
     if (
@@ -410,6 +502,9 @@ def simulate(
         or grit_slip + reverse_slip >= 1
         or abs(diameter_difference_mm) >= rig.GRIT_OD
         or abs(skew_mm) > 10
+        or abs(curl) > 0.002
+        or abs(tilt) > 0.09
+        or (receiver == "wings" and (curl or tilt))
     ):
         raise ValueError("speed, slip or skew outside simulation range")
     stock = stock or Stock()
@@ -431,6 +526,25 @@ def simulate(
         "sheets": [],
     }
     geo = result["geometry"]
+    if receiver == "pocket":
+        import basket
+
+        for key in ("open_wing_stack_gap_mm", "rim_y", "unsupported_width_mm"):
+            del geo[key]
+        if stock.gsm != 80:
+            raise ValueError(
+                "pocket drape currently calibrated for the 80 gsm model only"
+            )
+        geo.update(
+            open_width_mm=basket.CLEAR - 5,
+            floor_z=basket.FLOOR,
+            drop_beam_z=-166,
+            stack_gap_mm=basket.clearance(f.LENGTH),
+        )
+        if not (
+            basket.FLOOR + f.LENGTH + 8 < geo["drop_beam_z"] < basket.MID - f.LENGTH - 4
+        ):
+            raise ValueError("drop beam cannot isolate a released page")
     if ring_picker:
         from treads import fit
 
@@ -439,7 +553,7 @@ def simulate(
     if (
         min(
             geo["sensor_shaft_gap_mm"],
-            geo["open_wing_stack_gap_mm"],
+            geo["stack_gap_mm" if receiver == "pocket" else "open_wing_stack_gap_mm"],
             geo["exit_raised_gap_mm"],
             geo["initial_pen_margin_mm"],
             geo["final_pen_margin_mm"],
@@ -471,11 +585,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ring-picker", action="store_true")
     parser.add_argument("--sheets", type=int, default=10)
-    parser.add_argument("--fault", choices=FAULTS)
+    parser.add_argument("--receiver", choices=("wings", "pocket"), default="wings")
+    parser.add_argument("--fault", choices=sorted(set(FAULTS + POCKET_FAULTS)))
     parser.add_argument("--fault-sheet", type=int, default=1)
     parser.add_argument("--cycles", type=int, default=1)
     for name, value in {
         "speed": 20.0,
+        "curl": 0.0,
+        "tilt": 0.0,
         "feed_slip": 0.0,
         "grit_slip": 0.0,
         "reverse_slip": 0.0,

@@ -1,0 +1,43 @@
+{
+  "nominal": {
+    "mass_g": 69.66346919687844,
+    "centre_x_mm": 15.63007765083655,
+    "sides": {
+      "L": {
+        "normal_n": 0.2634471798666654,
+        "traction_margin_n": 0.05487991194666616
+      },
+      "R": {
+        "normal_n": 0.33971808033290257,
+        "traction_margin_n": 0.08538827213316103
+      }
+    },
+    "peak_cam_n_mm": 3.278138892101367,
+    "differential_lift_bound_mm": 0.0008528940780582151,
+    "motor_n_mm": 0.8079833599999999,
+    "closes_and_pulls": true
+  },
+  "binding": {
+    "mass_g": 69.66346919687844,
+    "centre_x_mm": 15.63007765083655,
+    "sides": {
+      "L": {
+        "normal_n": 0.08344717986666536,
+        "traction_margin_n": -0.07463716503333366
+      },
+      "R": {
+        "normal_n": 0.15971808033290255,
+        "traction_margin_n": -0.05556943991677436
+      }
+    },
+    "peak_cam_n_mm": 6.284887188110752,
+    "differential_lift_bound_mm": 0.001595430712092881,
+    "motor_n_mm": 1.5279833600000001,
+    "closes_and_pulls": false
+  },
+  "lower_bar_sag_mm": {
+    "left": 0.038674303148334296,
+    "centre": 0.15436595309875753,
+    "right": 0.03942532038361246
+  }
+}

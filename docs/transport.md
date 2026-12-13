@@ -49,3 +49,24 @@ The simulation samples the tray solids to find the support height, rim, raised d
 - `--fault exit-held`, `--fault no-drop` and `--fault jam` must never count that sheet. Each hold terminates the trial. Inspect the path and restore registration manually.
 
 The nominal run assumes clean sensor readings, matched surface speeds and successful actuator confirmations. Several detectors and both roller releases are still design proposals. The model can detect discrepancies using simulated ground truth that the physical controller cannot yet see. Slip inputs are explicit scenarios, not measured probabilities. A passing run is not approval for unattended operation.
+
+## Fabric pocket mode
+
+![The powered exit raised for plotting and lowered for discharge](hardware/exit.jpg)
+
+Run from the repository root in the [combined environment](simulation.md).
+
+```sh
+mkdir -p plots
+python cad/transport.py --receiver pocket --ring-picker --sheets 3 > plots/pocket.json
+python -m openplotter.replay examples/batch.json plots/pocket.json
+python -m sim.run examples/gallery.json --receiver pocket --out plots/gallery
+```
+
+Create the output directory first if needed. The combined runner selects the ring picker for the pocket. Pass `--ring-picker` explicitly to the standalone transport script. Original wing mode remains available without flags.
+
+The model uses the [sewn pocket](fabric.md), [powered lift](pocket-lift.md) and gravity-loaded free sheet beyond the last idler. It uses the supplied modulus and thickness with 80 gsm and permits initial curvature up to ±0.002 per mm and tilt up to ±0.09 rad. It checks the **actual remaining length** after runout and reserves 0.45 mm rod sag, 4 mm rim clearance and 3 mm inward fabric movement. Excessive stroke skew, insufficient insertion or a missed mouth hold the release.
+
+Four confirmations replace the wing states. Require the pocket fitted and stack clear, a fresh break followed by clearance on the drop beam, independent proof of seating and a final ready check. At Z −166 a beam lies below the worst unreleased reach (−159.65) and above the allowed seated stack (−172). The fabric obstructs a simple outside beam. The geometry alone does not establish a working sensor. Record the transitions during lift and read them after release. The event clock substitutes ideal vertical fall plus a 0.5 s dwell and an extra ready check. Coordinates at the two beam transitions are vertical reference poses. Flight, bounce and flutter remain unmodelled.
+
+Try `--fault missing-pocket`, `blocked-pocket`, `missed-mouth`, `no-drop`, `blocked-beam`, `no-seat` and `hung-page` one at a time. Each simulation should hold before the next pickup and leave the count unchanged.

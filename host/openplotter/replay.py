@@ -5,7 +5,7 @@ import json
 from math import isfinite
 from pathlib import Path
 
-from .batch import SEQUENCE, Coordinator, load
+from .batch import Coordinator, load
 from .job import program
 from .stream import Controller, require_park
 from .virtual import FAULTS, VirtualLink
@@ -33,6 +33,15 @@ EVENTS = {
     "drop": ("exit raised", "wings open"),
     "settle": ("drop confirmed",),
     "close": ("wings closed",),
+}
+
+
+POCKET_EVENTS = {
+    **EVENTS,
+    "support": ("pocket fitted", "stack clear"),
+    "drop": ("exit raised", "drop beam broken", "drop beam clear"),
+    "settle": ("sheet seated",),
+    "close": ("pocket ready",),
 }
 
 
@@ -109,8 +118,9 @@ class Transport:
 
 
 class Replay(Coordinator):
-    def __init__(self, queue):
-        super().__init__(queue)
+    def __init__(self, queue, *, receiver="wings"):
+        super().__init__(queue, receiver=receiver)
+        self.required = POCKET_EVENTS if receiver == "pocket" else EVENTS
         self.timeline = []
 
     def play(
@@ -142,6 +152,8 @@ class Replay(Coordinator):
         ):
             raise ValueError("stream fault beyond the end of the program")
         tape = Transport(report, remaining)
+        if report["inputs"].get("receiver", "wings") != self.receiver:
+            raise ValueError("transport receiver does not match coordinator")
         while self.phase not in ("done", "held"):
             local = self.completed + 1 - offset
             phase = self.phase
@@ -166,7 +178,7 @@ class Replay(Coordinator):
                     controller.send(program(self.job.drawing)[0])
                     delay = link.result.seconds
                 else:
-                    for expected in EVENTS[phase]:
+                    for expected in self.required[phase]:
                         tape.take(local, expected)
                     delay = tape.time - start
                     # CAD stores an absolute clock. Subtraction can lose a few
@@ -175,7 +187,7 @@ class Replay(Coordinator):
                         delay = self.queue.dry_seconds
                     if phase == "close":
                         tape.check_count(local)
-                self.confirm(SEQUENCE[phase], delay)
+                self.confirm(self.sequence[phase], delay)
             except (MissingEvidence, RuntimeError, OSError) as exc:
                 delay = link.result.seconds if link else tape.time - start
                 self.confirm(f"hold ({exc})", delay)
@@ -183,7 +195,7 @@ class Replay(Coordinator):
                 {
                     "sheet": offset + local,
                     "phase": phase,
-                    "event": self.fault or SEQUENCE[phase],
+                    "event": self.fault or self.sequence[phase],
                     "t_s": self.elapsed,
                 }
             )
@@ -191,7 +203,9 @@ class Replay(Coordinator):
 
 
 def replay(queue, report, **options):
-    return Replay(queue).play(report, **options)
+    inputs = report.get("inputs") if isinstance(report, dict) else None
+    receiver = inputs.get("receiver", "wings") if isinstance(inputs, dict) else "wings"
+    return Replay(queue, receiver=receiver).play(report, **options)
 
 
 def main():

@@ -50,7 +50,11 @@ def schedule(queue):
 def fault_trials(queue, tape):
     n = min(2, queue.size)
     rows = []
-    for domain, names in [("paper", transport.FAULTS), ("stream", tuple(FAULTS))]:
+    receiver = tape["inputs"]["receiver"]
+    for domain, names in [
+        ("paper", transport.faults(receiver)),
+        ("stream", tuple(FAULTS)),
+    ]:
         for name in names:
             if domain == "paper":
                 bad = transport.simulate(
@@ -58,6 +62,8 @@ def fault_trials(queue, tape):
                     dry_s=queue.dry_seconds,
                     fault=name,
                     fault_sheet=n,
+                    receiver=receiver,
+                    ring_picker=receiver == "pocket",
                 )
                 controller = replay(queue, bad)
             else:
@@ -98,9 +104,14 @@ def animation(samples, result):
     )
 
 
-def simulate(path, case="trial", ambient=23.0, current=0.65, dt=0.01):
+def simulate(path, case="trial", ambient=23.0, current=0.65, dt=0.01, receiver="wings"):
     queue = load(path)
-    tape = transport.simulate(sheets=queue.size, dry_s=queue.dry_seconds)
+    tape = transport.simulate(
+        sheets=queue.size,
+        dry_s=queue.dry_seconds,
+        receiver=receiver,
+        ring_picker=receiver == "pocket",
+    )
     state = replay(queue, tape)
     if state.phase != "done" or state.completed != queue.size:
         raise ValueError(state.fault)
@@ -145,6 +156,7 @@ def simulate(path, case="trial", ambient=23.0, current=0.65, dt=0.01):
     faults = fault_trials(queue, tape)
     return {
         "case": case,
+        "receiver": receiver,
         "ambient_c": ambient,
         "current_a": current,
         "rig": asdict(rig),
@@ -186,6 +198,7 @@ def write_dashboard(path, report, series):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("queue", nargs="?", type=Path, default=Path("examples/batch.json"))
+    p.add_argument("--receiver", choices=("wings", "pocket"), default="wings")
     p.add_argument("--out", type=Path, default=Path("plots/simulation"))
     p.add_argument("--ambient", type=float, default=23.0)
     p.add_argument("--current", type=float, default=0.65)
@@ -196,7 +209,9 @@ def main():
         help="include bending, tray, basket, benchmark and thermal sweeps",
     )
     args = p.parse_args()
-    report, series = simulate(args.queue, args.case, args.ambient, args.current)
+    report, series = simulate(
+        args.queue, args.case, args.ambient, args.current, receiver=args.receiver
+    )
     args.out.mkdir(parents=True, exist_ok=True)
     write_dashboard(args.out / "replay.html", report, series)
     if args.full:

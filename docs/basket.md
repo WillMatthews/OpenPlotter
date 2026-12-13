@@ -12,6 +12,8 @@
 
 ## What changes
 
+[Drive shaft, sensor and manual lift](pocket-lift.md) · [Batch rehearsal](transport.md#fabric-pocket-mode)
+
 [Paper entry and curl](entry.md) · [Fabric selection](textiles.md)
 
 Replace both swinging wings, their floor and shoes with two fixed side links, four rods and a folded pocket. Reuse the 390 × 8 exit axle, two driven tyres, two free idlers and the [batch guards and fascia](tray.md). Two extra free wheels at Y −46 control lift just outside the case. Their 10 mm faces sit over the uninked margins at X ±140. The two smooth sleeves below the sheet support its unprinted back. The exit tyres stay raised while drawing, including on return strokes.
@@ -38,9 +40,9 @@ Those isolation bounds assume uninterrupted support at Y −61, 4 mm of extra re
 
 ## Grip, reversal and release
 
-At the final plot position Y195 the tail remains 3 mm behind the grit shaft. Pen up, centre the carriage and wait for the validated dry time. Check that the exit detector has seen paper, lower the exit drive and manually release the grit arms. Advance approximately 64 mm on the auxiliary drive alone. Use the [exit clearance and runout procedure](transport.md), then raise the shaft. The lower idlers stay fixed in this design. Require a clear exit, a raised shaft and independent evidence of a drop before the next sheet. The normal wing sequence in the host and transport simulations is **incompatible** with this optional mechanism.
+At the final plot position Y195 the tail remains 3 mm behind the grit shaft. Pen up, centre the carriage and wait for the validated dry time. Check that the exit detector has seen paper, lower the exit drive and manually release the grit arms. Advance approximately 64 mm on the auxiliary drive alone. Use the [exit clearance and runout procedure](transport.md), then raise the shaft. The lower idlers stay fixed in this design. Require a clear exit, a raised shaft and independent evidence of a drop before the next sheet. Select [pocket mode](transport.md#fabric-pocket-mode) explicitly. The default wing sequence targets the flat alternative.
 
-A proposed drop beam crosses the pocket from back to front at X 0, Z −150. Check that it starts clear, breaks and clears again. A beam alone can miss a suspended corner. Verify that each page seats at the bottom, including after the ninth sheet. Reject a timeout, premature release, any rubbing during plotting, ink transfer, curled corner, torn edge or missed capture. Start with 20 slow full reversals over ten dry pages. Then try ten complete sets of ten drawings, checking order and both faces. Leave automation disabled until the mechanism, sensing and failure handling pass physical tests.
+The updated beam target is Z −166, 6.35 below the deepest unreleased tip and 6 above the highest allowed stack. A beam aimed from outside through the opaque cloth would fail. Qualify the mounting and line of sight first. Check that it starts clear, breaks and clears again. A beam alone can miss a suspended corner. Verify that each page seats at the bottom, including after the ninth sheet. Reject a timeout, premature release, any rubbing during plotting, ink transfer, curled corner, torn edge or missed capture. Start with 20 slow full reversals over ten dry pages. Then try ten complete sets of ten drawings, checking order and both faces. Leave automation disabled until the mechanism, sensing and failure handling pass physical tests.
 
 ## How the screen works
 

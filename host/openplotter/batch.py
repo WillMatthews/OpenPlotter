@@ -95,13 +95,25 @@ SEQUENCE = {
     "settle": "stack_settled",
     "close": "supports_closed",
 }
+POCKET_SEQUENCE = {
+    **SEQUENCE,
+    "support": "pocket_fitted_stack_clear",
+    "drop": "drop_seen_clear",
+    "settle": "sheet_seated",
+    "close": "pocket_ready",
+}
+RECEIVERS = {"wings": SEQUENCE, "pocket": POCKET_SEQUENCE}
 PHASES = tuple(SEQUENCE)
 
 
 class Coordinator:
     """Process one confirmation at a time, with elapsed time in virtual seconds."""
 
-    def __init__(self, queue: Queue):
+    def __init__(self, queue: Queue, *, receiver="wings"):
+        if receiver not in RECEIVERS:
+            raise ValueError("unknown receiver")
+        self.receiver = receiver
+        self.sequence = RECEIVERS[receiver]
         self.queue = queue
         self.completed = 0
         self.phase = "inspect"
@@ -129,7 +141,7 @@ class Coordinator:
         fault = None
         if seconds > 2 * self.duration + 10:
             fault = "timeout"
-        elif event != SEQUENCE[self.phase]:
+        elif event != self.sequence[self.phase]:
             fault = event or "missing confirmation"
         elif self.phase == "dry" and seconds < self.queue.dry_seconds:
             fault = "ink still drying"
@@ -166,28 +178,40 @@ FAULTS = {
 }
 
 
-def simulate(queue, *, stock=10, space=10, fault=None, sheet=1, trace=print):
+def simulate(
+    queue, *, stock=10, space=10, fault=None, sheet=1, trace=print, receiver="wings"
+):
     if stock < 0 or space < 0 or not 1 <= sheet <= queue.size:
         raise ValueError("check remaining stock, free tray places and fault sheet")
-    if fault is not None and fault not in FAULTS:
+    faults = FAULTS
+    if receiver == "pocket":
+        faults = {
+            **FAULTS,
+            "missing-pocket": "support",
+            "no-drop": "drop",
+            "no-seat": "settle",
+            "hung-page": "close",
+        }
+        del faults["stuck-support"]
+    if fault is not None and fault not in faults:
         raise ValueError("unknown simulated fault")
-    run = Coordinator(queue)
+    run = Coordinator(queue, receiver=receiver)
     while run.phase not in ("done", "held"):
         number = run.completed + 1
-        phase, delay, event = run.phase, run.duration, SEQUENCE[run.phase]
+        phase, delay, event = run.phase, run.duration, run.sequence[run.phase]
         if phase == "inspect":
             if stock == 0:
                 event = "empty hopper"
             elif space == 0:
                 event = "full tray"
-        if number == sheet and phase == FAULTS.get(fault):
+        if number == sheet and phase == faults.get(fault):
             if fault == "timeout":
                 delay = 30
             else:
                 event = fault
         if phase == "pickup" and event == "single_sheet":
             stock -= 1
-        if phase == "settle" and event == "stack_settled":
+        if phase == "settle" and event == run.sequence[phase]:
             space -= 1
         name = run.job.svg
         run.confirm(event, delay)
@@ -241,7 +265,11 @@ def main():
         "--space", type=int, default=10, help="free places in the output tray"
     )
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--fault", choices=FAULTS)
+    parser.add_argument("--receiver", choices=RECEIVERS, default="wings")
+    mode.add_argument(
+        "--fault",
+        choices=[*FAULTS, "missing-pocket", "no-drop", "no-seat", "hung-page"],
+    )
     mode.add_argument(
         "--export",
         type=Path,
@@ -262,6 +290,7 @@ def main():
         run = simulate(
             queue,
             stock=args.stock,
+            receiver=args.receiver,
             space=args.space,
             fault=args.fault,
             sheet=args.sheet,

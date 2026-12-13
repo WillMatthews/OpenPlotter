@@ -132,8 +132,10 @@ def equilibrium(slack=0):
     }
 
 
-def capture(bend, curl=0, tilt=0, *, hem=4, sag=0.2, intrusion=3):
-    x, z, _ = b.drape(b.LENGTH - b.STOP_SHORT, bend, curl, tilt)
+def capture(
+    bend, curl=0, tilt=0, *, hem=4, sag=0.2, intrusion=3, length=b.LENGTH - b.STOP_SHORT
+):
+    x, z, _ = b.drape(length, bend, curl, tilt)
     threshold = b.MID - b.RIM + sag
     # A page has to get below the sewn seam and between the inner surfaces.
     seam = threshold + suspension()

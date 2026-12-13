@@ -86,7 +86,7 @@ const events=d.events,plots=events.filter(e=>e.phase==="plot");
 const starts=plots.map(p=>p.t_s-d.jobs[d.pages[p.sheet-1]].motion.seconds);
 let time=starts[0]+d.jobs[0].motion.seconds*.86,playing=false,previous=0,page=-1;
 el('slider').max=d.seconds;
-text("profile",d.case+"  /  "+d.rig.ratio+":1  /  offline simulation");
+text("profile",d.case+"  /  "+d.rig.ratio+":1  /  "+(d.receiver==="pocket"?"fabric pocket":"wing tray")+"  /  offline");
 text("mode",d.completed+" × A4");
 text("ambient",d.ambient_c+" °C room  ·  "+d.current_a+" A RMS  ·  "+fixed(d.thermal.mean_heat_w,1)+" W mean");
 function jump(t){time=Math.max(0,Math.min(d.seconds,t));render()}

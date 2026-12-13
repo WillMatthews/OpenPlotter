@@ -48,6 +48,7 @@ def verify():
         "exit_lift/exit": 55,
         "assisted": 384,
         "wing_link/wing_link": 108,
+        "pocket_lift/pocket_lift": 56,
         "wing_link/crank": 7,
         "relay_lift/horn_envelope": 5,
         "flexure/lift_0": 11,
@@ -79,6 +80,7 @@ def verify():
         "feedback": 5,
         "exit_lift": 7,
         "wing_link": 10,
+        "pocket_lift": 4,
         "flexure": 2,
     }.items():
         files = list((OUT / folder).glob("*.stl"))
