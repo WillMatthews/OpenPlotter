@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="900" viewBox="0 0 1320 900">
+<title>Exit tube assembly and predicted traction reserve at the weaker wheel</title>
+<g font-family="DejaVu Sans,sans-serif">
+<rect x="0" y="0" width="1320" height="900" fill="#f9f7ed"/>
+<rect x="0" y="0" width="1320" height="90" fill="#15364a"/>
+<text x="46" y="55" font-size="32" fill="#ffffff" text-anchor="start" font-weight="700">Balancing the exit rollers</text>
+<text x="1275" y="54" font-size="17" fill="#ffffff" text-anchor="end" font-weight="600">HANGING RECEIVER    /    BENCH TRIAL</text>
+<text x="46" y="139" font-size="24" fill="#15364a" text-anchor="start" font-weight="700">01    Brass tube and captive weight</text>
+<text x="1275" y="138" font-size="17" fill="#657e89" text-anchor="end" font-weight="400">Longitudinal section   ·   radial scale enlarged   ·   mm</text>
+<rect x="69.3" y="236" width="1181.4" height="11" fill="#e0b044"/>
+<rect x="69.3" y="313" width="1181.4" height="11" fill="#e0b044"/>
+<rect x="128.7" y="252.5" width="825" height="27.5" fill="#b46827"/>
+<rect x="128.7" y="280" width="825" height="27.5" fill="#b46827"/>
+<rect x="97.35" y="247.55" width="44.55" height="4.4" fill="#18766e"/>
+<rect x="97.35" y="308.05" width="44.55" height="4.4" fill="#18766e"/>
+<rect x="940.5" y="247.55" width="44.55" height="4.4" fill="#18766e"/>
+<rect x="940.5" y="308.05" width="44.55" height="4.4" fill="#18766e"/>
+<rect x="97.35" y="251.95" width="31.35" height="11.55" fill="#18766e"/>
+<rect x="97.35" y="296.5" width="31.35" height="11.55" fill="#18766e"/>
+<rect x="966.9" y="251.95" width="18.15" height="11.55" fill="#18766e"/>
+<rect x="966.9" y="296.5" width="18.15" height="11.55" fill="#18766e"/>
+<rect x="953.7" y="251.95" width="13.2" height="11.55" fill="#18766e"/>
+<rect x="953.7" y="296.5" width="13.2" height="11.55" fill="#18766e"/>
+<rect x="985.875" y="247.825" width="74.25" height="12.925" fill="#18766e"/>
+<rect x="985.875" y="299.25" width="74.25" height="12.925" fill="#18766e"/>
+<rect x="1061.78" y="247.825" width="74.25" height="12.925" fill="#18766e"/>
+<rect x="1061.78" y="299.25" width="74.25" height="12.925" fill="#18766e"/>
+<rect x="1137.67" y="247.825" width="74.25" height="12.925" fill="#18766e"/>
+<rect x="1137.67" y="299.25" width="74.25" height="12.925" fill="#18766e"/>
+<rect x="69.3" y="247.825" width="26.4" height="32.175" fill="#657e89"/>
+<rect x="69.3" y="280" width="26.4" height="32.175" fill="#657e89"/>
+<rect x="1214.4" y="247.825" width="36.3" height="32.175" fill="#657e89"/>
+<rect x="1214.4" y="280" width="36.3" height="32.175" fill="#657e89"/>
+<text x="535" y="287" font-size="20" fill="#ffffff" text-anchor="middle" font-weight="700">Ø5 × 250     /     X−161 to +89</text>
+<text x="235" y="199" font-size="18" fill="#18766e" text-anchor="start" font-weight="700">Cup</text>
+<path d="M224,194 L112.2,251" stroke="#18766e" fill="none" stroke-width="1.5"/>
+<text x="528" y="199" font-size="19" fill="#15364a" text-anchor="middle" font-weight="600">Ø8 × 1 tube    /    358 long</text>
+<path d="M528,208 L528,236" stroke="#15364a" fill="none" stroke-width="1.5"/>
+<text x="817" y="199" font-size="18" fill="#18766e" text-anchor="start" font-weight="700">Cup</text>
+<path d="M861,194 L970.2,251" stroke="#18766e" fill="none" stroke-width="1.5"/>
+<text x="1097" y="199" font-size="18" fill="#18766e" text-anchor="middle" font-weight="700">3 × 23 spacers</text>
+<path d="M1097,208 L1097,251" stroke="#18766e" fill="none" stroke-width="1.5"/>
+<path d="M198,324 L198,351" stroke="#15364a" fill="none" stroke-width="1.5"/>
+<text x="198" y="374" font-size="16" fill="#15364a" text-anchor="middle" font-weight="700">Wheel  X-140</text>
+<path d="M1122,324 L1122,351" stroke="#15364a" fill="none" stroke-width="1.5"/>
+<text x="1122" y="374" font-size="16" fill="#15364a" text-anchor="middle" font-weight="700">Wheel  X+140</text>
+<text x="42" y="411" font-size="17" fill="#657e89" text-anchor="start" font-weight="600">Magnet end</text>
+<path d="M76,330 L76,387" stroke="#657e89" fill="none" stroke-width="1.5"/>
+<path d="M1237,330 L1237,387" stroke="#657e89" fill="none" stroke-width="1.5"/>
+<text x="1275" y="411" font-size="17" fill="#657e89" text-anchor="end" font-weight="600">D drive</text>
+<text x="660" y="373" font-size="17" fill="#15364a" text-anchor="middle" font-weight="400">Two opposite cups locate the bar. Allow 1 mm total end float.</text>
+<path d="M44,445 L1275,445" stroke="#657e89" fill="none" stroke-width="1.5"/>
+<text x="46" y="491" font-size="24" fill="#15364a" text-anchor="start" font-weight="700">02    Pull reserve at the weaker wheel</text>
+<text x="1275" y="490" font-size="17" fill="#657e89" text-anchor="end" font-weight="400">Calculated millinewtons    /    positive clears the modelled load</text>
+<text x="395" y="546" font-size="17" fill="#15364a" text-anchor="middle" font-weight="700">Binding guides</text>
+<path d="M402,563 L402,792" stroke="#657e89" fill="none" stroke-width="1.5"/>
+<text x="45" y="608" font-size="19" fill="#15364a" text-anchor="start" font-weight="600">Original aluminium</text>
+<rect x="339.678" y="588" width="62.322" height="26" fill="#ba3a2e"/>
+<text x="331.678" y="607" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-75</text>
+<text x="45" y="682" font-size="19" fill="#15364a" text-anchor="start" font-weight="600">Empty brass</text>
+<rect x="386.417" y="662" width="15.5834" height="26" fill="#ba3a2e"/>
+<text x="378.417" y="681" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-19</text>
+<text x="45" y="756" font-size="19" fill="#15364a" text-anchor="start" font-weight="600">Brass + weight</text>
+<rect x="402" y="736" width="35.1822" height="26" fill="#18766e"/>
+<text x="445.182" y="755" font-size="17" fill="#18766e" text-anchor="start" font-weight="700">+42</text>
+<text x="402" y="811" font-size="16" fill="#657e89" text-anchor="middle" font-weight="400">0</text>
+<text x="671" y="546" font-size="17" fill="#15364a" text-anchor="middle" font-weight="700">Heavier motor</text>
+<path d="M678,563 L678,792" stroke="#657e89" fill="none" stroke-width="1.5"/>
+<rect x="637.103" y="588" width="40.8966" height="26" fill="#ba3a2e"/>
+<text x="629.103" y="607" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-49</text>
+<rect x="678" y="662" width="5.84206" height="26" fill="#18766e"/>
+<text x="691.842" y="681" font-size="17" fill="#18766e" text-anchor="start" font-weight="700">+7</text>
+<rect x="678" y="736" width="60.2536" height="26" fill="#18766e"/>
+<text x="746.254" y="755" font-size="17" fill="#18766e" text-anchor="start" font-weight="700">+72</text>
+<text x="678" y="811" font-size="16" fill="#657e89" text-anchor="middle" font-weight="400">0</text>
+<text x="947" y="546" font-size="17" fill="#15364a" text-anchor="middle" font-weight="700">Both together</text>
+<path d="M954,563 L954,792" stroke="#657e89" fill="none" stroke-width="1.5"/>
+<rect x="875.528" y="588" width="78.4716" height="26" fill="#ba3a2e"/>
+<text x="867.528" y="607" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-94</text>
+<rect x="922.267" y="662" width="31.7329" height="26" fill="#ba3a2e"/>
+<text x="914.267" y="681" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-38</text>
+<rect x="954" y="736" width="22.6786" height="26" fill="#18766e"/>
+<text x="984.679" y="755" font-size="17" fill="#18766e" text-anchor="start" font-weight="700">+27</text>
+<text x="954" y="811" font-size="16" fill="#657e89" text-anchor="middle" font-weight="400">0</text>
+<text x="1223" y="546" font-size="17" fill="#15364a" text-anchor="middle" font-weight="700">Both + tight idlers</text>
+<path d="M1230,563 L1230,792" stroke="#657e89" fill="none" stroke-width="1.5"/>
+<rect x="1118.13" y="588" width="111.872" height="26" fill="#ba3a2e"/>
+<text x="1110.13" y="607" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-134</text>
+<rect x="1164.87" y="662" width="65.1329" height="26" fill="#ba3a2e"/>
+<text x="1156.87" y="681" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-78</text>
+<rect x="1219.28" y="736" width="10.7214" height="26" fill="#ba3a2e"/>
+<text x="1211.28" y="755" font-size="17" fill="#ba3a2e" text-anchor="end" font-weight="700">-13</text>
+<text x="1230" y="811" font-size="16" fill="#657e89" text-anchor="middle" font-weight="400">0</text>
+<rect x="0" y="839" width="1320" height="61" fill="#15364a"/>
+<text x="46" y="877" font-size="19" fill="#ffffff" text-anchor="start" font-weight="500">Before adding mass, free both slides and measure paper drag. Stop on marks, false sensor readings or uneven pull.</text>
+</g></svg>

@@ -6,6 +6,8 @@
 
 **Bench prototype.** A geared motor drives the top roller. The left knob lifts both ends of the drive shaft together, and a removable pin holds the position. The lower rollers stay put. The pocket hangs from two more stationary rods. This gives the operator a reversible paper path without swinging a tray below the page. Keep the machine attended and check the drop by hand.
 
+If the roller slips, measure idler resistance first. The [weighted exit trial](../cad/exit_trial/) compares the aluminium tube with a brass replacement and includes a shaft drawing and printable supports.
+
 ## Choose one set of parts
 
 - Begin with the [assisted machine](assisted.md). Omit the two tray floors, shoes, hinges, wings, pins and wing idlers. Keep the motor, cradle, sensor kit, guards, cam components and shaft assembly.
