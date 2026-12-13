@@ -27,6 +27,8 @@ Select a board to inspect its populated 3D model, front and back, copper layers,
 
 [X home fork](home/) · [Lift and arm switches](limits/) · [Independent cam contacts](cam/) · [Servo seat and cable](../docs/pen-drive.md)
 
+[External supply and restart tests](power/) · [USB diagnostics](../firmware/diagnostic/) · [Paired edge capture](../firmware/edge_capture/)
+
 ## Before a quote
 
 1. Open the project in KiCad 9. Review the schematic, mounting dimensions, stack thickness and mating connectors. Inspect the SVG plots in `layers/` at full zoom. All copper plots look down from the component side. The rendered back view looks directly at the underside.

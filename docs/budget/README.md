@@ -23,6 +23,8 @@ Each row prices one separate selection from scratch. **Do not add rows together.
 
 These are **partial planning estimates** as of 13 December 2026, without orders or machine-specific quotations. A listing is a published price used for arithmetic, sometimes with estimated VAT. It can change, be unavailable, or fail fit testing. Allowances include estimated amounts, uncertain variants and prices used as proxies. Unpriced items are outside both columns. Exclude delivery, remaining taxes and duties, shelf, tools, filament, labour, pen, paper, scrap and rework throughout this table. See the specific gaps below.
 
+The custom trial uses a starter power allowance of £44.20. The [external DC supply and restart study](../../electronics/power/) raises that to £111.35 with assisted Transport. Replacing the allowance adds £67.15 to the custom basket. Keep that separate from the DLC32 and Lean controller supplies.
+
 ## What carries forward
 
 Filter the `group` column of [ledger.csv](ledger.csv) using the combinations below. The column `qty` counts quoted units, including packs. Product links, quantities and original notes also appear in the [M1](../m1-bom.csv), [base](../builds.csv) and [batch](../batch-bom.csv) sheets.

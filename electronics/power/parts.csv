@@ -1,0 +1,28 @@
+item,hand,assisted,minimum,GBP_each,class,listing,group
+GST60A12-P1J,1,1,1,23.00,inc,https://thepihut.com/collections/maker-store/products/meanwell-12v-5a-60w-power-supply-gst60a12-p1j,distribution
+UK C13 lead,1,1,1,3.00,inc,https://thepihut.com/collections/power-cables,distribution
+104980 XL4015 trial,1,2,1,4.70,inc,https://thepihut.com/collections/voltage-regulators-buck-converters/products/20w-adjustable-dc-dc-buck-converter-with-digital-display,distribution
+721AFMS panel jack,1,1,1,4.35,ex,https://www.digikey.co.uk/en/products/detail/switchcraft-inc/721AFMS/9608573,distribution
+FH4S independent holder,1,1,1,3.68,ex,https://www.almsolutions.co.uk/fuses-fuse-holders/fuse-boxes/4-way-standard-blade-fuse-holder-side-connections,distribution
+RFSFI63 bag of ten,1,1,1,1.12,ex,https://www.almsolutions.co.uk/terminals-connectors/pre-insulated-terminals/pre-insulated-female-spades/red-pre-insulated-6.3mm-female-spade-terminal-fully-insulated,distribution
+F0 0287004.PXCN,1,1,5,.285,ex,https://uk.farnell.com/littelfuse/0287004-pxcn/fuse-atof-blade-4a/dp/2137126,distribution
+F1 0287002.PXCN,1,1,5,.287,ex,https://uk.farnell.com/littelfuse/0287002-pxcn/fuse-atof-blade-2a/dp/2137123,distribution
+F2/F3 0287003.PXCN,1,2,5,.264,ex,https://uk.farnell.com/littelfuse/0287003-pxcn/fuse-atof-blade-3a/dp/2137125,distribution
+K1 G5LE-14 DC12,1,1,1,1.48,ex,https://uk.farnell.com/aratas-formerly-omron-components/g5le-14-dc12/relay-spdt-250vac-30vdc-10a/dp/9949798,supervisor
+K2 SIL05-1A72-71L,0,1,1,4.22,ex,https://uk.farnell.com/standexmeder/sil05-1a72-71l/relay-reed-spst-no-200v-1a-tht/dp/1079456,supervisor
+APEM 1212C6 stop NC,1,1,1,3.65,ex,https://uk.farnell.com/c/switches-relays/switches/standard-pushbutton-switches?brand=apem&product-range=1200-series,supervisor
+APEM 1213C2 arm NO,1,1,1,5.18,ex,https://uk.farnell.com/c/switches-relays/switches/standard-pushbutton-switches?brand=apem&product-range=1200-series,supervisor
+U1 TL7712ACP,1,1,1,.934,ex,https://www.mouser.co.uk/c/semiconductors/power-management-ics/supervisory-circuits/?minimum+operating+temperature=0+C&mounting+style=Through+Hole&package+%2F+case=PDIP-8,supervisor
+U2 CD4013BE,1,1,1,.601,ex,https://uk.farnell.com/texas-instruments/cd4013be/flip-flop-d-45ns-24mhz-pdip-14/dp/3119947,supervisor
+U3 CD40106BE,1,1,1,.55,ex,https://uk.farnell.com/texas-instruments/cd40106be/inverter-hex-schmitt-trigger-pdip/dp/3120105,supervisor
+U4 LM339N/NOPB,1,1,1,1.14,ex,https://uk.farnell.com/texas-instruments/lm339n-nopb/ic-comparator-quad/dp/3118458,supervisor
+Q1/Q3 2N7000,2,2,5,.556,ex,https://uk.farnell.com/onsemi/2n7000/mosfet-n-channel-200ma-60v-to/dp/9845178,supervisor
+Q2 IRF4905PBF,1,1,1,1.94,ex,https://uk.farnell.com/infineon/irf4905pbf/mosfet-p-ch-55v-74a-to-220ab/dp/8648190,supervisor
+Motor isolation STPS5L40,1,1,1,.718,ex,https://uk.farnell.com/stmicroelectronics/stps5l40/schottky-rect-single-5a-40v-do/dp/3130133,distribution
+HS50 3R3 J,1,1,1,4.70,ex,https://uk.farnell.com/c/passive-components/resistors-fixed-value/prl/results?brand=arcol&resistance=3-3ohm,supervisor
+EEUFR1A472L,1,1,1,1.69,ex,https://uk.farnell.com/panasonic/eeufr1a472l/cap-4700-f-10v-20/dp/1800629,distribution
+Wago 221-415,3,3,1,.959,ex,https://uk.farnell.com/c/connectors?brand=wago&product-range=wago-221-series,distribution
+Pilot perfboard small passives TL431B and diodes,1,1,1,6.00,allowance,,supervisor
+Low voltage wire strain relief enclosure and thermal mounting,1,1,1,12.00,allowance,,distribution
+Supervisor extra enclosure and heat spreader,1,1,1,3,allowance,,supervisor
+Manual-only 180585 bench switch,1,1,1,4.06,ex,https://www.almsolutions.co.uk/switches/toggle-switches/momentary-on-off-toggle-switch-12v-15a-on-flash,bench

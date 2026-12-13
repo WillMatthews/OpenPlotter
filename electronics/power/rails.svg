@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="766" viewBox="0 0 1160 766">
+<title>External DC power, supervised restart option</title>
+<desc>Power flows from a fused 12 volt external supply through a relay and precharge resistor to three protected outputs. USB powers the transport logic separately. A chart shows the least estimated pen voltage for each wire and reservoir option.</desc>
+<style>
+text{font-family:'DejaVu Sans',sans-serif;fill:#173944;font-size:15px}
+.a{font-weight:bold;font-size:18px}.b{font-weight:bold;letter-spacing:1.7px;font-size:13px}
+.w{fill:white}.teal{fill:#05796f}.orange{fill:#bd572e}.grey{fill:#53727a}
+path{stroke-width:3;fill:none;stroke:#3b626d;stroke-linejoin:round}
+</style>
+<rect width="1160" height="766" fill="#f1eee7"/>
+<rect width="1160" height="77" fill="#173944"/>
+<text x="34" y="47" class="w a" style="font-size:24px">DC distribution   /   assisted bench</text>
+<text x="1127" y="45" class="w b" text-anchor="end">OPENPLOTTER    •    MANUAL LIFTS</text>
+<rect x="20" y="97" width="1120" height="402" rx="14" fill="#fff"/>
+<text x="43" y="128" class="b teal">01   /   POWER FLOW</text>
+<text x="1116" y="128" text-anchor="end" class="grey">Pin 1 positive on A.J1, A.J2 and B.J3   •   common returns omitted</text>
+<path d="M185 220H620V392H667M620 220V186H856M620 287H667M795 287H856M795 392H856"/>
+<path d="M249 219V336H290M364 331V255" style="stroke:#b57933;stroke-dasharray:7 5"/>
+<rect x="43" y="185" width="146" height="70" rx="8" fill="#173944"/>
+<text x="116" y="212" class="a w" text-anchor="middle">12 V   /   5 A</text>
+<text x="116" y="237" class="w" text-anchor="middle">GST60A12</text>
+<rect x="208" y="203" width="82" height="34" rx="6" fill="#ece8e0"/>
+<text x="249" y="225" text-anchor="middle">F0   4 A</text>
+<rect x="314" y="185" width="101" height="70" rx="8" fill="#d3ebe6"/>
+<text x="364" y="212" class="a" text-anchor="middle">K1</text>
+<text x="364" y="237" text-anchor="middle">relay</text>
+<rect x="439" y="185" width="151" height="70" rx="8" fill="#d3ebe6"/>
+<text x="514" y="212" class="a" text-anchor="middle">3.3 Ω start</text>
+<text x="514" y="237" text-anchor="middle">Q2 bypass</text>
+<path d="M512 305V255" style="stroke:#b57933;stroke-dasharray:7 5"/>
+<rect x="287" y="305" width="303" height="73" fill="#f8e5c1" rx="8"/>
+<text x="438" y="333" class="a" text-anchor="middle">Manual re-arm</text>
+<text x="438" y="359" text-anchor="middle">12 V reset + four voltage checks</text>
+<rect x="43" y="308" width="161" height="30" rx="15" fill="#be5029"/>
+<rect x="43" y="349" width="161" height="30" rx="15" fill="#007d71"/>
+<text x="123" y="328" text-anchor="middle" class="w b">STOP   /   NC</text>
+<text x="123" y="369" text-anchor="middle" class="w b">ARM   /   NO</text>
+<text x="43" y="419" class="grey">STOP interrupts the coil directly.</text>
+<text x="43" y="443" class="grey">After loss, inspect and re-arm. Discard the job and re-home.</text>
+<rect x="658" y="168" width="165" height="36" rx="6" fill="#ece8e0"/>
+<text x="740" y="191" text-anchor="middle">F1   2 A   +   diode</text>
+<rect x="651" y="265" width="123" height="44" rx="6" fill="#d3ebe6"/>
+<rect x="651" y="370" width="123" height="44" rx="6" fill="#d3ebe6"/>
+<text x="712" y="293" text-anchor="middle">Buck A</text>
+<text x="712" y="398" text-anchor="middle">Buck B</text>
+<path d="M774 287H795M774 392H795"/>
+<rect x="789" y="269" width="78" height="36" rx="6" fill="#ece8e0"/>
+<rect x="789" y="374" width="78" height="36" rx="6" fill="#ece8e0"/>
+<text x="828" y="292" text-anchor="middle">F2   3 A</text>
+<text x="828" y="397" text-anchor="middle">F3   3 A</text>
+<path d="M867 287H902M867 392H902M856 186H902"/>
+<rect x="895" y="154" width="221" height="65" rx="8" fill="#173944"/>
+<text x="911" y="181" class="a w">A.J1    /   axes</text>
+<text x="911" y="204" class="w">12 V branch</text>
+<rect x="895" y="246" width="221" height="83" rx="8" fill="#173944"/>
+<text x="911" y="272" class="a w">A.J2    /   pen + logic</text>
+<text x="911" y="295" class="w">5.16–5.20 V at buck</text>
+<text x="911" y="317" class="w">+ 4,700 µF at input</text>
+<rect x="895" y="358" width="221" height="69" rx="8" fill="#173944"/>
+<text x="911" y="387" class="a w">B.J3    /   rollers</text>
+<text x="911" y="409" class="w">5.05–5.10 V at buck</text>
+<text x="1112" y="467" class="teal" text-anchor="end">B logic via USB   •   B.J4 empty   •   B.J14 dry contact only</text>
+<rect x="20" y="517" width="1120" height="228" fill="#fff" rx="14"/>
+<text x="43" y="550" class="b teal">02   /   PEN VOLTAGE UNDER AN ASSUMED 0.8 A START</text>
+<text x="1114" y="550" class="grey" text-anchor="end">Calculated minima   •   axis starts at 4.0 V</text>
+<path d="M370 573H1070M370 609H1070M370 645H1070M370 681H1070" style="stroke:#efece4;stroke-width:15"/>
+<path d="M370 573H536.6M370 609H862.8M370 681H897.8" style="stroke:#cf764a;stroke-width:15"/>
+<path d="M370 645H952.4" style="stroke:#21897e;stroke-width:15"/>
+<path d="M930 558V700" style="stroke:#173944;stroke-width:2;stroke-dasharray:4 3"/>
+<text x="43" y="578">Old lead   /   470 µF only</text>
+<text x="43" y="614">Old lead   /   larger reservoir</text>
+<text x="43" y="650" class="teal">0.16 Ω lead   /   larger reservoir</text>
+<text x="43" y="686">Same   /   slower regulator response</text>
+<text x="552" y="578">4.238 V</text><text x="792" y="614" class="w">4.704 V</text>
+<text x="966" y="650" class="teal">4.832 V</text><text x="826" y="686" class="w">4.754 V</text>
+<text x="370" y="724" class="grey">4.0</text><text x="650" y="724" text-anchor="middle" class="grey">4.4</text>
+<text x="930" y="724" text-anchor="middle">4.8 V minimum</text>
+<text x="1070" y="724" text-anchor="end" class="grey">5.0</text>
+</svg>
