@@ -2,8 +2,8 @@
 
 import socket
 import sys
+import time
 from select import select
-from time import monotonic, sleep
 
 POLL_SECONDS = 5
 MAX_ACK_SECONDS = 300
@@ -24,7 +24,8 @@ def require_park(status):
 
 
 class Controller:
-    def __init__(self, connection):
+    def __init__(self, connection, *, clock=time):
+        self.clock = clock
         self.sock = connection
         # Keep partial lines across timeouts. A socket.makefile() reader becomes
         # unusable after the first timeout, even if motion is still progressing.
@@ -32,7 +33,7 @@ class Controller:
 
     def receive(self, deadline):
         while b"\n" not in self.buffer:
-            remaining = deadline - monotonic()
+            remaining = deadline - self.clock.monotonic()
             if remaining <= 0:
                 raise TimeoutError("controller did not respond")
             self.sock.settimeout(remaining)
@@ -53,7 +54,7 @@ class Controller:
         return line
 
     def wait_state(self, target, allowed=()):
-        deadline = monotonic() + 15
+        deadline = self.clock.monotonic() + 15
         while True:
             self.sock.sendall(b"?")
             while True:
@@ -67,29 +68,29 @@ class Controller:
                 return line
             if state not in allowed:
                 raise RuntimeError(f"unexpected state: {line}")
-            sleep(0.1)
+            self.clock.sleep(0.1)
 
     def wait_ack(self):
         # G4 drains the planner first. A queue of fifteen page diagonals at
         # 20 mm/s can take over four minutes. Check liveness without replay.
-        limit = monotonic() + MAX_ACK_SECONDS
-        deadline = monotonic() + POLL_SECONDS
+        limit = self.clock.monotonic() + MAX_ACK_SECONDS
+        deadline = self.clock.monotonic() + POLL_SECONDS
         probing = acknowledged = False
-        while monotonic() < limit:
+        while self.clock.monotonic() < limit:
             try:
                 line = self.receive(min(deadline, limit))
             except TimeoutError:
-                if probing or monotonic() >= limit:
+                if probing or self.clock.monotonic() >= limit:
                     raise TimeoutError("missing controller response") from None
                 self.sock.sendall(b"?")
                 probing = True
-                deadline = monotonic() + POLL_SECONDS
+                deadline = self.clock.monotonic() + POLL_SECONDS
                 continue
             if line.startswith("<"):
                 if not line.startswith(("<Run|", "<Idle|")):
                     raise RuntimeError(f"unexpected state: {line}")
                 probing = False
-                deadline = monotonic() + POLL_SECONDS
+                deadline = self.clock.monotonic() + POLL_SECONDS
             elif line == "ok":
                 if acknowledged:
                     raise RuntimeError("duplicate acknowledgement")
