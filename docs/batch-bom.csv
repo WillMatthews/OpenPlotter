@@ -1,0 +1,22 @@
+stage,item,quantity,unit_gbp,line_gbp,basis,source,fit_or_risk
+Hand,metals4U EN3B 8 mm bright rod 1 m,1,3.30,3.30,listed inc VAT,https://www.metals4u.co.uk/materials/mild-steel/mild-steel-round/round-bright/3070-p,Cut 316 + 316 + 334 mm. Verify straightness and actual bearing fit
+Hand,Printertree HP RL1-2593 and RM1-4006 kit,2,15.00,30.00,listed VAT status unclear,https://printertree.uk/kitm1132feed-paper-feed-repair-kit-hp-laserjet-pro-p1102-m1132-m1136.html,Two stations across X. Measure one kit first. Donor geometry requires new hubs or revised side plates
+Hand,Simply Bearings EPDM 16 mm ID x 2 mm section,20,0.35,7.00,rounded allowance at 20+ tier,https://www.simplybearings.co.uk/products/2x16-epdm,Four printed separator and relay hubs with five rings each. No D pickup tread
+Hand,Magazine sheet stock and springs,1,10.00,10.00,allowance,,Use smooth offcuts and adjustable pad springs
+Hand,Feed bushes retainers and mounting hardware,1,8.00,8.00,allowance,,Run unloaded before adding pressure
+Catch,Spare 8 mm rod from base pair,1,0.00,0.00,reuse,https://www.harfington.com/en-gb/products/p-1747393,Output shaft 390 mm. Allow 400 mm stock. Add 3.30 for another EN3B metre if unavailable
+Catch,B and Q drawn 4 mm steel bar 1 m,1,4.10,4.10,listed,https://www.diy.com/departments/varnished-drawn-steel-round-bar-l-1m-dia-4mm/254206_BQ.prd,Two 240 mm pivots plus two 24 mm pins. Check varnished OD and free rotation
+Catch,RS 582-040 EPDM 12 mm ID x 2 mm section bag of ten,1,9.50,9.50,listed inc VAT,https://uk.rs-online.com/web/p/gaskets-o-rings/0582040,Trial grooved 8 mm bore hubs with three rings each. Loaded OD must match 16 mm
+Catch,Free pinch wheels 4 x 11 x 16 mm pair,1,11.00,11.00,allowance,https://digitalzakka.com/product/4x11x16mm-pinch-roller-wheel-for-vinyl-cutting-plotter/,Import dimensional reference only. Verify running bearing and delivered price
+Catch,Tray fasteners and pivot retainers,1,5.00,5.00,allowance,,Check tray support on shelf
+Control,Pico W SC0918,1,5.80,5.80,listed,https://thepihut.com/products/raspberry-pi-pico-w,Feeder and tray only. Bare board needs headers. Software required
+Control,Adafruit DRV8833 ADA3297,2,5.40,10.80,listed,https://thepihut.com/collections/maker-store/products/adafruit-drv8833-dc-stepper-motor-driver-breakout-board,Two brushed motors per board. Check peak current with actual load
+Control,The Pi Hut N20 298 to 1 SKU 102309,4,5.00,20.00,listed,https://thepihut.com/products/micro-metal-gearmotor?variant=35654648273,Pickup separator relay and exit. Verify coupler space and add index feedback
+Control,M5Stack SG90 A076,4,5.30,21.20,listed,https://thepihut.com/products/m5stack-sg90-servo,Relay lift and eject lift plus two wings. Verify torque and link travel
+Control,Kunkune 24 V to 5 V buck advertised 5 A,1,3.45,3.45,listed sale,https://kunkune.co.uk/shop/dc-to-dc-converters/dc-dc-24v-12v-to-5v-5a-step-down-power-supply/,Bench candidate only. Validate sustained and transient loads including servo stalls
+Control,Drive adapters and accessory wiring,1,15.00,15.00,allowance,,Includes hardware headers terminals power protection and linkage stock
+Sense,The Pi Hut 3 mm IR beam pair 102874,5,2.60,13.00,listed,https://thepihut.com/collections/motion-sensors/products/ir-break-beam-sensor-3mm-leds,Stock two registration exit and drop. Test contrast through white paper
+Sense,The Pi Hut roller lever switch 103574,7,1.70,11.90,listed,https://thepihut.com/collections/the-pi-hut/products/micro-switch-w-roller-lever-three-terminal,Pickup index two lifts and both ends of two wings
+Sense,Farnell 3152856 TSAL6200 five emitters,1,2.40,2.40,estimated VAT on displayed 2.00 ex VAT pack,https://uk.farnell.com/vishay/tsal6200/infrared-emitter-940nm-t-1-3-4/dp/3152856,Experimental analogue double-sheet channel
+Sense,Farnell 1045526 TEFT4300 five phototransistors,1,3.60,3.60,estimated VAT on 3.00 ex VAT pack,https://uk.farnell.com/vishay/teft4300/phototransistor-t1/dp/1045526,Requires analogue conditioning and per-stock qualification
+Sense,Input expansion and sensor passives,1,8.00,8.00,allowance,,Allow for I2C GPIO expander and pull-ups
