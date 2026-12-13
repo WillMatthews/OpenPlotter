@@ -2,7 +2,9 @@
 
 An A4 landscape pen plotter for a shelf. Two grit wheels on one driven shaft move the paper through a front slot. A future carriage moves the pen across the sheet.
 
-![Paper drive with the belt drive on the right](docs/rig.png)
+![OpenPlotter enclosure design study](docs/openplotter.png)
+
+[Cabinet design, glazing and assembly](docs/enclosure.md) · [Paper drive render](docs/rig.png)
 
 **M1 · Paper drive prototype.** This is a digital fit study. No physical tracking results yet. Start with the [bench notes](docs/bench.md) and [cost worksheet](docs/m1-bom.csv) before ordering parts. The [original brief](Grit-wheel%20A4%20pen%20plotter%20spec.md) describes the full machine.
 
