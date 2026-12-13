@@ -6,6 +6,8 @@
 
 [All GBP line items](ledger.csv) · [Additional price inputs](inputs.csv) · [Calculator](compare.py) · [Board quantities and sources](../../electronics/assembly/parts.md)
 
+The separate [£153.71 printed-end study](../lean/README.md) changes the support, controller and pinches. Keep that experimental basket separate from these totals.
+
 ## Compare complete selections
 
 Each row prices one separate selection from scratch. **Do not add rows together.** The first two preserve earlier worksheet assumptions. Both pocket builds retain manual release, transfer and exit controls. Neither includes a working automatic queue.

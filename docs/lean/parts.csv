@@ -1,0 +1,24 @@
+id,description,qty,unit_gbp,basis,availability,source
+4427-084,hardened chromed Ø8 × 400 C1045,1,7.75,net,in stock,https://www.technobotsonline.com/hardened-and-chromed-steel-rod-8mm-x-400mm.html
+4255-080,"608ZZ, 8 × 22 × 7",2,0.63,net,in stock,https://www.technobotsonline.com/miniature-model-bearing-608zz-8x22x7.html
+4609-065,"zinc plated steel collars, 8 × 16 × 8, M4 screw",4,0.86,net,in stock,https://www.technobotsonline.com/zinc-collar-8x16x8mm.html
+6001-002,"20T, 5 mm bore for both motors",2,1.48,net,in stock,https://www.technobotsonline.com/20-tooth-5mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html
+6001-046,"60T, 8 mm bore for Y",1,3.90,net,in stock,https://www.technobotsonline.com/60-tooth-8mm-bore-2mm-pitch-gt2-pulley-with-for-6mm-belts.html
+6001-390,"Y loop, 220 × 6",1,1.34,net,in stock,https://www.technobotsonline.com/6mm-wide-gt2-2gt-2mm-pitch-rounded-tooth-profile-220mm-closed-belt.html
+6001-596,"X open belt, 1 m × 6",1,1.61,net,in stock,https://www.technobotsonline.com/6mm-wide-gt2-2gt-2mm-pitch-rounded-tooth-profile-1m-long-open-belt.html
+6001-090,"20T idler with bearings, 5 mm bore",1,1.68,net,in stock,https://www.technobotsonline.com/20-tooth-5mm-bore-2mm-pitch-gt2-toothed-idler-pulley-for-6mm-belts.html
+6000-341,400 MGN12R plus one H carriage,1,19.85,net,in stock,https://www.technobotsonline.com/400mm-mgn12r-mgn12h-linear-slide-rail-and-carriage.html
+4452-001,"20 × 20 plain TechnoBeam, 1 m",1,6.42,net,in stock,https://www.technobotsonline.com/technobeam-1000mm-long-clear-anodised-beam.html
+4452-083,M3 slide nuts,20,0.06,net,in stock,https://www.technobotsonline.com/technobeam-m3-slide-t-nut.html
+4452-085,M5 slide nuts,20,0.06,net,in stock,https://www.technobotsonline.com/technobeam-m5-slide-t-nut.html
+4255-038,624ZZ upper wheel bearings,4,0.69,net,in stock,https://www.technobotsonline.com/miniature-model-bearing-624zz-4x13x5.html
+5115-103,10 cm square cut-down solder board,1,1.15,net,in stock,https://www.technobotsonline.com/makertronics-single-sided-prototype-pcb-10-x-10cm.html
+silicone,12 × 15 mm silicone metre,1,6.70,retail,117 shown,https://www.themaltmiller.co.uk/product/platinum-cured-silicone-tubing-12mm-id-15mm-od/
+motors,105288 SL42STH40-1684A plus cable,2,12.00,retail,4 shown,https://thepihut.com/collections/new-products-maker/products/nema-17-stepper-motor-42mm-x-40mm
+servo,Micro SG90 single,1,2.35,variant,select 1pc and verify,https://kunkune.co.uk/shop/on-sale/micro-servo-motor-sg90/
+controller,30-pin WROOM DOIT,1,4.90,retail,add to basket,https://kunkune.co.uk/shop/esp32-esp8266/esp32-wroom-30-pins-nodemcu-development-board-wifi-bluetooth/
+drivers,DRV8825 with heatsink,2,2.45,retail,add to basket,https://kunkune.co.uk/shop/servo-motors-and-shields/drv8825-stepper-motor-driver-with-heatsink/
+cover,Printed guards feet fixings,1,8.00,allowance,original economy allowance,../builds.csv
+film,3M PSA sheet,1,5.90,variant,select 50 micron and verify,https://workshopheaven.com/3m-aluminium-oxide-micro-finishing-film/
+brick24,TP2448,1,9.92,retail,155 shown at £8.27 ex VAT,https://cpc.farnell.com/tiger-power-supplies/tp2448/power-supply-24v-2a-48w-uk-2-5mm/dp/PW05878?fi=wp
+buck5,WAV-29035 board only,1,2.80,retail,in stock,https://thepihut.com/collections/voltage-regulators-buck-converters/products/dc-dc-buck-mini-module-3-3v-5v

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1340" height="930" viewBox="0 0 1340 930">
+<title>Alternative hand-fed parts prices and an end-supported steel X rail</title>
+<g font-family="DejaVu Sans,sans-serif">
+<rect x="0" y="0" width="1340" height="930" fill="#faf8f1"/>
+<rect x="0" y="0" width="1340" height="96" fill="#193345"/>
+<text x="48" y="60" font-size="34" text-anchor="start" fill="#faf8f1" font-weight="700">One sheet at a time</text>
+<text x="1292" y="56" font-size="19" text-anchor="end" fill="#faf8f1" font-weight="600">A4   /   260 × 195 mm   /   HAND FEED</text>
+<text x="46" y="146" font-size="24" text-anchor="start" fill="#193345" font-weight="700">01   Parts cost before delivery</text>
+<rect x="770" y="128" width="22" height="18" fill="#16786e"/>
+<text x="802" y="144" font-size="17" text-anchor="start" fill="#193345" font-weight="400">UK listings</text>
+<rect x="951" y="128" width="22" height="18" fill="#d38c24"/>
+<text x="983" y="144" font-size="17" text-anchor="start" fill="#193345" font-weight="400">Variants</text>
+<rect x="1132" y="128" width="22" height="18" fill="#b8d9d9"/>
+<text x="1164" y="144" font-size="17" text-anchor="start" fill="#193345" font-weight="400">Allowances</text>
+<text x="45" y="221" font-size="19" text-anchor="start" fill="#193345" font-weight="400">400 rail + beam</text>
+<rect x="340" y="198" width="514.42" height="32" fill="#16786e"/>
+<rect x="854.42" y="198" width="35.0625" height="32" fill="#d38c24"/>
+<rect x="889.483" y="198" width="148.75" height="32" fill="#b8d9d9"/>
+<text x="1160" y="221" font-size="21" text-anchor="end" fill="#193345" font-weight="700">£164.29</text>
+<text x="45" y="275" font-size="19" text-anchor="start" fill="#193345" font-weight="400">Printed ends</text>
+<rect x="340" y="252" width="469.455" height="32" fill="#16786e"/>
+<rect x="809.455" y="252" width="35.0625" height="32" fill="#d38c24"/>
+<rect x="844.518" y="252" width="148.75" height="32" fill="#b8d9d9"/>
+<text x="1160" y="275" font-size="21" text-anchor="end" fill="#193345" font-weight="700">£153.71</text>
+<text x="45" y="329" font-size="19" text-anchor="start" fill="#193345" font-weight="400">Printed ends + offcuts</text>
+<rect x="340" y="306" width="469.455" height="32" fill="#16786e"/>
+<rect x="809.455" y="306" width="35.0625" height="32" fill="#d38c24"/>
+<rect x="844.518" y="306" width="123.25" height="32" fill="#b8d9d9"/>
+<text x="1160" y="329" font-size="21" text-anchor="end" fill="#193345" font-weight="700">£147.71</text>
+<text x="45" y="383" font-size="19" text-anchor="start" fill="#193345" font-weight="400">Beam + reused motors</text>
+<rect x="340" y="360" width="412.42" height="32" fill="#16786e"/>
+<rect x="752.42" y="360" width="35.0625" height="32" fill="#d38c24"/>
+<rect x="787.483" y="360" width="148.75" height="32" fill="#b8d9d9"/>
+<text x="1160" y="383" font-size="21" text-anchor="end" fill="#193345" font-weight="700">£140.29</text>
+<path d="M977.5,185 L977.5,402" stroke="#193345" fill="none" stroke-width="1.5"/>
+<text x="977.5" y="181" font-size="16" text-anchor="middle" fill="#193345" font-weight="700">£150</text>
+<text x="45" y="442" font-size="18" text-anchor="start" fill="#456570" font-weight="400">Known shipping and handling add £23.43 in each example. Silicone delivery and unpriced items still need quotes.</text>
+<path d="M46,474 L1290,474" stroke="#456570" fill="none" stroke-width="1.5"/>
+<text x="46" y="521" font-size="24" text-anchor="start" fill="#193345" font-weight="700">02   Replace the 2020 beam with two printed ends</text>
+<text x="1290" y="519" font-size="17" text-anchor="end" fill="#456570" font-weight="400">Plan view    /    rear at top    /    mm</text>
+<rect x="56.4" y="560" width="11.8" height="170" fill="#193345"/>
+<rect x="88.85" y="607" width="135.7" height="59" fill="#16786e"/>
+<circle cx="205.375" cy="636" r="7" fill="#faf8f1"/>
+<circle cx="171.45" cy="636" r="7" fill="#faf8f1"/>
+<rect x="1271.8" y="560" width="11.8" height="170" fill="#193345"/>
+<rect x="1115.45" y="607" width="135.7" height="59" fill="#16786e"/>
+<circle cx="1134.625" cy="636" r="7" fill="#faf8f1"/>
+<circle cx="1168.55" cy="636" r="7" fill="#faf8f1"/>
+<rect x="80" y="666" width="1180" height="23.6" fill="#94a8b3"/>
+<rect x="112.875" y="643" width="8" height="46" fill="#193345"/>
+<rect x="186.625" y="643" width="8" height="46" fill="#193345"/>
+<rect x="1145.38" y="643" width="8" height="46" fill="#193345"/>
+<rect x="1219.12" y="643" width="8" height="46" fill="#193345"/>
+<rect x="603.035" y="674" width="133.93" height="30" fill="#193345"/>
+<rect x="616.9" y="704" width="106.2" height="12" fill="#d38c24"/>
+<rect x="652.3" y="716" width="35.4" height="111" fill="#d38c24"/>
+<circle cx="670" cy="834" r="17" fill="#d38c24"/>
+<path d="M190.625,579 L1149.38,579" stroke="#456570" fill="none" stroke-width="1.5"/>
+<path d="M190.625,574 L190.625,604" stroke="#456570" fill="none" stroke-width="1.5"/>
+<path d="M1149.38,574 L1149.38,604" stroke="#456570" fill="none" stroke-width="1.5"/>
+<text x="670" y="569" font-size="17" text-anchor="middle" fill="#193345" font-weight="600">325 between inner screw centres</text>
+<text x="670" y="633" font-size="18" text-anchor="middle" fill="#456570" font-weight="400">Open span behind the guide</text>
+<text x="260" y="756" font-size="18" text-anchor="start" fill="#193345" font-weight="700">400 mm steel rail</text>
+<path d="M284,732 L267,688" stroke="#456570" fill="none" stroke-width="1.5"/>
+<text x="260" y="785" font-size="17" text-anchor="start" fill="#456570" font-weight="400">Four M3 rail screws</text>
+<path d="M254,778 L190.625,689" stroke="#456570" fill="none" stroke-width="1.5"/>
+<text x="856" y="753" font-size="18" text-anchor="start" fill="#193345" font-weight="700">Original pen carriage</text>
+<path d="M847,746 L718,704" stroke="#456570" fill="none" stroke-width="1.5"/>
+<text x="856" y="784" font-size="17" text-anchor="start" fill="#456570" font-weight="400">M5 holes underneath each end</text>
+<path d="M1151,778 L1168.55,640" stroke="#456570" fill="none" stroke-width="1.5"/>
+<text x="983" y="834" font-size="18" text-anchor="middle" fill="#193345" font-weight="600">Pen at Y−9    ·    working X from −130 to +130</text>
+<rect x="0" y="866" width="1340" height="64" fill="#193345"/>
+<text x="47" y="907" font-size="19" text-anchor="start" fill="#faf8f1" font-weight="600">Keep the 3:1 paper drive. Test rail twist under load and measure both sheet edges over 200 complete returns.</text>
+</g></svg>

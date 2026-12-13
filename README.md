@@ -16,6 +16,8 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 
 ## Choose the hardware
 
+The [lowest-cost hand-fed study](docs/lean/README.md) uses printed rail supports and sleeve rollers. Allow **£153.71 for parts**, or £147.71 with suitable offcuts, plus at least £23.43 delivery. The electronics and loaded rail need bench trials.
+
 A [lean hand-fed build](docs/lean.md) keeps the glazed cover and rail at **£197.48 in parts** plus £24.53 known delivery. This uses a longer hand-feed rail. For the top loader check the [separate accessory power estimate](docs/aux-power.md).
 
 ![Paper drive ratio choices](docs/hardware/ratios.jpg)
