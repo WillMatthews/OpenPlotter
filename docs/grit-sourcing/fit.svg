@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430" role="img" aria-labelledby="name desc">
+<title id="name">Rail grit wheel purchasing dimensions</title>
+<desc id="desc">End view of a coated 16 mm core with an 8 mm bore, the right grip at the A4 paper edge, and a diagram comparing M4 screw lengths against the core wall.</desc>
+<style>
+text {font-family:DejaVu Sans, sans-serif; fill:#183747; font-size:17px}
+.head {font-weight:bold;font-size:21px}
+.small {font-size:15px}
+.line {stroke:#355965;stroke-width:1.6;fill:none}
+.dash {stroke:#617882;stroke-dasharray:5 4;stroke-width:1.5}
+</style>
+<rect width="1080" height="430" rx="16" fill="#f4f3ed"/>
+<path d="M0 16 Q0 0 16 0 H1064 Q1080 0 1080 16 V62 H0Z" fill="#183747"/>
+<text x="25" y="40" style="font-size:24px;fill:white;font-weight:bold">Rail   /   Buying two driven wheels</text>
+<text x="1053" y="39" text-anchor="end" style="fill:#a7d5cc">Millimetres   •   Nominal, no tolerances</text>
+<path d="M352 84V405 M709 84V405" stroke="#c4cfc9"/>
+<g text-anchor="middle">
+<text x="176" y="104" class="head">Finished diameter</text>
+<circle cx="176" cy="251" r="99.6" fill="#e79738"/>
+<circle cx="176" cy="251" r="96" fill="#32736e"/>
+<circle cx="176" cy="251" r="48" fill="#f4f3ed"/>
+<text x="176" y="257" class="head">Ø8</text>
+<text x="176" y="190" style="fill:white">Ø16 core</text>
+<path class="line" d="M76.4 244V130 M275.6 244V130 M76.4 139H275.6"/>
+<rect x="106" y="124" width="140" height="27" rx="6" fill="#f4f3ed"/>
+<text x="176" y="144">16.20–16.80</text>
+<text x="176" y="383">0.10–0.40 radial build</text>
+<text x="176" y="406" class="small">Shown at 16.60 finished</text>
+
+<text x="531" y="104" class="head">Right track at X143</text>
+<rect x="367" y="149" width="230" height="197" fill="#fff" stroke="#c3c6c1"/>
+<path d="M367 248h231" class="dash"/>
+<path d="M423 156v-19h216v19 M423 137v213 M639 137v213" class="line"/>
+<rect x="468" y="119" width="126" height="27" rx="4" fill="#f4f3ed"/>
+<text x="531" y="139">18 deck cut</text>
+<rect x="465" width="132" y="153" height="192" rx="12" fill="#c9dfdb" stroke="#32736e" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="483" y="189" width="96" height="122" rx="4" fill="#32736e" stroke="#e79738" stroke-width="4"/>
+<text x="531" y="177" class="small">11 pinch</text>
+<text x="531" y="245" class="head" style="fill:white">8</text>
+<text x="531" y="269" style="fill:white">grit</text>
+<path d="M579 302h18m-9-2 16-35h20 M597 148v201" stroke="#be532b" fill="none" stroke-width="2"/>
+<text x="662" y="263" style="fill:#ad4a26;font-weight:bold">1.5</text>
+<text x="531" y="383">Centred 297 wide sheet</text>
+<text x="531" y="406" class="small">A4 edge at X148.5</text>
+
+<text x="894" y="104" class="head">Solid shaft • M4 lock</text>
+<rect x="735" width="319" y="294" height="51" fill="#c9dfdb"/>
+<path d="M735 198H1054V294H735Z" fill="#32736e"/>
+<path d="M735 198H1054" stroke="#e79738" stroke-width="5"/>
+<path d="M769 150h77v144h-77Z" fill="#b34f29"/>
+<path d="M948 222h77v72h-77Z" fill="#dbe5e4"/>
+<path d="M796 150v24h24v-24 M974 222v24h24v-24" fill="#183747"/>
+<text x="807" y="138">M4 × 6</text>
+<text x="985" y="138">M4 × 3</text>
+<text x="808" y="265" style="fill:white">+2</text>
+<text x="986" y="274">−1</text>
+<path d="M887 202v86 M881 203h12 M881 287h12" stroke="#f4f3ed" stroke-width="1.6"/>
+<text x="910" y="251" style="fill:white">4</text>
+<text x="893" y="326">Shaft</text>
+<text x="893" y="383">Check corners and recess</text>
+<text x="893" y="406" class="small">Screw profiles simplified</text>
+</g>
+</svg>

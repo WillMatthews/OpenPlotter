@@ -1,6 +1,6 @@
 # Buying and matching the two grit wheels
 
-**The first pair of lower wheels costs £7.96 before delivery.** Put a single layer of 50 μm aluminium oxide film on each of two steel collars and test them on the [hand jig](jig.md). If the [lean build](lean.md) already supplies the collars, only the £5.90 sheet is extra. No cutter spare I found documents a matched pair with an 8 mm bore, 8 mm face and suitable pitch diameter. If the wrap produces a periodic error, the most promising way to keep the existing geometry is a UK quote for directly coated, matched metal wheels.
+**Allow £8.50 for the wrapped pair in the Rail order.** The individual Technobots listing below gives £7.96 with film before delivery. Check the [commercial wheel comparison](grit-sourcing/) for another listing, cutter spares and screw lengths. Put a single layer of 50 μm aluminium oxide film on each of two steel collars and test them on the [hand jig](jig.md). If the [lean build](lean.md) already supplies the collars, only the £5.90 sheet is extra. No cutter spare I found documents a matched pair with an 8 mm bore, 8 mm face and suitable pitch diameter. If the wrap produces a periodic error, the most promising way to keep the existing geometry is a UK quote for directly coated, matched metal wheels.
 
 [![Right wheel dimensions, contact with the edge of A4, collar and deck section, and two 52 by 8 blanks to trim](grit-sourcing.svg)](grit-sourcing.svg)
 
