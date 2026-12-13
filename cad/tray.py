@@ -9,6 +9,8 @@ DEST = OUT / "tray"
 AXIS_X = 156
 AXIS_Z = 50
 EXIT_Y = -61
+INNER = 96
+FLOOR_Z = -18
 
 
 def along_y(x, y, z, length, d):
@@ -19,7 +21,11 @@ def along_y(x, y, z, length, d):
 
 def leaf():
     # Cut a notch for the free roller in each swinging support.
-    wing = block(139, -165, 52.5, 34, 224, 2.8)
+    wing = block((INNER + 156) / 2, -165, 53, 156 - INNER, 224, 1.8)
+    # The transfer bearing and outer pivot keep a full-thickness seat.
+    wing = wing.union(block(141, -165, 52.5, 30, 224, 2.8))
+    wing = wing.union(block(INNER + 1.5, -165, 52.5, 3, 224, 2.8))
+    wing = wing.edges("|Y and <X").fillet(0.65)
     wing = wing.union(along_y(156, -165, 50, 224, 8))
     wing = wing.cut(along_y(156, -165, 50, 226, 4.3))
     wing = wing.cut(block(140, EXIT_Y, 50, 13, 20, 22))
@@ -38,30 +44,32 @@ def half():
             pocket = pocket.intersect(block(x, -190, -3, 24, 190, 6))
         floor = floor.cut(pocket)
     floor = floor.cut(cq.Workplane("XY", origin=(0, -287, -8)).circle(48).extrude(10))
-    floor = floor.union(block(178, -165, 19, 3.6, 244, 42))
+    floor = floor.union(block(178, -165, 27, 3.6, 244, 58))
     floor = floor.union(block(112, -285, 7, 124, 4, 19))
     for y in (-49, -281):
-        pillar = block(162, y, 27, 23, 6, 58)
-        floor = floor.union(pillar.cut(along_y(AXIS_X, y, AXIS_Z, 8, 4.4)))
+        pillar = block(162, y, 35, 23, 6, 74)
+        floor = floor.union(pillar.cut(along_y(AXIS_X, y, AXIS_Z + 16, 8, 4.4)))
     # Integrate the slotted journals with the outside wall. The original
     # separate uprights had no positive location or fastener at their feet.
-    journal = block(172.8, EXIT_Y, 38, 7.6, 15, 80)
-    journal = journal.cut(block(172.5, EXIT_Y, 64, 12, 8.5, 18))
+    journal = block(172.8, EXIT_Y, 46, 7.6, 15, 96)
+    journal = journal.cut(block(172.5, EXIT_Y, 80, 12, 8.5, 18))
     floor = floor.union(journal)
     for y in (-61, -80):
         for x in (129, 149):
             bore = cq.Workplane("XY", origin=(x, y, -7)).circle(2.25).extrude(6)
             sink = cq.Solid.makeCone(2.25, 4.75, 2.5, cq.Vector(x, y, -4.5))
             floor = floor.cut(bore).cut(sink)
-    return floor
+    return floor.translate((0, 0, FLOOR_Z + 2))
 
 
 def bracket():
-    body = block(140, -48, -14, 36, 88, 4).union(block(140, -70, -9, 36, 44, 6))
+    body = block(140, -23, -14, 36, 38, 4)
+    body = body.union(block(140, -41.4, -19, 36, 2.8, 14))
+    body = body.union(block(140, -66, -24, 36, 52, 4))
     for y in (-22, -61, -80):
         for x in (129, 149):
             body = body.cut(
-                cq.Workplane("XY", origin=(x, y, -18)).circle(2.2).extrude(20)
+                cq.Workplane("XY", origin=(x, y, -27)).circle(2.2).extrude(20)
             )
     return body
 
@@ -97,7 +105,7 @@ def export():
     check({**cabinet, **base})
     for angle in (0, 20, 45, 70, 90):
         parts = tray(angle)
-        parts["stack"] = (block(0, -170, -1.5, 297, 210, 1), "paper", False)
+        parts["stack"] = (block(0, -170, FLOOR_Z + 0.5, 297, 210, 1), "paper", False)
         if angle == 90:
             parts["falling"] = (block(0, -170, 31, 297, 210, 0.1), "paper", False)
         check(parts)

@@ -20,6 +20,8 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 
 The current print area is **260 × 195 mm** on 297 × 210 mm A4. This keeps the pen clear of the pinch wheels. The original 280 mm width remains a stretch goal. Start with 80 gsm stock and a slim 10 mm pen. The plotted artwork is simulated.
 
+See the [plotter community research](docs/community.md), [pen trial](docs/pen-trial.md), [paper sag study](docs/sag.md), [moving clearances](docs/sweep.md) and [virtual plotter](docs/virtual.md) before choosing stock and pens.
+
 The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access and **247 mm of supported projection in front** for the detachable tray. Check a cardboard mock-up before installing the shelf.
 
 The illustrated rail and glazing bring the core estimate to **£232**, or **£262 with a hand-operated tray**. A fully automated version with those parts is estimated at **£435**. The £195 target mix (£398 automated) would need a cheaper guide and cover. Prices exclude shipping, filament and tools. Run `python3 docs/costs.py` for a breakdown. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
@@ -53,8 +55,10 @@ python3.12 -m venv .cad-env
 .cad-env/bin/python cad/plate.py
 .cad-env/bin/python cad/case.py
 .cad-env/bin/python cad/motion.py
+.cad-env/bin/python cad/sweep.py
 .cad-env/bin/python cad/feeder.py
 .cad-env/bin/python cad/tray.py
+.cad-env/bin/python cad/drop_sweep.py
 .cad-env/bin/python cad/batch.py
 .cad-env/bin/python cad/verify.py
 ```

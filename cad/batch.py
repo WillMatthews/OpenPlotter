@@ -5,7 +5,7 @@ from case import cabinet_frame, on_bed
 from feeder import feeder
 from motion import gantry, moving
 from rig import OUT, block, check
-from tray import tray
+from tray import FLOOR_Z, tray
 from verify import check_stl
 
 MESH = OUT.parent / "mesh" / "batch"
@@ -62,7 +62,7 @@ def assembled():
 def export():
     items = assembled()
     items["active"] = (block(0, -34, 54.35, 297, 210, 0.10), "paper", None)
-    items["finished"] = (block(0, -170, -1.8, 297, 210, 0.4), "paper", None)
+    items["finished"] = (block(0, -170, FLOOR_Z + 0.2, 297, 210, 0.4), "paper", None)
     check(items)
     (OUT / "covers").mkdir(parents=True, exist_ok=True)
     for n, (p, _, bed) in covers().items():

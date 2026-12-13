@@ -13,7 +13,11 @@ Two pivoting shelves support the edges of the moving sheet. After the ink dries,
 | Length of floor | 244 |
 | Grit shaft to auxiliary drive centre | 61 |
 | Pivot spacing | 312 |
-| Floor to underside of moving paper | 56.3 |
+| Floor to underside of moving paper | 72.3 |
+| Clear span between wings | 192 |
+| Shoe underside below the normal foot plane | 9 |
+
+The [gravity screen](sag.md) led to wider wings and a lower floor. For a level bench, raise the four cabinet feet on a 9 mm board ending flush with the cabinet front. Support the tray floor independently on a 4 mm pad forward of Y −95. Allow relief for fasteners. The bottom of the two stepped shoes is now at Z −26. Check the 2.8 mm web on each shoe before fitting. Use the shoes for alignment only.
 
 The original permission for 180–210 mm overhang was for a sheet. This rigid tray extends further and needs support. Trial it on a workbench. Do not suspend the assembly over a desk by the printed shoes. Give the floor independent support and check the base is restrained before an elevated trial. Leave room for loading and removal. The tray is a nominal layout. No mounting strength or stability test has been performed.
 
@@ -28,6 +32,8 @@ The original permission for 180–210 mm overhang was for a sheet. This rigid tr
 7. Refit the wings and empty the tray after ten. Try ten full stacks before considering automation. Require exactly ten sheets in order on each run with no corner damage, drag, ink transfer, double drops or manual clearing. Test a blocked wing and a missing sheet separately. Stop and inspect on any fault.
 
 ## Scope
+
+Run `.cad-env/bin/python cad/drop_sweep.py` for the continuous rotation check. It bounds all intermediate positions against the stepped shoe, raised drive, shaft, floor and a flat ten-sheet stack. There are 371 interval checks on one symmetric half. The shaft must be lifted before the wings move.
 
 The generator samples the wings at 0, 20, 45, 70 and 90° and checks a horizontal sheet halfway through the drop. It checks the parked shaft with the cabinet and a paper envelope at both feed limits and at release. It cannot assess paper curl, dynamics or ink. A rigid sheet can pass in CAD while real stock buckles. The wing servos, shaft lift and preload, mount fasteners, sensors, couplers, cable paths and an automatic handoff from the grit nip are unresolved. The [cost study](sourcing.md) assumes a compliant handoff without an additional pinch actuator. Prototype that separately or add the cost of an actuator.
 

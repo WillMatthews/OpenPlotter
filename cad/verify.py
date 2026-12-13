@@ -34,7 +34,7 @@ def verify():
         "economy": 33,
         "batch": 135,
         "case/cabinet": 28,
-        "motion/assembly": 81,
+        "motion/assembly": 83,
         "feeder/feeder": 33,
         "jig/jig": 55,
         "tray/catcher": 15,
@@ -50,7 +50,7 @@ def verify():
     for folder, count in {
         "": 6,
         "jig": 13,
-        "motion": 8,
+        "motion": 9,
         "case": 21,
         "covers": 4,
         "feeder": 10,
