@@ -20,7 +20,7 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 
 The current print area is **260 × 195 mm** on 297 × 210 mm A4. This keeps the pen clear of the pinch wheels. The original 280 mm width remains a stretch goal. Start with 80 gsm stock and a slim 10 mm pen. The plotted artwork is simulated.
 
-See the [plotter community research](docs/community.md), [pen selection and fit](docs/pens.md), [pen trial](docs/pen-trial.md), [paper sag study](docs/sag.md), [moving clearances](docs/sweep.md) and [virtual plotter](docs/virtual.md) before choosing stock and pens.
+See the [plotter community research](docs/community.md), [pen selection and fit](docs/pens.md), [flexure alternative](docs/flexure.md), [pen trial](docs/pen-trial.md), [paper sag study](docs/sag.md), [moving clearances](docs/sweep.md) and [virtual plotter](docs/virtual.md) before choosing stock and pens.
 
 [Motor and roller selection](docs/drivetrain.md) · [Tracking and tolerances](docs/mechanics.md) · [Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
 
@@ -51,13 +51,14 @@ Use a separate environment for CadQuery. The STEP and STL files are in [cad/out]
 
 ```sh
 python3.12 -m venv .cad-env
-.cad-env/bin/python -m pip install -r cad/requirements.txt
+.cad-env/bin/python -m pip install -r cad/requirements.txt -r sim/requirements.txt
 .cad-env/bin/python cad/rig.py --render
 .cad-env/bin/python cad/jig.py
 .cad-env/bin/python cad/plate.py
 .cad-env/bin/python cad/case.py
 .cad-env/bin/python cad/motion.py
 .cad-env/bin/python cad/pens.py
+.cad-env/bin/python cad/flexure.py
 .cad-env/bin/python cad/sweep.py
 .cad-env/bin/python cad/feeder.py
 .cad-env/bin/python cad/tray.py

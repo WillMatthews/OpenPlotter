@@ -9,11 +9,12 @@ import bpy
 concept = sys.argv[-1] if "--" in sys.argv else ""
 from mathutils import Vector
 
-batch = concept == "batch"
+pocket = concept == "basket"
+batch = concept == "batch" or pocket
 if batch:
     concept = ""
 root = Path(__file__).resolve().parent
-folder = root / "mesh" / ("batch" if batch else "case")
+folder = root / "mesh" / ("basket" if pocket else "batch" if batch else "case")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = "CYCLES"
@@ -74,6 +75,11 @@ if concept:
             },
         }[concept]
     )
+if pocket:
+    palette.update(desk="d2cfc5", birch="ceb597", felt="65798B", rail="847d72")
+    scene.cycles.samples = 96
+    scene.render.resolution_x = 1250
+    scene.render.resolution_y = 1450
 for key, value in palette.items():
     mat = bpy.data.materials.new(key)
     mat.use_nodes = True
@@ -278,41 +284,86 @@ else:
                 0.15,
             )
     box((0, 86, -9), (385, 222, 16), "black", 6)
-if batch:
-    box((0, 85, -21.5), (418, 250, 9), "wood")
-    box((0, -190, -24), (359, 190, 4), "wood")
-box((0, 0, -28 if batch else -19), (5000, 5000, 4), "desk")
-if not batch:
-    box((0, -34, 54.37), (297, 210, 0.12), "paper")
+if pocket:
+    import json
+
+    # Context only. Shelf and receiver are the CAD parts. Vertical wall
+    # standards, brackets, fasteners and finish are illustrative.
+    box((0, 297, 0), (5000, 18, 5000), "desk")
+    for side in (-1, 1):
+        x = side * 258
+        box((x, 274, 0), (28, 28, 1900), "bone", 1.5)
+        for k in range(-14, 16):
+            for dx in (-6, 6):
+                box((x + dx, 259.8, k * 32), (3.6, 1, 15), "rail", 0.45)
+        box((x, 116, -52), (18, 288, 20), "bone", 1.5)
+        box((x, 254, -98), (18, 14, 112), "bone", 1.2)
+        stroke([(x, 250, -142), (x, 55, -58)], "bone", 6)
+    # Sheet follows the elastica coordinates instead of a straight overhang.
+    path = json.loads((folder / "path.json").read_text())
+    mesh = bpy.data.meshes.new("Long grain drape")
+    vertices = [(x, y, z) for y, z in path for x in (-148.5, 148.5)]
+    mesh.from_pydata(
+        vertices, [], [(i, i + 2, i + 3, i + 1) for i in range(0, len(vertices) - 2, 2)]
+    )
+    sheet = bpy.data.objects.new("Active page", mesh)
+    scene.collection.objects.link(sheet)
+    finish(sheet, "paper")
+    sheet.modifiers.new("Stock", "SOLIDIFY").thickness = 0.10
+    for k in range(47):
+        pts = []
+        for j in range(301):
+            f = j / 300
+            u = 2 * pi * f
+            length = (
+                70
+                + 25 * sin(u * 2 + k * 0.075) * sin(0.5 * u)
+                + 0.87 * (k - 23)
+                + 6 * sin(5 * u - k * 0.04)
+            )
+            index = length / 146 * (len(path) - 2) + 1
+            i = int(index)
+            t = index - i
+            y, z = [a * (1 - t) + b * t for a, b in zip(path[i], path[i + 1])]
+            pts.append((246 * (f - 0.5), y - 0.15, z + 0.15))
+        stroke(pts, "sun" if 26 <= k <= 31 else "teal", 0.25)
+    box((0, -85, -285), (297, 0.8, 210), "paper")
 else:
-    for k in range(38):
-        r = 10 + k * 1.4
-        stroke(
-            [
-                (
-                    1.8 * r * sin(t * pi / 100),
-                    -186 + r * sin(t * pi / 100 + 1 + k * 0.026),
-                    -17.53,
-                )
-                for t in range(201)
-            ],
-            "teal",
-            0.2,
-        )
-for i in range(56):
-    t = i / 55
-    pts = []
-    for j in range(301):
-        x = j / 300
-        a = x * 2 * pi
-        y = (
-            -94
-            + 24 * sin(a * 2 + t * 3) * sin(a * 0.5)
-            + 23 * (t - 0.5)
-            + 6 * sin(5 * a - t * 2)
-        )
-        pts.append((246 * (x - 0.5), y, 54.46))
-    stroke(pts, "sun" if 33 <= i <= 39 else "teal", 0.165)
+    if batch:
+        box((0, 85, -21.5), (418, 250, 9), "wood")
+        box((0, -190, -24), (359, 190, 4), "wood")
+    box((0, 0, -28 if batch else -19), (5000, 5000, 4), "desk")
+    if not batch:
+        box((0, -34, 54.37), (297, 210, 0.12), "paper")
+    else:
+        for k in range(38):
+            r = 10 + k * 1.4
+            stroke(
+                [
+                    (
+                        1.8 * r * sin(t * pi / 100),
+                        -186 + r * sin(t * pi / 100 + 1 + k * 0.026),
+                        -17.53,
+                    )
+                    for t in range(201)
+                ],
+                "teal",
+                0.2,
+            )
+    for i in range(56):
+        t = i / 55
+        pts = []
+        for j in range(301):
+            x = j / 300
+            a = x * 2 * pi
+            y = (
+                -94
+                + 24 * sin(a * 2 + t * 3) * sin(a * 0.5)
+                + 23 * (t - 0.5)
+                + 6 * sin(5 * a - t * 2)
+            )
+            pts.append((246 * (x - 0.5), y, 54.46))
+        stroke(pts, "sun" if 33 <= i <= 39 else "teal", 0.165)
 scene.world = bpy.data.worlds.new("Ambient")
 scene.world.color = (0.38, 0.41, 0.45)
 for pos, energy, size in [
@@ -332,7 +383,9 @@ scene.camera = cam = bpy.context.object
 cam.data.clip_end = 5000
 cam.data.lens = 62
 for name, focus, offset in (
-    [("batch", (0, -10, 128), (730, -1435, 738))]
+    [("basket", (0, 10, -12), (670, -1360, 275))]
+    if pocket
+    else [("batch", (0, -10, 128), (730, -1435, 738))]
     if batch
     else (
         [("option-" + concept, (0, 35, 33), (410, -840, 410))]
