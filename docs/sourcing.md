@@ -15,6 +15,8 @@ The [incremental parts list](batch-bom.csv) uses GBP line totals. Add it to **on
 
 All four stages add **£203.05**. That would mean £383.39 on the economy build or £476.48 on the standard build. With the recommended mix, the last two stages together exceed the initial £300 ceiling by £98.46 before delivery. Budget approval would be needed. The controller, drive adapters and sensors are candidate hardware. A working unattended feeder, sensor firmware and fault recovery are still development work.
 
+The target mix above uses the budget guide and cover. To follow the integrated CAD with rail and glazing, add £37.02 at every stage. That makes £262.03 with just the catcher, £320.33 with both hand modules and £435.48 including controls and sensors. Compare all four combinations in the [cost breakdown](options.md#match-the-estimate-to-the-cad).
+
 ### Lowest-cost route
 
 - A working pickup, pad, return spring, index cam and shaft from a discarded printer are more useful than a loose tyre. Take dimensions first. A donor designed for feeding a 210 mm edge may not accept 297 mm across the plotter. Reuse the individual mechanisms on a landscape-width support. Saving both paid pickup kits would remove £30 before any donor cost.

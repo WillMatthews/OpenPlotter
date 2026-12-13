@@ -22,7 +22,7 @@ The current print area is **260 × 195 mm** on 297 × 210 mm A4. This keeps the 
 
 The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access and **247 mm of supported projection in front** for the detachable tray. Check a cardboard mock-up before installing the shelf.
 
-The proposed manual mix is about £195 and the hand-operated transport studies bring it to about £283. The complete automation estimate is about £398 before delivery. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
+The illustrated rail and glazing bring the core estimate to **£232**, or **£262 with a hand-operated tray**. A fully automated version with those parts is estimated at **£435**. The £195 target mix (£398 automated) would need a cheaper guide and cover. Prices exclude shipping, filament and tools. Run `python3 docs/costs.py` for a breakdown. [Budget decision](https://github.com/WillMatthews/OpenPlotter/issues/4) · [Base worksheet](docs/builds.csv) · [Batch worksheet](docs/batch-bom.csv)
 
 ## Try it offline
 

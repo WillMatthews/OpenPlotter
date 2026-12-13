@@ -19,7 +19,20 @@ Both designs feed A4 landscape from the front on a common shaft, run over Wi-Fi 
 | Case | Printed screw-on cover | Hinged viewing window and removable ends |
 | Trade-off | Wheel preload needs adjustment, more motor noise | Rail alignment and lubrication, higher Y motor rpm |
 
-The worksheet prices are **line totals in GBP**, not quotes. Allowances make up most of both builds. The rail price is a tracker reference. Shipping, filament and tools are excluded. The board revision, driver interface, servo output, 24 V supply, roller availability and carriage clearances need verification before buying. Do not add the M1 worksheet again. Only the Y mechanics have CAD so far.
+The worksheet prices are **line totals in GBP**, not quotes. Allowances make up most of both builds. The rail price is a tracker reference. Shipping, filament and tools are excluded. The board revision, driver interface, servo output, 24 V supply, roller availability and carriage clearances need verification before buying. Do not add the M1 worksheet again. Both drive ratios have CAD. The [integrated STEP](../cad/out/batch.step) uses the 3:1 drive, MGN12H carriage and hinged window. The V-slot carriage is an unmodelled cost-saving alternative.
+
+### Match the estimate to the CAD
+
+Run `python3 docs/costs.py` from the repository root to recompute the following totals from [base costs](builds.csv) and [batch costs](batch-bom.csv). Each figure includes the stages to its left. Delivery, filament and tools are extra.
+
+| Configuration | Core | With catcher | With hand magazine | With controls | With sensors |
+|---|---:|---:|---:|---:|---:|
+| Economy | £180.34 | £209.94 | £268.24 | £344.49 | £383.39 |
+| Target mix | £195.41 | £225.01 | £283.31 | £359.56 | £398.46 |
+| Modelled geometry with budget electronics | £232.43 | £262.03 | £320.33 | £396.58 | £435.48 |
+| Standard | £273.43 | £303.03 | £361.33 | £437.58 | £476.48 |
+
+The £195.41 target mix assumes V-slot and a simpler cover. Using the rail, beam and glazing in the integrated CAD adds £28.02 for the guide and £9 for the case. The resulting £232.43 still assumes economy pricing for the controller, motor and driver choices. Reserve the larger standard allowance for quieter drivers and higher component costs. Both batch columns involving powered accessories are development estimates. Their drawings omit unselected mounting and actuation hardware.
 
 ### Ways to save
 
