@@ -1,5 +1,7 @@
 # Integrated motion study
 
+[Integrated hand-feed assembly and two-corner drilling templates](../cad/manual/)
+
 ![Belt-driven pen axis and enlarged view of the rail carriage](hardware/rail.jpg)
 
 [Combined STEP](../cad/out/motion/assembly.step) · [Print studies](../cad/out/motion/) · [Generator](../cad/motion.py) · [Travel and mounting checks](sweep.md)
