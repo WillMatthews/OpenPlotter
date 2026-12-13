@@ -23,7 +23,7 @@ A [lean hand-fed build](docs/lean.md) keeps the glazed cover and rail at **£197
 | Stage | Design | What to verify |
 |---|---|---|
 | 1 | [Economy](cad/out/economy.step) or [3:1 drive](cad/out/rig.step) | Return error and skew over 200 shuttles |
-| 2 | [Carriage and pen lift](docs/motion.md) | [Scale](docs/calibration.md), squareness, pen contact and repeatability |
+| 2 | [Carriage](docs/motion.md) and [FS90 pen lift](docs/pen-drive.md) | [Scale](docs/calibration.md), squareness, pen contact and repeatability |
 | 3 | [Original enclosure](docs/enclosure.md) | Print fit, access and shelf clearance |
 | 4 | [Catch tray](docs/tray.md) or [hanging pocket](docs/basket.md) and [top feeder](docs/feeder.md) | Single-sheet pickup, release and stacking by hand |
 | 5 | [Batch sequence](host/BATCH.md) | Qualify sensors, drives and jam recovery before automation |

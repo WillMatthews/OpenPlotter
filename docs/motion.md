@@ -6,6 +6,8 @@
 
 Prove the bare Y drive first. This model checks how the X rail, pen lift, cabinet and pinch wheels fit. It shows a 10 mm pen. The [sweep](sweep.md) also checks a 12 mm barrel with a slim nose.
 
+For the positional FEETECH FS90, use the [ear-mounted seat, moving cable guide and reversed pulse trial](pen-drive.md) in place of the generic strap in step 6.
+
 ## Working envelope
 
 Use **260 × 195 mm** on landscape A4. Centre the paper across the shaft. The pen centre is at Y −9. Remove the front acrylic strip before fitting the pen. Register the rear edge at +198. The front starts at −12. Commanded Y195 leaves the rear edge at +3. The resulting front and rear margins are 3 and 12. Test edge lift on both paper stocks.

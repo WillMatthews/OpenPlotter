@@ -58,6 +58,7 @@ def verify():
         "flexure/lift_0": 11,
         "flexure/lift_4": 11,
         "actuators/bench": 43,
+        "pen_drive/lift": 15,
     }
     # Detect missing exports as well as broken geometry.
     for name, count in assemblies.items():
@@ -89,6 +90,7 @@ def verify():
         "pocket_stops": 10,
         "flexure": 2,
         "actuators": 6,
+        "pen_drive": 4,
     }.items():
         files = list((OUT / folder).glob("*.stl"))
         if len(files) != count:

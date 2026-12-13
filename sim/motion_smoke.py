@@ -2,6 +2,7 @@
 
 import argparse
 import subprocess
+import sys
 import time
 from contextlib import contextmanager
 from pathlib import Path
@@ -30,8 +31,14 @@ PINS = (
 
 
 @contextmanager
-def machine(binary, *, fixed_x, verbose=False):
-    profile = yaml.safe_load((ROOT / "firmware/motion.yaml").read_text(encoding="utf8"))
+def machine(binary, *, fixed_x, verbose=False, fs90=False):
+    source = (ROOT / "firmware/motion.yaml").read_text(encoding="utf8")
+    if fs90:
+        sys.path.insert(0, str(ROOT))
+        from firmware.pen_profile import trial
+
+        source = trial(source)
+    profile = yaml.safe_load(source)
     x = profile["axes"]["x"]["homing"]
     if profile["stepping"]["engine"] != "RMT" or x["cycle"] != 2:
         raise ValueError("review simulator overrides for changed profile")
@@ -58,6 +65,8 @@ def machine(binary, *, fixed_x, verbose=False):
                 log = link.boot()
                 if verbose:
                     print(log)
+                if fs90 and "Pulse Len(1658,1362 period:20000)" not in log:
+                    raise RuntimeError(f"FS90 pulse direction missing in {log}")
                 for marker in PINS:
                     if marker not in log:
                         raise RuntimeError(f"missing {marker} in {log}")
@@ -89,10 +98,10 @@ def check_panel(device):
     )
 
 
-def smoke(binary, verbose):
-    with machine(binary, fixed_x=False, verbose=verbose) as device:
+def smoke(binary, verbose, fs90=False):
+    with machine(binary, fs90=fs90, fixed_x=False, verbose=verbose) as device:
         reject(device, "G53 G1 X10 F600", "error:9")
-    with machine(binary, fixed_x=True) as device:
+    with machine(binary, fs90=fs90, fixed_x=True) as device:
         print("Fixed X datum, parked at 2,0,4")
         check_panel(device)
         for line in ["G53 G1 X262 Y195 F2400", "G53 G1 Z0 F2400", "G4 P0.08"]:
@@ -113,7 +122,7 @@ def smoke(binary, verbose):
             print(f"{len(commands) + 1} lines, {ink:.1f} mm ink, parked")
         reject(device, "G53 G1 Y196 F2400", "ALARM:2")
     for target in ("X263", "Z5"):
-        with machine(binary, fixed_x=True) as device:
+        with machine(binary, fs90=fs90, fixed_x=True) as device:
             reject(device, f"G53 G1 {target} F2400", "ALARM:2")
 
 
@@ -121,5 +130,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=Path("plots/motion/native"))
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--fs90", action="store_true")
     args = parser.parse_args()
-    smoke(args.binary, args.verbose)
+    smoke(args.binary, args.verbose, args.fs90)

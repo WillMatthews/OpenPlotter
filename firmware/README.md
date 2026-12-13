@@ -1,5 +1,7 @@
 # FluidNC commissioning profile
 
+For the FEETECH FS90, check [horn direction and pulse endpoints](../docs/pen-drive.md) before commissioning. The trial uses reversed endpoints.
+
 Use the [Y tracking routine](../docs/bench.md) first on a configured Y test controller. [config.yaml](config.yaml) is for the **assembled XYZ prototype** with an MKS DLC32 V2.1, standalone 16× drivers and servo. Other board revisions need their own pin map. This profile has not been loaded on hardware. Values are deliberately slow. No automatic feed or eject.
 
 ## Connections

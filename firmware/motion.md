@@ -1,5 +1,7 @@
 # OpenPlotter Motion commissioning
 
+For the FEETECH FS90, check [horn direction and pulse endpoints](../docs/pen-drive.md) before commissioning. The trial uses reversed endpoints.
+
 ![Front panel PCB with the three switches and LED](../electronics/panel/preview.png)
 
 Use [motion.yaml](motion.yaml) only with the custom ESP32-WROOM-32E-N4 motion board, two standalone TMC2209s and a pen servo. The [DLC32](README.md) has a different step bus and pin map. This profile is for supervised, manually registered sheets. It has passed Linux simulation and still needs hardware commissioning.
