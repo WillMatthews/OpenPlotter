@@ -11,6 +11,7 @@ import vpype as vp
 from vpype_cli import execute
 
 from .job import Layer, prepare, preview, program
+from .paper_order import exchange, feed
 from .virtual import run
 
 MAX_TWO_OPT = 1000
@@ -23,6 +24,8 @@ class Trial:
     layer: Layer
     travel: float
     seconds: float
+    paper: float
+    turns: int
 
 
 def measure(name, layer):
@@ -31,7 +34,7 @@ def measure(name, layer):
     travel = sum(
         dist(move.start[:2], move.end[:2]) for move in result.moves if not move.drawing
     )
-    return Trial(name, layer, travel, result.seconds)
+    return Trial(name, layer, travel, result.seconds, *feed(result.moves))
 
 
 def rotate(layer: Layer) -> Layer:
@@ -71,17 +74,34 @@ def two_opt(layer: Layer) -> Layer:
     return replace(layer, paths=ordered)
 
 
-def compare(layer: Layer, *, allow_flip=False):
+def compare(layer: Layer, *, allow_flip=False, paper=False):
     """Keep default order on ties and whenever candidates cost more time."""
     baseline = measure("default", layer)
     best = baseline
     candidates = [("rotate", rotate(layer))]
     if allow_flip and 2 <= len(layer.paths) <= MAX_TWO_OPT:
         candidates.append(("two-opt+rotate", rotate(two_opt(layer))))
+    if paper and 2 <= len(layer.paths) <= MAX_TWO_OPT:
+        candidates.extend(
+            (name + "+exchange", exchange(source))
+            for name, source in [("default", layer), *candidates]
+        )
     for name, candidate in candidates:
         if candidate.paths != layer.paths:
             trial = measure(name, candidate)
-            if trial.seconds < best.seconds - 1e-6 and trial.travel <= baseline.travel:
+            if paper:
+                if (
+                    trial.seconds <= baseline.seconds + 1e-6
+                    and trial.travel <= baseline.travel + 1e-6
+                    and trial.turns <= baseline.turns
+                    and trial.paper <= baseline.paper
+                    and (trial.paper, trial.turns, trial.seconds)
+                    < (best.paper, best.turns, best.seconds)
+                ):
+                    best = trial
+            elif (
+                trial.seconds < best.seconds - 1e-6 and trial.travel <= baseline.travel
+            ):
                 best = trial
     return baseline, best
 
@@ -109,6 +129,11 @@ def main():
     parser.add_argument(
         "--two-opt", action="store_true", help="also allow reversing strokes"
     )
+    parser.add_argument(
+        "--paper",
+        action="store_true",
+        help="prioritise less paper travel with no extra reversals",
+    )
     parser.add_argument("--out", type=Path, help="export to a new directory")
     args = parser.parse_args()
     try:
@@ -123,14 +148,16 @@ def main():
                 print(f"Layer {layer.number} {layer.color}   {len(layer.paths)} paths")
                 if args.two_opt and len(layer.paths) > MAX_TWO_OPT:
                     print(f"  two-opt skipped above {MAX_TWO_OPT} paths")
-                baseline, best = compare(layer, allow_flip=args.two_opt)
+                baseline, best = compare(
+                    layer, allow_flip=args.two_opt, paper=args.paper
+                )
                 for trial in (
                     measure("before sort", before),
                     baseline,
                     replace(best, name="selected " + best.name),
                 ):
                     print(
-                        f"  {trial.name:24} {trial.travel:9.1f} mm up   {trial.seconds:8.1f} s simulated"
+                        f"  {trial.name:24} {trial.travel:9.1f} mm up   {trial.seconds:8.1f} s simulated   {trial.paper:9.1f} mm feed   {trial.turns} reversals"
                     )
                 chosen.append(best.layer)
             if args.out:

@@ -34,3 +34,22 @@ Each colour starts with 120 scattered strokes. Two pairs merge in the second col
 The optional search saved about 30 seconds per sheet over the existing sort in this example. Real savings depend on the artwork and machine. These figures exclude host planning, loading, drying and manual pen changes. The host parses the input twice to compare with the unsorted case. Very large drawings can take longer to analyse than to prepare normally.
 
 Changing stroke order changes when wet marks are crossed. Reversals can also affect a directional nib. Inspect a physical proof before repeating a job. Keep calibration and [pen trial](pen-trial.md) files in their original order.
+
+## Reduce paper travel
+
+```sh
+.venv/bin/python -m openplotter.optimise --paper --two-opt --out plots/paper-01
+.venv/bin/python -m openplotter.optimise examples/landfall.svg --paper --two-opt
+```
+
+[Paper ordering](../host/openplotter/paper_order.py) exchanges two adjacent runs of complete strokes within a window of 12 paths. It makes at most two passes and skips the exchanges above 1,000 paths per colour. Each exchange preserves stroke directions in its input. Use `--two-opt` only if further reversals of individual strokes are acceptable. Neither option can recover directions changed during the initial merge and sort.
+
+The final comparison uses the simulated G-code. **Feed** adds up absolute Y travel from park to park with the pen both up and down. **Reversals** count changes of Y direction, ignoring lifts, pauses and horizontal strokes. A candidate must match or improve all four default measures within rounding tolerance. Of those, prefer shorter feed, then fewer reversals, then lower time.
+
+| Example | Feed before → after | Reversals | Raised XY travel | Simulated seconds |
+|---|---:|---:|---:|---:|
+| Scattered blue strokes | 1,909.6 → 1,627.0 mm | 95 → 89 | 2,425.2 → 2,321.1 mm | 193.2 → 190.6 |
+| Scattered orange strokes | 1,981.2 → 1,623.0 mm | 97 → 85 | 2,487.1 → 1,790.1 mm | 193.4 → 176.1 |
+| [Landfall](../examples/landfall.svg) | 6,694.3 → 6,689.9 mm | 453 → 451 | 880.0 → 530.3 mm | 1,019.0 → 1,010.2 |
+
+On the scattered example this saves about **641 mm of feed and 18 changes of direction** across both colours. Landfall saves almost no feed despite a large reduction in raised XY travel. Its drawn lines account for much of the paper movement. These are nominal commands. Driver microstep rounding, grit engagement and actual [sheet movement](witness.md) require separate checks. The estimates cannot predict whether a drawing slips.
