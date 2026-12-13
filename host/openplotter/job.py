@@ -22,7 +22,7 @@ class Layer:
     paths: list[list[Point]]
 
 
-def prepare(path: Path, layer="all", fit=True) -> list[Layer]:
+def prepare(path: Path, layer="all", fit=True, *, sort=True) -> list[Layer]:
     # vpype flattens curves in source units. Re-read small drawings at the
     # intended plot resolution before fitting to avoid magnifying coarse chords.
     scale = 1.0
@@ -49,13 +49,18 @@ def prepare(path: Path, layer="all", fit=True) -> list[Layer]:
         raise ValueError("drawing exceeds 260 by 195 mm at original size")
     doc.translate(-(x + w / 2), -(y + h / 2))
     doc.scale(scale)
-    doc = execute(
-        "linemerge --tolerance 0.02mm linesimplify --tolerance 0.005mm linesort", doc
-    )
+    # Fit the complete drawing for registration, then skip the expensive
+    # merge and sort work on colours the operator did not select.
+    if layer != "all":
+        for i in list(doc.layers):
+            if str(i) != str(layer):
+                del doc.layers[i]
+        if not doc.layers:
+            raise ValueError("no drawable paths for selected layer")
+    pipeline = "linemerge --tolerance 0.02mm linesimplify --tolerance 0.005mm"
+    doc = execute(pipeline + (" linesort" if sort else ""), doc)
     layers = []
     for i, lines in doc.layers.items():
-        if layer != "all" and str(i) != str(layer):
-            continue
         paths = []
         for line in lines:
             points = []

@@ -1,0 +1,36 @@
+# Compare plot order offline
+
+The regular host already uses [vpype linesort](https://vpype.readthedocs.io/en/latest/reference.html#linesort) within each colour. For drawings you plan to repeat, try a different starting stroke and optionally a more expensive search. Check the time saved before using the result.
+
+After [installing the host](../host/README.md), run from the repository root
+
+```sh
+.venv/bin/python -m openplotter.optimise
+.venv/bin/python -m openplotter.optimise --two-opt --out plots/benchmark-01
+.venv/bin/python -m openplotter.optimise examples/two-pens.svg --layer 1 --actual-size
+```
+
+Omit the SVG for a reproducible two-colour benchmark. The report uses [virtual controller](virtual.md) time per layer including acceleration, lifts, dwell and the return to park. Travel is horizontal pen-up distance in the XY plane. There is no hardware connection. An explicit `--out` writes the selected standalone NC file per colour and a preview to a **new** directory. Generated examples also save the benchmark SVG. The tool accepts SVG input only and generates commands from whole paths. The normal plot and batch commands retain their existing order.
+
+## How to interpret the report
+
+- **Before sort** uses the regular host's curve sampling, 0.02 mm merge, 0.005 mm simplification and coordinate rounding with the sorting step disabled. Merging itself can already reverse or join strokes.
+- **Default** includes the regular greedy sort. It considers distances between strokes and may reverse them. The plotter also travels from park to the first stroke and from the last stroke back to park.
+- **Rotate** keeps the default cyclic order and direction. It tries every gap as a place to insert park, choosing the least added travel in one pass. There is no further simplification.
+- **Two-opt + rotate** is optional. The [vpype search](https://vpype.readthedocs.io/en/latest/reference.html#linesort) can reverse runs of paths and their individual drawing directions. Only the endpoints are needed for the search. The optimiser recovers the original rounded vertices by stroke index, checks each index occurs once, then tests a new starting stroke. It caps the quadratic search at three passes and skips it above 1,000 paths per colour. Rotation remains available for larger drawings.
+- **Selected** keeps the fastest simulated candidate whose pen-up travel stays within the default distance. Ties favour the earlier option. All colours retain their layer numbers, order and common registration. Selecting one layer still fits the entire artwork but skips merge and sorting work on the unused colours.
+
+## Generated example
+
+Each colour starts with 120 scattered strokes. Two pairs merge in the second colour. With vpype 1.15.0 and the standard motion profile, one run produced these rounded values.
+
+| Plan | Blue travel (mm) | Blue time (s) | Orange travel (mm) | Orange time (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Before sort | 14,140.1 | 486.5 | 14,256.9 | 487.9 |
+| Default | 2,425.2 | 193.2 | 2,487.1 | 193.4 |
+| Rotate | 2,238.8 | 188.7 | 2,089.8 | 183.5 |
+| Two-opt + rotate | 1,882.2 | 179.9 | 1,793.4 | 176.2 |
+
+The optional search saved about 30 seconds per sheet over the existing sort in this example. Real savings depend on the artwork and machine. These figures exclude host planning, loading, drying and manual pen changes. The host parses the input twice to compare with the unsorted case. Very large drawings can take longer to analyse than to prepare normally.
+
+Changing stroke order changes when wet marks are crossed. Reversals can also affect a directional nib. Inspect a physical proof before repeating a job. Keep calibration and [pen trial](pen-trial.md) files in their original order.
