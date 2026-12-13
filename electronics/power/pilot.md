@@ -1,5 +1,7 @@
 # Low-voltage pilot and restart test
 
+[KiCad implementation and connector map](../../docs/pilot/) · [Layers](../../docs/pilot/layers.png) · [Assembly drawing](../../docs/pilot/drawing.pdf)
+
 This optional **external bench circuit** goes between the fused 12 V inlet and all three machine feeds. It needs its own insulated, supported assembly and load qualification. No controller PCB is altered. The [net table](pilot.csv) is a connection schedule for evaluation, not fabrication data. [Parts, distribution and limits](README.md) · [Calculations](power.py)
 
 ![Switched distribution and voltage checks](rails.svg)

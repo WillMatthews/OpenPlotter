@@ -4,7 +4,7 @@
 
 ![Positive supply paths through the cutoff, fuse allocation and pen voltage sensitivity](rails.svg)
 
-[UK parts and quantities](parts.csv) · [Pilot connections](pilot.csv) · [Calculation](power.py) · [Tests](test_power.py)
+[UK parts and quantities](parts.csv) · [Pilot connections](pilot.csv) · [Calculation](power.py) · [Tests](test_power.py) · [Optional KiCad pilot, wiring and assembly drawings](../../docs/pilot/)
 
 ## Choose a stage
 

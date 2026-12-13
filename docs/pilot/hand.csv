@@ -1,0 +1,7 @@
+ref,item,qty,ex_GBP,basis,source
+K1,G5LE-14 DC12,1,1.48,listing,https://uk.farnell.com/aratas-formerly-omron-components/g5le-14-dc12/relay-spdt-250vac-30vdc-10a/dp/9949798
+U1,TL7712ACP,1,.934,listing,https://www.mouser.co.uk/c/semiconductors/power-management-ics/supervisory-circuits/?minimum+operating+temperature=0+C&mounting+style=Through+Hole&package+%2F+case=PDIP-8
+U2,CD4013BE,1,.601,listing,https://uk.farnell.com/texas-instruments/cd4013be/flip-flop-d-45ns-24mhz-pdip-14/dp/3119947
+U3,CD40106BE,1,.55,listing,https://uk.farnell.com/texas-instruments/cd40106be/inverter-hex-schmitt-trigger-pdip/dp/3120105
+U4,LM339N/NOPB,1,1.14,listing,https://uk.farnell.com/texas-instruments/lm339n-nopb/ic-comparator-quad/dp/3118458
+U5,TL431BCLPG,1,0.5,allowance,https://www.digikey.co.uk/en/products/detail/onsemi/TL431BCLPG/921689

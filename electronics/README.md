@@ -1,6 +1,8 @@
 # OpenPlotter electronics
 
 [Download all nine assembly jobs](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/electronics/order/OpenPlotter-PCBA.zip) · [Illustrated quote guide](order/)
+[External DC pilot A1](../docs/pilot/) has a separate prototype fabrication set, [drawing](../docs/pilot/drawing.pdf) and [layer views](../docs/pilot/layers.png). This optional restart circuit is outside the nine-job assembly kit.
+
 [Lean A1 hand-soldered controller, 3D model and layer drawings](../docs/lean/controller/) is a separate option for manual feed. It uses socketed modules and has its own bare-board fabrication archive.
 
 
