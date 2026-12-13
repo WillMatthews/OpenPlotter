@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 664" width="1090" height="664" role="img" aria-labelledby="title desc">
+<title id="title">How to recover a 0.20 mm crown above a fixed deck</title>
+<desc id="desc">For two 16.30 mm grit wheels raise both bearing seats 0.15 mm. The shaft centre then sits at 46.15. With the pinch raised, measure between the crown and a flat bridge on equal 0.50 shims. A 0.30 gap indicates the target.</desc>
+<defs>
+  <marker id="arrow" markerWidth="7" markerHeight="6" refX="6.5" refY="3" orient="auto-start-reverse"><path d="M0 0L7 3 0 6Z" fill="#0b7371"/></marker>
+  <pattern id="grain" width="7" height="9" patternUnits="userSpaceOnUse"><rect width="7" height="9" fill="#ffc56c"/><path d="M0 2l3 2 1-3M5 6l1 1" stroke="#b25a28" fill="none"/></pattern>
+</defs>
+<style>
+text{font:17px 'DejaVu Sans',sans-serif;fill:#183546}.title{font-size:30px;font-weight:bold}.h{font-size:21px;font-weight:bold}
+.light{fill:white}.key{font-weight:bold;fill:#0b7371}.sm{font-size:15px}.tag{font-weight:bold;font-size:15px;letter-spacing:1.6px}.line{stroke:#0b7371;fill:none;stroke-width:1.5}
+.dim{stroke:#0b7371;stroke-width:1.6;marker-start:url(#arrow);marker-end:url(#arrow)}
+</style>
+<rect width="1090" height="664" fill="#eff3f0"/>
+<rect width="1090" height="88" fill="#183546"/>
+<text class="light title" x="28" y="42">Set the roller height once</text>
+<text class="light" x="28" y="69">Ø16.30 fitted example    /    mm    /    vertical differences enlarged for clarity</text>
+<text x="1060" y="45" text-anchor="end" class="tag" style="fill:#ffcb76">OPENPLOTTER   •   M1</text>
+<rect x="24" y="108" width="460" height="402" rx="10" fill="white"/>
+<rect x="501" y="108" width="565" height="402" rx="10" fill="white"/>
+<text class="h" x="45" y="145">01   Move both bearing seats</text>
+<text class="h" x="523" y="145">02   Check above the deck</text>
+<text class="sm" x="45" y="173">Keep the paper and pinch centres fixed.</text>
+<text class="sm" x="523" y="173">Remove the sheet. Secure the pinch fully raised.</text>
+<path d="M48 226H455" stroke="#0b7371" stroke-width="4"/>
+<text class="key" x="48" y="214">Paper underside   Z54.30</text>
+<path d="M48 253H89v21H48M290 253H455v21H290" fill="#b9cbd2"/>
+<text x="313" y="247" class="sm">Deck Z54.10</text>
+<circle cx="190" cy="338" r="90" stroke="#b66a40" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<circle cx="190" cy="318" r="90" fill="url(#grain)"/>
+<circle cx="190" cy="318" r="81" fill="#f8e6cb"/>
+<circle cx="190" cy="318" r="44" fill="#c8d6dd" stroke="#657e91" stroke-width="1.4"/>
+<path d="M63 338H309" stroke="#b66a40" stroke-width="1.7" stroke-dasharray="5 4"/>
+<path class="line" d="M63 318H309M190 308V328"/>
+<path class="line" d="M297 338V318" marker-end="url(#arrow)"/>
+<text x="316" y="317" class="key">Z46.15</text><text x="316" y="344" style="fill:#a4532d">Z46.00</text>
+<text class="key" x="312" y="385">+0.15 shift</text>
+<text x="45" y="464" class="key">Rise = (16.60 − fitted OD) / 2</text>
+<text x="45" y="490" class="sm">Keep the original pivots, motor slots and deck.</text>
+<path d="M523 341H682V372H523M884 341H1044V372H884" fill="#b9cbd2"/>
+<path d="M688 439V416A95 95 0 0 1 878 416V439Z" fill="url(#grain)"/>
+<path d="M697 439V417A86 86 0 0 1 869 417V439Z" fill="#f8e6cb"/>
+<text class="sm" x="783" y="413" text-anchor="middle">Grit wheel</text>
+<path d="M575 291H632V341H575ZM935 291H992V341H935Z" fill="#0b7371"/>
+<rect x="545" y="259" width="477" height="32" rx="2" fill="#365666"/>
+<text class="light" x="783" y="281" text-anchor="middle">50 × 8 × 0.80 flat bridge</text>
+<path d="M604 251V203M964 251V203" class="line"/>
+<path d="M604 218H964" class="dim"/>
+<text x="783" y="211" class="key" text-anchor="middle">36 centres</text>
+<path d="M558 291V341M847 291V321" class="dim"/>
+<rect x="745" y="291" width="76" height="30" fill="#ef9270"/>
+<text class="light sm" x="782" y="312" text-anchor="middle">feeler</text>
+<text class="sm key" x="640" y="321">0.50</text><text class="sm key" x="854" y="312">0.30</text>
+<text x="526" y="397" class="sm">Equal feet</text>
+<path d="M970 342V381H933" class="line"/>
+<text x="932" y="401" class="sm">Deck</text>
+<text x="523" y="464" class="key">Crown = foot thickness − feeler gap</text>
+<text x="523" y="490" class="sm">0.50 − 0.30 = 0.20 above deck before pinch load.</text>
+<rect x="24" y="530" width="1042" height="109" rx="10" fill="#183546"/>
+<text class="tag" x="45" y="564" style="fill:#ffc56c">EXAMPLE   /   ACROSS BOTH WHEELS</text>
+<text class="light" x="45" y="592">Read 0.18 to 0.22   •   allow ±0.02 for the gauge</text>
+<text class="light" x="45" y="617">and up to 0.04 extra downward movement under load.</text>
+<path d="M621 583H1010" stroke="#526d79" stroke-width="10" stroke-linecap="round"/>
+<path d="M674 583H954" stroke="#98c7bf" stroke-width="10"/>
+<path d="M702 583H870" stroke="#ffc56c" stroke-width="14"/>
+<text class="light" x="674" y="616" text-anchor="middle">0.10</text><text class="light" x="954" y="616" text-anchor="middle">0.30</text>
+<text x="785" y="562" class="tag" style="fill:#ffc56c" text-anchor="middle">0.12 – 0.24</text>
+</svg>

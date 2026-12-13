@@ -1,6 +1,6 @@
 # Motor, pulley and roller choices
 
-[Which grit wheels fit and how to match a pair](grit-sourcing.md)
+[Which grit wheels fit and how to match a pair](grit-sourcing.md) · [Adjust bearing height](crown.md)
 
 ![Economy 20-tooth paper drive and 60-tooth reduction compared at the same angle](hardware/ratios.jpg)
 

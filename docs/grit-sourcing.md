@@ -51,7 +51,7 @@ Listings checked 13 December 2026. Prices are snapshots. Confirm stock, selected
 | 16.40 | 0.10 | 54.00 | 51.522 | 186.328 |
 | 16.60 | 0.20 | 54.10 | 52.150 | 184.083 |
 
-Deck Z is `46 + OD/2 − 0.20`. At Ø16.20 the adjacent deck is already level with the wheel. Check the minimum crown through a revolution, deck flatness and the paper under load. Regenerate the jig and M1 with the measured physical OD before committing to deck supports. Recheck the pen, auxiliary nips and optical gaps if the sheet plane moves. For a direct drive divide the table's steps/mm by three. Calibrate the final value from actual paper travel.
+Deck Z is `46 + OD/2 − 0.20`. At Ø16.20 the adjacent deck is already level with the wheel. Check the minimum crown through a revolution, deck flatness and the paper under load. Use the [bearing-height kit](crown.md) with the measured physical OD to retain the original paper plane. Recheck the pen, auxiliary nips and optical gaps if the sheet plane moves. For a direct drive divide the table's steps/mm by three. Calibrate the final value from actual paper travel.
 
 ## Decide on evidence
 

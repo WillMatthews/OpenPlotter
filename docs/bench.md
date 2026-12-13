@@ -1,6 +1,6 @@
 # M1 bench notes
 
-[Which grit wheels fit and how to match a pair](grit-sourcing.md)
+[Which grit wheels fit and how to match a pair](grit-sourcing.md) · [Adjust bearing height](crown.md)
 
 ## Shelf and paper travel
 
