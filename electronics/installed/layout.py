@@ -33,7 +33,7 @@ def read():
 
 def alignment(data):
     """Independent registration checks on the products read back from STEP."""
-    if len(data) != 20 or sum(map(len, data.values())) != 736:
+    if len(data) != 20 or sum(map(len, data.values())) != 738:
         raise ValueError("Unexpected assembly tree or body count")
     for station in ("pick", "separate", "relay", "exit"):
         magnet = data["Shelf"][station + "_sense_magnet"]

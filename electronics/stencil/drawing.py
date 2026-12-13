@@ -42,7 +42,7 @@ def figure():
             cy = 232 + row * 222
             zoom = min(255 / w, 188 / h)
             if not j:
-                label = ["A1", "A2"][row]
+                label = ["A1", "A3"][row]
                 desc = ["Withdrawn", "For review"][row]
                 lines.append(
                     f'<text x="30" y="{cy}" font-size="23" font-weight="bold">{label}</text><text x="30" y="{cy + 23}" font-size="15">{desc}</text>'

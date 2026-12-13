@@ -151,7 +151,7 @@ def main():
     boards = {name: extract(paths[name]) for name in ORDER}
     if (
         sum(bool(p["code"]) for b in boards.values() for p in b["parts"].values())
-        != 214
+        != 216
     ):
         raise ValueError("parts count changed")
     if (
@@ -161,7 +161,7 @@ def main():
             for p in b["parts"].values()
             for pad in p["pads"]
         )
-        != 782
+        != 786
     ):
         raise ValueError("numbered pad count changed")
     data = json.dumps(boards, separators=(",", ":")).replace("<", "\\u003c")

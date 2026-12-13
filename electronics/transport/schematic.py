@@ -243,11 +243,11 @@ def write_schematic():
         + "\n)"
     )
     Path("sym-lib-table").write_text(
-        '(sym_lib_table (version 7)(lib(name "Transport")(type "KiCad")(uri "${KIPRJMOD}/transport.kicad_sym")(options "")(descr "OpenPlotter Rev A")))\n'
+        '(sym_lib_table (version 7)(lib(name "Transport")(type "KiCad")(uri "${KIPRJMOD}/transport.kicad_sym")(options "")(descr "OpenPlotter Rev A2")))\n'
     )
     Path("transport.kicad_sch").write_text(
         f'''(kicad_sch(version 20250114)(generator "openplotter")(uuid "{ROOT}")(paper "A2")
-    (title_block(title "OpenPlotter / auxiliary transport")(rev "A")(company "Offline engineering prototype"))
+    (title_block(title "OpenPlotter / auxiliary transport")(rev "A2")(company "Offline engineering prototype"))
     (lib_symbols {lib})\n'''
         + "\n".join(objects)
         + '\n(sheet_instances(path "/"(page "1")))(embedded_fonts no))\n'

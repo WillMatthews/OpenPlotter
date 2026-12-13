@@ -45,10 +45,10 @@ text{font:18px 'DejaVu Sans',sans-serif;fill:#183546}
 <text x="43" y="457" class="bold">Custom pocket</text>
 <rect x="218.00" y="437" width="280.14" height="29" fill="#0e7476"/>
 <rect x="498.14" y="437" width="170.52" height="29" fill="#e5ac53"/>
-<rect x="668.66" y="437" width="154.72" height="29" fill="#58649d"/>
-<rect x="823.38" y="437" width="101.69" height="29" fill="url(#fees)"/>
-<text x="935.1" y="458" class="bold">£609.54</text>
-<path d="M823.3767056931607 466v12h-32" stroke="#58649d" fill="none"/><text x="785.4" y="484" text-anchor="end" class="sub">£521.88 before possible feeder charges</text>
+<rect x="668.66" y="437" width="154.87" height="29" fill="#58649d"/>
+<rect x="823.53" y="437" width="101.69" height="29" fill="url(#fees)"/>
+<text x="935.2" y="458" class="bold">£609.67</text>
+<path d="M823.5288978003697 466v12h-32" stroke="#58649d" fill="none"/><text x="785.5" y="484" text-anchor="end" class="sub">£522.01 before possible feeder charges</text>
 <text x="30" y="550" class="bold">Still to price</text>
 <text x="179" y="550">Bare PCBs, remaining assembly, delivery, protection, hardware gaps and tests</text>
 <text x="30" y="577" class="sub">ECB reference rates, 11 Dec 2026   •   Both pocket options use hand-operated lifts. Automation is a separate trial.</text></svg>

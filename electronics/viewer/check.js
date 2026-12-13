@@ -12,7 +12,7 @@ for(const id of Object.keys(DATA)){
   }
   if(id.startsWith('paper-'))assert(b.parts.J1.code===''&&b.parts.J1.pads[0][1]==='GND',id);
 }
-assert(padCount===782&&layerCount===22,'wrong totals');
+assert(padCount===786&&layerCount===22,'wrong totals');
 $('boards').value='motion';load();
 $('more').click();assert(view[2]<b.w,'zoom');$('fit').click();
 $('fills').click();assert(!svg.querySelector('polygon'),'pours');$('fills').click();

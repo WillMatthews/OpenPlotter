@@ -17,7 +17,7 @@ Extract the ZIP and open `installed.step` in an assembly-aware CAD viewer. The f
 | Drawing | Installed group or station | PCB count | Factory placements |
 |---|---|---:|---:|
 | A | [Motion](../motion) on the slide-out sled | 1 | 61 |
-| B | [Transport](../transport) on M3 posts | 1 | 102 |
+| B | [Transport](../transport) on M3 posts | 1 | 104 |
 | C | [Mux](../mux) on M2.5 posts | 1 | 16 |
 | D | [Controls](../panel) behind the right fascia | 1 | 9 |
 | 1–4 | [Angle](../angle) facing pickup, separator, transfer and exit magnets | 4 | 12 |
@@ -25,9 +25,9 @@ Extract the ZIP and open `installed.step` in an assembly-aware CAD viewer. The f
 | 5, 11 | [Receiver](../paper/paper-rx) on stack bridge and front pocket wall | 2 | 16 |
 | 7 | [Analogue receiver](../paper/paper-analog) beneath the deck | 1 | 3 |
 | 6, 8, 9, 10 | [Reflective pairs](../paper/paper-reflect) at the pad, transfer, both edges and exit | 5 | 50 |
-| **Total** | **9 designs** | **19** | **275** |
+| **Total** | **9 designs** | **19** | **277** |
 
-These are placement counts for one assembled machine. Add the socketed Pico WH separately. Its module and pin models contribute two extra solids. The 19 substrates, 275 placements and two module solids give **296 KiCad solids**. The `Shelf` group contributes 440 solids including the stock, active sheet and copies. In all, **736 solids** were read back and passed validity checks.
+These are placement counts for one assembled machine. Add the socketed Pico WH separately. Its module and pin models contribute two extra solids. The 19 substrates, 277 placements and two module solids give **298 KiCad solids**. The `Shelf` group contributes 440 solids including the stock, active sheet and copies. In all, **738 solids** were read back and passed validity checks.
 
 The harness, end switches, external supplies, independent seat sensor and commissioning hardware are additional items. The 11 optical boards use the [paper station mounts](../paper/README.md). The stock and pocket beams have separate transmitters and receivers. The original central edge detector in `Shelf/edge_sensor` remains a mechanical placeholder. It is separate from the two custom edge boards. The STEP replaces the old controller and side barrel input, angle-board substitutes and front control mock-ups. It includes revised rear panels, support bores, the drilled base, control buttons and clips, printed optical carriers, four additional deck windows, both sizes of spacer and fixing hardware.
 
@@ -44,7 +44,7 @@ The harness, end switches, external supplies, independent seat sensor and commis
 
 Use this route when a low-profile plug exiting to the left is available. The original assembly retains both 14 mm cable saddles. To overlay the optional STEP at the same origin, hide `tie_saddle_0`, `tie_saddle_1`, `saddle_screw_0` and `saddle_screw_1`. The five solids in the overlay are two taller supports, two fixing screws and an orange Ø6 cable allowance. The overlay begins where the USB allowance in the [connector study](../transport/fit.md) ends.
 
-The five overlay solids passed the interference screen against the other 732 installed solids and the controller keepouts. The Ø6 allowance has **3.0 mm clearance below the X motor**, 10.5 mm at the left stand and 3.25 mm radial clearance inside the bare side opening. A sleeve reduces the radial clearance. The replacement saddles leave only 0.5 mm radial clearance in the printed groove.
+The five overlay solids passed the interference screen against the other 734 installed solids and the controller keepouts. The Ø6 allowance has **3.0 mm clearance below the X motor**, 10.5 mm at the left stand and 3.25 mm radial clearance inside the bare side opening. A sleeve reduces the radial clearance. The replacement saddles leave only 0.5 mm radial clearance in the printed groove.
 
 1. Use a flexible lead that can follow a 16 mm centreline bend radius. The trial path runs at Z23 from X−120, Y−7 to X−230, Y138. This section uses 228 mm of cable. Leave about 185 mm more between the elbow and the start of the trial section, plus slack and the external run to the host. Check the supplier's minimum bend radius before installation.
 2. Check threading **before** fastening the side panel. Pass the free end through the vacant Ø12.5 mm barrel hole. A moulded USB-A plug typically needs a wider opening. Measure the complete plug including the boot and reject any lead that cannot pass. Fit suitable split abrasion protection and external strain relief. Leave room for the cable at the left of the machine.

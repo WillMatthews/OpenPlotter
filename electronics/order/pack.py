@@ -4,12 +4,16 @@ import argparse
 import csv
 import hashlib
 import io
+import sys
 from html import escape
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from revisions import revision, summary
+
 KIT = HERE / "OpenPlotter-PCBA.zip"
 # Installed quantity, board width and height in mm, assembly checks
 SPECS = {
@@ -78,7 +82,7 @@ def job(name, folder, catalogue):
     qty, w, h, note = SPECS[name]
     layers = 4 if name in ("motion", "transport") else 2
     thickness = 0.8 if name.startswith("paper-") else 1.6
-    ident = name + ("-A2" if name == "motion" else "-A1")
+    ident = name + "-" + revision(folder / (name + ".kicad_sch"))
     parts = {}
     for row in rows(folder / "fab/bom.csv"):
         code = row["LCSC Part #"]
@@ -180,6 +184,7 @@ def contents():
     files["index.html"] = (
         (HERE / "card.html")
         .read_text()
+        .replace("<!--REVISIONS-->", escape(summary(dict(sorted(folders.items())))))
         .replace("<!--CARDS-->", "\n".join(cards))
         .encode()
     )

@@ -15,6 +15,7 @@ import integration
 import shelf
 from case import on_bed
 from rig import block
+
 from verify import check_stl
 
 OUT = HERE / "mount"
@@ -191,7 +192,7 @@ def read_step(board, path):
                     raise ValueError(("hole mismatch", board, x, y))
         else:
             parts[f"{board}_component_{i}"] = cq.Workplane().add(part)
-    expected = {"transport": 104, "mux": 16}
+    expected = {"transport": 106, "mux": 16}
     if pcb is None or len(parts) != expected[board]:
         raise ValueError(
             (board, len(parts), "Check KICAD9_3DMODEL_DIR or revised assembly")
@@ -203,6 +204,40 @@ def read_step(board, path):
         round(min(p.val().BoundingBox().zmin for p in parts.values()), 3),
         flush=True,
     )
+    if board == "transport":
+        # Locate the A2 pull-ups by their actual model centres. Check the
+        # neighbouring bodies and the overhanging Pico WH including sockets.
+        boxes = {k: part.val().BoundingBox() for k, part in parts.items()}
+        for ref in ("R50", "R51"):
+            target = T["PARTS"][ref]
+            (key,) = [
+                k
+                for k, b in boxes.items()
+                if abs((b.xmin + b.xmax) / 2 - left - target.x) < 0.01
+                and abs((b.ymin + b.ymax) / 2 - front - h + target.y) < 0.01
+            ]
+            b = boxes[key]
+            near = {
+                k: p
+                for k, p in parts.items()
+                if k != key
+                and boxes[k].xmin <= b.xmax + 3
+                and boxes[k].xmax >= b.xmin - 3
+                and boxes[k].ymin <= b.ymax + 3
+                and boxes[k].ymax >= b.ymin - 3
+            }
+            gap = min(parts[key].val().distance(p.val()) for p in near.values())
+            # J1 and J2 span 17.78 mm about x60. Reserve 26 mm overall.
+            pico_gap = left + 47 - b.xmax
+            print(
+                ref,
+                "component and Pico envelope gaps (mm)",
+                round(gap, 3),
+                round(pico_gap, 3),
+                flush=True,
+            )
+            if gap < 0.25 or pico_gap <= 0:
+                raise ValueError((ref, gap, pico_gap))
     return parts
 
 

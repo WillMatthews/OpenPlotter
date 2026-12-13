@@ -1,4 +1,4 @@
-"""Transport board Rev A. Coordinates in mm, front USB at bottom edge."""
+"""Transport board Rev A2. Coordinates in mm, front USB at bottom edge."""
 
 from dataclasses import dataclass
 
@@ -23,7 +23,7 @@ RES = {
     "10k": ("0603WAF1002T5E", "C25804"),
     "2k2": ("0603WAF2201T5E", "C4190"),
     "1k": ("0603WAF1001T5E", "C21190"),
-    "0R20": ("1206W4F200LT5E", "C25335"),
+    "0R20": ("RL1206FR-7W0R2L", "C136988"),
 }
 CAP = {
     "100n": ("CC0603KRX7R9BB104", "C14663", "0603_1608"),
@@ -299,7 +299,7 @@ slow = [
     "GR_UP",
     "GR_DOWN",
 ]
-tca = ["", G, G, *slow[:8], G, *slow[8:], "", "", G, "SCL", "SDA", V]
+tca = ["", G, G, *slow[:8], G, *slow[8:], "SPARE16", "SPARE17", G, "SCL", "SDA", V]
 names = [
     "nINT",
     "A1",
@@ -345,9 +345,12 @@ Part(
     + ["bidirectional"] * 8
     + ["input", "input", "bidirectional", "power_in"],
 )
-c(5, "100n", 31.5, 39.4, 0, [V, G], (288, 144))
-r(1, "2k2", 33, 42, 0, ["SDA", V], (288, 158))
-r(2, "2k2", 33, 44, 0, ["SCL", V], (288, 172))
+c(5, "100n", 31.5, 39.4, 0, [V, G], (288, 128))
+r(1, "2k2", 33, 42, 0, ["SDA", V], (288, 140))
+r(2, "2k2", 33, 44, 0, ["SCL", V], (288, 152))
+# TI TCA9535 pin table footnote 1, reserved ports idle high.
+r(50, "10k", 23, 37, 180, ["SPARE16", V], (288, 164))
+r(51, "10k", 23, 35, 180, ["SPARE17", V], (288, 176))
 j(
     5,
     "QWIIC",

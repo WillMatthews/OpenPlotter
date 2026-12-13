@@ -48,7 +48,8 @@ def place(sheet, im, area):
 
 
 def revision(board):
-    return "A2" if board.name == "motion" else "A1"
+    from revisions import revision as read_revision
+    return read_revision(board.sch)
 
 
 def plate(board, height):

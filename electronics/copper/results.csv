@@ -1,0 +1,10 @@
+board,layers,plated,plain,groups,separation_mm,layer,x_mm,y_mm,inward_25um,inward_50um
+angle,2,4,4,8,0.2205,F_Cu,16.489,5.415,OK,OK
+motion,4,155,4,71,0.2,B_Cu,57.45,6.9,OK,OK
+mux,2,11,4,31,0.2205,F_Cu,13.179,8.031,OK,OK
+panel,2,7,8,9,0.2205,B_Cu,11.93,10.113,OK,OK
+paper-analog,2,5,2,3,0.2205,F_Cu,5.535,7.456,OK,OK
+paper-reflect,2,9,2,6,0.2205,F_Cu,13.224,5.578,OK,OK
+paper-rx,2,8,2,5,0.2205,F_Cu,13.224,5.578,OK,OK
+paper-tx,2,3,2,3,0.2205,F_Cu,5.535,7.456,OK,OK
+transport,4,277,4,86,0.2083,B_Cu,72.067,47.199,OK,OK

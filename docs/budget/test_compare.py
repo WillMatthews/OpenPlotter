@@ -52,17 +52,17 @@ class Basket(unittest.TestCase):
         self.assertEqual(
             self.pcb,
             {
-                "installed": D("56.31"),
-                "order": D("85.43"),
+                "installed": D("56.40"),
+                "order": D("85.60"),
                 "setup": D("87.39"),
                 "feeders": D("113.59"),
             },
         )
         base = sum(self.sub["Pocket custom"])
         order = self.pcb["order"] + self.pcb["setup"]
-        self.assertEqual(budget.money(base + order * budget.FX), D("521.88"))
+        self.assertEqual(budget.money(base + order * budget.FX), D("522.01"))
         self.assertEqual(
-            budget.money(base + (order + self.pcb["feeders"]) * budget.FX), D("609.54")
+            budget.money(base + (order + self.pcb["feeders"]) * budget.FX), D("609.67")
         )
 
     def test_outputs(self):

@@ -192,7 +192,7 @@ def options():
         "Pocket with 19 boards and revised external power. Includes setup. PCB fabrication and further assembly fees are open.",
         "../electronics/installed",
         custom,
-        58903,
+        58916,
     )
     return {
         "options": items,

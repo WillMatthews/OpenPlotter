@@ -6,7 +6,7 @@
 [Lean A1 hand-soldered controller, 3D model and layer drawings](../docs/lean/controller/) is a separate option for manual feed. It uses socketed modules and has its own bare-board fabrication archive.
 
 
-**Motion A2 supersedes Motion A1.** Use the [updated drawings and manufacturing files](motion/) and inspect the [paste and drill comparison](stencil/). The other eight designs remain A1.
+**Use [Motion A3](motion/) and [Transport A2](transport/).** Discard older sets including placement files. Motion now has dedicated driver bypass returns. Transport adds two input pull-ups and higher-rated current sense resistors. Seven designs remain A1. See the [copper readback](copper/) and [paste and drill comparison](stencil/).
 
 [Interactive copper and pin viewer](viewer/) · [Open the 77-page drawing book](boards.pdf) · [Installed optics](paper/locations.svg) · [Cabinet drill guide](transport/mount/base.svg) · [Parts, assembly costs and stock risks](assembly/)
 
@@ -62,4 +62,4 @@ KiCad library footprints and associated 3D models are used in the designs under 
 
 Run `/usr/bin/python3 electronics/tools/check_fab.py` with KiCad 9 bindings and `python3 electronics/tools/test_assembly.py` to verify the committed packages. The first reads the native pad positions and drill classes, then parses each archived X2 top copper and Excellon file independently. It also compares the profile bounds, BOM and placement rows. The second checks archive members and selected component centres and rotations.
 
-Across one of each current board design, **782 numbered copper pad positions, 473 plated holes and 32 non-plated holes** matched the native projects. Counts include thermal pads and vias. The checks do not reconstruct etched connectivity, aperture shapes or the assembler's feeder orientation. Review the fabrication viewer before ordering.
+Across one of each current board design, **786 numbered copper pad positions, 479 plated holes and 32 non-plated holes** matched the native projects. Counts include thermal pads and vias. The [copper checks](copper/) separately reconstruct labelled connections from the plots. Verify the assembler's actual feeder orientation. Review the fabrication viewer before ordering.

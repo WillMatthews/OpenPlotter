@@ -30,7 +30,7 @@ def write(path):
             )
             f.write(json.dumps(record, separators=(",", ":")) + "\n")
             count += 1
-    if count != 736:
+    if count != 738:
         raise ValueError(("unexpected product count", count))
 
 

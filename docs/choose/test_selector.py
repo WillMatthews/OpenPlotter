@@ -9,7 +9,7 @@ class Selector(unittest.TestCase):
     def test_options(self):
         data = build.options()
         self.assertEqual(
-            [b["cost"] for b in data["options"]], [4794, 17714, 22218, 43227, 58903]
+            [b["cost"] for b in data["options"]], [4794, 17714, 22218, 43227, 58916]
         )
         self.assertEqual(data["feeder"], 8766)
         for b in data["options"]:

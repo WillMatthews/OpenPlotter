@@ -4,7 +4,7 @@
 
 **Start with the £47.94 hand jig.** Its bought parts carry into the £222.18 glazed rail build. That leaves £77.82 of a £300 budget for delivery, tools and shortfalls. The assisted pocket already exceeds £300 before those extras. Wait for the [two-edge tracking test](../bench.md#tracking-gate) and a board quote before committing to that version.
 
-[![Stacked GBP estimates separate listed prices from allowances and PCB charges. The custom pocket reaches £521.88 before the possible feeder charges.](baskets.svg)](baskets.svg)
+[![Stacked GBP estimates separate listed prices from allowances and PCB charges. The custom pocket reaches £522.01 before the possible feeder charges.](baskets.svg)](baskets.svg)
 
 [All GBP line items](ledger.csv) · [Additional price inputs](inputs.csv) · [Calculator](compare.py) · [Board quantities and sources](../../electronics/assembly/parts.md)
 
@@ -21,7 +21,7 @@ Each row prices one separate selection from scratch. **Do not add rows together.
 | [Single hand jig](../jig.md), buying reusable stock | 32.94 | 15.00 | **47.94** | — |
 | Updated 350 mm rail core, hand feed | 117.95 | 104.23 | **222.18** | — |
 | [Assisted feed](../assisted.md), fabric pocket and breakout boards | 249.04 | 183.23 | **432.27** | — |
-| [Pocket with 19 custom boards](../../electronics/installed/) | 241.50 | 147.00 | **388.50** | $172.82 before possible feeder charges |
+| [Pocket with 19 custom boards](../../electronics/installed/) | 241.50 | 147.00 | **388.50** | $172.99 before possible feeder charges |
 
 These are **partial planning estimates** as of 13 December 2026, without orders or machine-specific quotations. A listing is a published price used for arithmetic, sometimes with estimated VAT. It can change, be unavailable, or fail fit testing. Allowances include estimated amounts, uncertain variants and prices used as proxies. Unpriced items are outside both columns. Exclude delivery, remaining taxes and duties, shelf, tools, filament, labour, pen, paper, scrap and rework throughout this table. See the specific gaps below.
 
@@ -64,9 +64,9 @@ The [BOM audit](../../electronics/assembly/) counts 19 installed boards across n
 
 | Basis | USD calculation | USD subtotal | With £388.50 basket |
 |---|---|---:|---:|
-| Fitted components only, for comparison | 19 boards | 56.31 | £431.96 |
-| Minimum two of each design plus setup | $85.43 parts for 24 boards + 9 × ($8.18 + $1.53) | 172.82 | **£521.88** |
-| Illustrative charge for every extended SMT feeder | $172.82 + 37 design-specific entries × $3.07 | 286.41 | **£609.54** |
+| Fitted components only, for comparison | 19 boards | 56.40 | £432.03 |
+| Minimum two of each design plus setup | $85.60 parts for 24 boards + 9 × ($8.18 + $1.53) | 172.99 | **£522.01** |
+| Illustrative charge for every extended SMT feeder | $172.99 + 37 design-specific entries × $3.07 | 286.58 | **£609.67** |
 
 The final cost can exceed both fee scenarios. Obtain a supplier quote for the bare PCBs, panelisation, assembly eligibility, joints, hand insertion, inspection, attrition, stock, taxes and freight. Check allocation of the AS5600 and optical receivers before paying. The extra analogue board alone takes the phototransistor requirement from eight to nine. The two motion drivers, panel, optical parts, encoder electronics and header pins are already counted. The [loom](../../electronics/loom/) adds the mating housings and contacts at approximately £13.90 ex VAT or £16.68 with a 20% allowance. Remove equivalent contacts and shells if buying finished cables.
 

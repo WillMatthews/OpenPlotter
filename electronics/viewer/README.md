@@ -11,7 +11,7 @@ Save **boards.html** and open it locally in a browser. GitHub may display the HT
 3. Search by reference, value, manufacturer number, LCSC code or signal. Select a result from the filtered menus. Try C701341 for the radio module. Click a highlighted destination in the sidebar to inspect that device. Clear resets the view.
 4. Drag to pan, scroll to zoom or use the buttons. Hide labels on small passive parts. Hide copper pours to inspect covered connections. Front components disappear on internal and rear layers unless they have drilled pads.
 
-The viewer reads nine native KiCad projects, with 214 fitted placements and four additional solder interfaces on the optical boards. Labels sit at the centre of each visible pad group. Some overlap at this scale. Board corners, hole shapes, pad markings and labels are illustrative. The viewer omits package outlines, paste, mask and silkscreen. The [native PCB files, layer drawings and Gerbers](../) remain the manufacturing references. Highlighting displays the net assignments in the saved project and cannot detect an open solder joint or a stale pour.
+The viewer reads nine native KiCad projects, with 216 fitted placements and four additional solder interfaces on the optical boards. Labels sit at the centre of each visible pad group. Some overlap at this scale. Board corners, hole shapes, pad markings and labels are illustrative. The viewer omits package outlines, paste, mask and silkscreen. The [native PCB files, layer drawings and Gerbers](../) remain the manufacturing references. Highlighting displays the net assignments in the saved project and cannot detect an open solder joint or a stale pour.
 
 ## Reproduce
 
@@ -22,4 +22,4 @@ With KiCad 9 and its Python bindings installed, run from the repository root. Om
 sed '/^<\/script>/e cat electronics/viewer/check.js' electronics/viewer/boards.html > /tmp/board-test.html
 ```
 
-Open that copy in a browser. A successful run changes the title to **PASS 782 pads 22 layers** after checking layer selection, trace counts, pad counts, the optical solder points, a part search, pin assignment, zoom and reset. The test uses GNU sed.
+Open that copy in a browser. A successful run changes the title to **PASS 786 pads 22 layers** after checking layer selection, trace counts, pad counts, the optical solder points, a part search, pin assignment, zoom and reset. The test uses GNU sed.

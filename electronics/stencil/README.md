@@ -2,13 +2,13 @@
 
 ![Actual solder apertures and drilled holes under the three bulk capacitors and regulator before and after rerouting](clearance.svg)
 
-**Use Motion A2 for review. Discard earlier Motion fabrication downloads.** Revision A1 left 13 via holes overlapping the paste at C8, C16 and C26. One more touched U4. Exposed holes can draw solder away from the joint. A2 moves the vias into the masked gaps. Footprint positions, board outline, connections, LCSC BOM and pick-and-place file are unchanged. The eight other designs remain A1.
+**Use Motion A3 for review. Discard earlier Motion fabrication downloads.** Revision A1 left 13 via holes overlapping the paste at C8, C16 and C26. One more touched U4. Exposed holes can draw solder away from the joint. A2 moved the vias into the masked gaps. A3 retains those corrections and moves two other capacitors for [shorter, dedicated returns](../copper/). Use matching A3 placement data. Transport is now A2. Seven designs remain A1.
 
 [Motion fabrication files](../motion/fab/) · [Per-board clearances](clearances.csv) · [Current drawing book](../boards.pdf) · [Independent copper and drill readback](../tools/check_fab.py)
 
 ## What the plot files show
 
-For one of each design, the [reader](audit.py) checks all **621 top paste openings**, **802 top mask openings** and **505 drilled holes** directly in the nine ZIP archives. It rebuilds the flash shapes, checks paste against the mask apertures of the same component, measures the closest gaps and flags overlapping holes. The test also screens small drills up to 0.30 mm against mask openings. The diagram uses the current paste artwork and earlier A1 drill coordinates for comparison.
+For one of each design, the [reader](audit.py) checks all **625 top paste openings**, **806 top mask openings** and **511 drilled holes** directly in the nine ZIP archives. It rebuilds the flash shapes, checks paste against the mask apertures of the same component, measures the closest gaps and flags overlapping holes. The test also screens small drills up to 0.30 mm against mask openings. The diagram uses the current paste artwork and earlier A1 drill coordinates for comparison.
 
 | Check | Closest feature | Result |
 |---|---|---:|

@@ -12,7 +12,7 @@ Choose a picture and set a target. Tick the lines you already have or overwrite 
 | [Lean](../lean/) | £153.71 plus £23.43 known carriage | Remaining delivery and any changes for the [socketed PCB](../lean/controller/). The basket assumes a solder board. |
 | [Rail](../../cad/manual/) | £222.18 for the 350 mm hand-feed cabinet | Carriage and filament. The assumed stock beam needs cutting to length. |
 | [Pocket](../fabric.md) | £432.27 for assisted feed | Carriage, filament, operator and eventual lift automation. |
-| [Custom](../../electronics/installed/) | £589.03 with revised power and indicative PCB parts and setup | Possible feeder charges bring this to £676.69. Fabrication, additional assembly, freight and automation remain unpriced. |
+| [Custom](../../electronics/installed/) | £589.16 with revised power and indicative PCB parts and setup | Possible feeder charges bring this to £676.82. Fabrication, additional assembly, freight and automation remain unpriced. |
 
 **These are alternative baskets.** The rail build already includes the jig rows. Avoid counting the same shaft twice. Prices are provisional and the assemblies are unbuilt. The optional printing estimate applies only to the MKS rail and pocket packs. If you enable cut panels, enter the complete panel quote including delivery. Keep the guard and fixings allowance until you can split out the cost of the glazing and other hardware.
 

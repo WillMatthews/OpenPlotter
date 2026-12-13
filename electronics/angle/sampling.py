@@ -1,6 +1,6 @@
 """Offline acquisition and cable budget. Run with Python 3, no hardware access.
 
-Transport A1 J5 -> mux A1 J1, then J2..J5 -> four angle A1 boards. Use Pico W
+Transport A2 J5 -> mux A1 J1, then J2..J5 -> four angle A1 boards. Use Pico W
 I2C0, GP20 SDA (physical 26), GP21 SCL (27), 3.3 V. GP1/3/5/7 aren't wired
 to encoder pulses. J7 takes GP10 data and GP11 clock for the separate seat
 adapter. Do not block waiting for it. The TCA9535 at 0x20 shares the upstream

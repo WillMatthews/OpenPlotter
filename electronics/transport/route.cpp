@@ -9,6 +9,7 @@ bool is_supply(const std::string& net) {
     return net=="ACT_5V1"||net=="V3V3"||net=="GND";
 }
 int priority(const std::string& net,int cost) {
+    if(net=="SPARE16"||net=="SPARE17")return 20000;
     return (net=="STOCK" || net=="WING_R") ? 1 : cost;
 }
 #include "../tools/paths.hpp"

@@ -51,7 +51,7 @@ def apply(b):
     b.text(104.4, 32.6, "R    E    L    R    G", 0.85)
     for y, label in zip((25, 27.54, 30.08), ("-", "+", "S"), strict=True):
         b.text(114.25, y, label, 1)
-    b.text(25, 36.7, "U1   0x20", 0.91)
+    b.text(25, 49.3, "U1   0x20", 0.91)
     b.text(86, 32, "U4")
     for k2, y in enumerate([43, 64]):
         b.text(87.3, y + 4.8, f"U{k2 + 2}   8833")
@@ -61,7 +61,7 @@ def apply(b):
     b.text(60, 83, "USB  v", 1.15)
     b.text(71.75, 83.4, "1")
     b.text(89, 79.5, "OPENPLOTTER", 2.1)
-    b.text(89, 82.6, "TRANSPORT   /   A", 1.2)
+    b.text(89, 82.6, "TRANSPORT   /   A2", 1.2)
     b.text(25, 25, "INPUTS   /   3V3 ONLY", 1.25)
     b.text(26, 28, "GND  +  SIGNAL")
     b.text(27, 66.5, "DRY CONTACT")
@@ -72,7 +72,7 @@ def apply(b):
     b.text(25.5, 82, "ONLY")
     # Service information remains readable on the unpopulated back.
     for x, y, t, size in [
-        (34, 24, "OPENPLOTTER    /    TRANSPORT A", 1.45),
+        (34, 24, "OPENPLOTTER    /    TRANSPORT A2", 1.45),
         (34, 27, "3V3 INPUTS   /   NO 5V SIGNALS", 1),
         (34, 30, "KEYED INPUTS   1 GND   2 3V3   3 SIGNAL", 1),
         (34, 33, "LIMITS   1 GND   2 UP   3 DOWN", 1),

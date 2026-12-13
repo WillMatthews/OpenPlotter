@@ -1,6 +1,7 @@
 """Build the clickable board book from the published schematics and views."""
 
 from pathlib import Path
+from revisions import summary as revision_summary
 from io import BytesIO
 from csv import DictReader
 from reportlab.lib.pagesizes import A4, landscape
@@ -21,6 +22,7 @@ def preview(folder):
 
 
 ROOT = Path(__file__).resolve().parents[1]
+REVISION = revision_summary({f.parent.parent.name: f.parent.parent for f in sorted(ROOT.rglob("fab/bom.csv"))})
 W, H = landscape(A4)
 INK = "#182F39"
 GREY = "#48606B"
@@ -105,7 +107,7 @@ def page(draw):
         (c.drawRightString if right else c.drawString)(x, y, s)
 
     text(36, H - 33, "OPENPLOTTER    /    ELECTRONICS", 10, True)
-    text(W - 36, H - 33, "MOTION A2   /   OTHERS A1", 10, True, ORANGE, True)
+    text(W - 36, H - 33, REVISION.upper(), 10, True, ORANGE, True)
     for y in (H - 45, 46):
         c.setStrokeColor(HexColor(GREY))
         c.line(36, y, W - 36, y)
@@ -213,7 +215,7 @@ def build(dest):
             page_number=p, annotation=Link(rect=box, target_page_index=q)
         )
     writer.add_metadata(
-        {"/Title": "OpenPlotter Motion A2 + A1   /   Board drawings", "/Author": "OpenPlotter"}
+        {"/Title": f"OpenPlotter {REVISION}   /   Board drawings", "/Author": "OpenPlotter"}
     )
     writer.compress_identical_objects()
     writer.write(dest)

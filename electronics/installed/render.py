@@ -252,7 +252,7 @@ def model():
                 bevel.segments = 3
                 bevel.harden_normals = True
                 obj.modifiers.new("Face normals", "WEIGHTED_NORMAL")
-    if count != 736:
+    if count != 738:
         raise ValueError(("Incomplete STEP mesh stream", count))
     bpy.ops.mesh.primitive_plane_add(size=4000, location=(0, 0, -17.01))
     bpy.context.object.data.materials.append(floor)

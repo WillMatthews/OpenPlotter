@@ -5,6 +5,7 @@ import os
 import sys
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 import pcbnew as k
 
@@ -88,8 +89,11 @@ class Hardware(unittest.TestCase):
     def test_switches_and_sensors(self):
         self.row(
             "U1",
-            "NC GND GND STOCK R_UP R_DOWN E_UP E_DOWN LEFT_OP LEFT_CL STOP_OK GND RIGHT_OP RIGHT_CL GL_UP GL_DOWN GR_UP GR_DOWN NC NC GND SCL SDA V3V3",
+            "NC GND GND STOCK R_UP R_DOWN E_UP E_DOWN LEFT_OP LEFT_CL STOP_OK GND RIGHT_OP RIGHT_CL GL_UP GL_DOWN GR_UP GR_DOWN SPARE16 SPARE17 GND SCL SDA V3V3",
         )
+        for ref, signal in (("R50", "SPARE16"), ("R51", "SPARE17")):
+            self.row(ref, signal + " V3V3")
+            self.assertEqual(self.items[ref].GetValue(), "10k")
         self.assertEqual(
             EXPANDER[:14],
             (
@@ -222,18 +226,66 @@ class Hardware(unittest.TestCase):
                         Path(os.path.expandvars(m.m_Filename)).exists(), ref
                     )
 
+    def test_a2_assembly(self):
+        """No via drill breaks into an A2 resistor's front stencil aperture."""
+        vias = [t for t in self.board.GetTracks() if isinstance(t, k.PCB_VIA)]
+        for ref in ("R50", "R51", "R32", "R33", "R34", "R35"):
+            for p in self.items[ref].Pads():
+                self.assertTrue(p.IsOnLayer(k.F_Paste), ref)
+                self.assertTrue(p.IsOnLayer(k.F_Mask), ref)
+                self.assertEqual(tuple(p.GetSolderPasteMargin(k.F_Paste)), (0, 0))
+                for via in vias:
+                    pos = via.GetPosition()
+                    self.assertFalse(p.HitTest(pos, via.GetDrillValue() // 2), ref)
+
     def test_release_if_present(self):
         fab = BASE / "fab"
         if not fab.exists():
             self.skipTest("publish the release to audit placements")
         with (fab / "placements.csv").open() as f:
             rows = list(csv.DictReader(f))
-        self.assertEqual(len(rows), 102)
+        self.assertEqual(len(rows), 104)
+        with (fab / "bom.csv").open() as f:
+            codes = {
+                ref.strip(): line["LCSC Part #"]
+                for line in csv.DictReader(f)
+                for ref in line["Designator"].split(",")
+            }
+        for ref in ("R50", "R51"):
+            self.assertEqual(codes[ref], "C25804")
+        for ref in ("R32", "R33", "R34", "R35"):
+            self.assertEqual(codes[ref], "C136988")
+        # Max VTRIP on the minimum 1% shunt, steady threshold proxy.
+        self.assertLess(0.240**2 / (0.2 * 0.99), 0.5)
         byref = {r["Designator"]: r for r in rows}
         self.assertEqual(
             set(byref), {ref for ref in self.items if not ref.startswith("H")}
         )
+        with ZipFile(fab / "gerbers.zip") as archive:
+            self.assertIsNone(archive.testzip())
+            (layer,) = (n for n in archive.namelist() if n.endswith("-F_Paste.gbr"))
+            paste = archive.read(layer).decode()
+        origin = self.board.GetDesignSettings().GetAuxOrigin()
+        for ref in ("R50", "R51", "R32", "R33", "R34", "R35"):
+            flashes = paste.split(f"%TO.C,{ref}*%", 1)[1].split("%TD*%", 1)[0]
+            self.assertEqual(flashes.count("D03*"), 2, ref)
+            for pad in self.items[ref].Pads():
+                pos = pad.GetPosition()
+                self.assertIn(
+                    f"X{pos.x - origin.x}Y{origin.y - pos.y}D03*", flashes, ref
+                )
+        for ref in ("R50", "R51"):
+            pos = self.items[ref].GetPosition()
+            row = byref[ref]
+            self.assertAlmostEqual(
+                float(row["Mid X"].removesuffix("mm")), k.ToMM(pos.x - origin.x)
+            )
+            self.assertAlmostEqual(
+                float(row["Mid Y"].removesuffix("mm")), k.ToMM(origin.y - pos.y)
+            )
         for ref, angle in {
+            "R50": 180,
+            "R51": 180,
             "U1": 270,
             "U2": 90,
             "U3": 90,

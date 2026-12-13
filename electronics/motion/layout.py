@@ -1,7 +1,7 @@
 """Critical paths are laid out explicitly, including the two mirrored phase pairs."""
 
 import pcbnew as pcb
-from board import F, B
+from board import F, B, pt
 
 G, V, M, L = "GND", "V3V3", "VM", "V5"
 
@@ -26,9 +26,13 @@ def stage(b, index, x):
     def via(net, pt):
         b.via(net, xy(pt), 0.6, 0.3)
 
-    # Escape all four exposed-pad corners without drilling into paste apertures.
+    # Reserve the lower-left corner for 5VOUT. Return via four bonds to the plane.
     for sx in (-1, 1):
         for sy in (-1, 1):
+            if (sx,sy)==(-1,1):
+                route(G, u+"13", (1,3.4), w=.25)
+                via(G, (1,3.4))
+                continue
             p = (sx * 2.38, sy * 2.38)
             route(G, u + "29", p, w=0.22)
             via(G, p)
@@ -93,11 +97,12 @@ def stage(b, index, x):
     # Charge pump reservoir returns to VM, not ground.
     b.via(M, xy((-6.65, 4.475)), 0.6, 0.3)
     route(M, c(1, 2), (-6.65, 4.475), w=0.38)
-    route(axis + "REG", u + "8", (-1.5, 3.55), (-2.4, 4.45), c(2), w=0.25)
-    route(axis + "REG", c(2), (4.5, 5.15), (5.675, 6.325), r(2, 2), w=0.28)
-    route(G, c(2, 2), (-3.95, 7.05), w=0.5)
-    via(G, (-3.95, 7.05))
-    route(V, u + "9", u + "10", (-0.5, 3.75), c(5), w=0.27)
+    route(axis + "REG", u + "8", (-1.5, 3.55), c(2), w=0.25)
+    route(axis + "REG", c(2), (-0.75,5.15), (4.5, 5.15), (5.675, 6.325), r(2, 2), w=0.28)
+    # Dedicated top-side return from 5VOUT bypass straight into the die pad.
+    route(G, c(2, 2), (-2.12, 3.02), (-2.12, 2.12), w=0.30)
+    route(G, (-2.12,2.12), (-1.5,1.5), w=.22)
+    route(V, u + "9", u + "10", (-0.5, 4.16), (3.515,4.16), c(5), w=0.27)
     route(V, u + "15", (3.925, 1.5), c(5), w=0.27)
     route(V, c(5), (3.925, 2.5), w=0.3)
     via(V, (3.925, 2.5))
@@ -258,7 +263,13 @@ def layout(b):
             (0, 70),
         ],
     )
-    b.plane(G, F)
+    # Keep the adjacent F.Cu pour off the dedicated driver return up to the EP.
+    top = b.plane(G, F)
+    outline = top.Outline()
+    for x in (29.8, 65.5):
+        hole = outline.NewHole(0)
+        for dx, dy in ((-4.5, 1.25), (-4.5, 5.55), (-1.20, 5.55), (-1.20, 1.25)):
+            outline.Append(pt(x + dx, 20 + dy), 0, hole)
     b.plane(G, B)
 
 
@@ -286,8 +297,8 @@ def marks(b):
     ]:
         b.text(x, y, label, 0.85)
     b.text(32, 36, "OpenPlotter", 2)
-    b.text(32, 39.8, "MOTION   /   A2", 1)
-    b.text(45, 31.5, "OpenPlotter     +     MOTION   A2", 1.6, back=True)
+    b.text(32, 39.8, "MOTION   /   A3", 1)
+    b.text(45, 31.5, "OpenPlotter     +     MOTION   A3", 1.6, back=True)
     b.text(45, 35, "12V MOTOR    /    5V LOGIC", 1.1, back=True)
     b.text(45, 39, "DISCONNECT POWER BEFORE SERVICE", 0.9, back=True)
     b.text(13.5, 59, "G    TX   RX", 0.9, back=True)
