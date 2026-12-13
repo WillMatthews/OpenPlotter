@@ -13,7 +13,7 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 | Stage | Design | What to verify |
 |---|---|---|
 | 1 | [Economy](cad/out/economy.step) or [3:1 drive](cad/out/rig.step) | Return error and skew over 200 shuttles |
-| 2 | [Carriage and pen lift](docs/motion.md) | Scale, squareness, pen contact and repeatability |
+| 2 | [Carriage and pen lift](docs/motion.md) | [Scale](docs/calibration.md), squareness, pen contact and repeatability |
 | 3 | [Original enclosure](docs/enclosure.md) | Print fit, access and shelf clearance |
 | 4 | [Catch tray](docs/tray.md) and [top feeder](docs/feeder.md) | Single-sheet pickup, release and stacking by hand |
 | 5 | [Batch sequence](host/BATCH.md) | Qualify sensors, drives and jam recovery before automation |
@@ -32,12 +32,13 @@ From the repository root with Python 3.12 run
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -e ./host
 .venv/bin/plot examples/two-pens.svg --preview
+.venv/bin/python -m openplotter.calibration
 .venv/bin/python -m openplotter.batch examples/batch.json
 .venv/bin/python -m unittest discover -s host/tests
 .venv/bin/python -m unittest discover -s tests
 ```
 
-Inspect `plots/two-pens.png`. Neither command sends motion. Read the [host guide](host/README.md) and [controller commissioning guide](firmware/README.md) before using hardware.
+Inspect `plots/two-pens.png`. These commands send no motion. Read the [host guide](host/README.md) and [controller commissioning guide](firmware/README.md) before using hardware.
 
 ## Rebuild CAD and images
 

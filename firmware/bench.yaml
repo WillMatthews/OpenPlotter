@@ -1,0 +1,40 @@
+# Standalone paper-drive test only. Start with registered paper and MPos Y0.
+board: MKS-DLC32 V2.1
+name: OpenPlotter Y bench
+kinematics:
+  Cartesian:
+stepping:
+  engine: I2S_STATIC
+  idle_ms: 255
+  pulse_us: 4
+  dir_delay_us: 1
+  disable_delay_us: 0
+i2so:
+  bck_pin: gpio.16
+  data_pin: gpio.21
+  ws_pin: gpio.17
+start:
+  must_home: false
+axes:
+  shared_stepper_disable_pin: I2SO.0
+  y:
+    steps_per_mm: 184.083
+    max_rate_mm_per_min: 2400
+    acceleration_mm_per_sec2: 200
+    max_travel_mm: 195
+    soft_limits: true
+    # Negative-end convention gives MPos 0..195. No homing switch on this rig.
+    homing:
+      cycle: -1
+      positive_direction: false
+      mpos_mm: 0
+    motor0:
+      stepstick:
+        step_pin: I2SO.5
+        direction_pin: I2SO.6:low
+spi:
+  miso_pin: gpio.12
+  mosi_pin: gpio.13
+  sck_pin: gpio.14
+sdcard:
+  cs_pin: gpio.15

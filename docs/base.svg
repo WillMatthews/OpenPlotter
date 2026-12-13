@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+<rect width="210" height="297" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#1e313b">
+<text x="15" y="17" text-anchor="start" font-size="6" font-weight="700">OpenPlotter</text>
+<text x="195" y="17" text-anchor="end" font-size="3.6" font-weight="700">M1   /   BASE   •   400 × 250 × 12 mm</text>
+<text x="15" y="26" text-anchor="start" font-size="3.6" font-weight="400">Print A4 at 100%. Verify both scale bars before cutting along the two rectangles.</text>
+<rect x="15" y="39" width="180" height="100" fill="none" stroke="#243740" stroke-width=".25"/>
+<text x="105" y="52" text-anchor="middle" font-size="5" font-weight="700">LEFT   /   TOP VIEW</text>
+<text x="105" y="60" text-anchor="middle" font-size="3.3" font-weight="400">Match the marked corner to the front left corner.</text>
+<text x="105" y="71" text-anchor="middle" font-size="3.2" font-weight="400">+    M4 mounting centre  •  two per side</text>
+<text x="105" y="78" text-anchor="middle" font-size="3.2" font-weight="400">○    Spring hook reference  •  check spring first</text>
+<path d="M15 99L195 99" stroke="#308493" stroke-width="0.25" stroke-dasharray="3 2"/>
+<text x="105" y="96" text-anchor="middle" font-size="3.4" font-weight="700">DRIVE SHAFT   /   40 FROM FRONT</text>
+<circle cx="44" cy="115" r="2" stroke="#152932" stroke-width=".28" fill="none"/>
+<path d="M40 115L48 115" stroke="#263b45" stroke-width="0.22" />
+<path d="M44 111L44 119" stroke="#263b45" stroke-width="0.22" />
+<text x="44" y="109" text-anchor="middle" font-size="2.7" font-weight="400">29 × 24</text>
+<circle cx="44" cy="76" r="2" stroke="#152932" stroke-width=".28" fill="none"/>
+<path d="M40 76L48 76" stroke="#263b45" stroke-width="0.22" />
+<path d="M44 72L44 80" stroke="#263b45" stroke-width="0.22" />
+<text x="44" y="70" text-anchor="middle" font-size="2.7" font-weight="400">29 × 63</text>
+<circle cx="59" cy="124" r="2" stroke="#cb5322" stroke-width=".28" fill="none"/>
+<text x="59" y="118" text-anchor="middle" font-size="2.7" font-weight="400">44 × 15</text>
+<path d="M15 139L29 139" stroke="#d65526" stroke-width="1" />
+<path d="M15 139L15 125" stroke="#d65526" stroke-width="1" />
+<text x="105" y="132" text-anchor="middle" font-size="4" font-weight="700">FRONT EDGE   /   OPERATOR</text>
+<path d="M180 66L180 116" stroke="#263b45" stroke-width="0.22" />
+<path d="M178 66L182 66" stroke="#263b45" stroke-width="0.22" />
+<path d="M178 116L182 116" stroke="#263b45" stroke-width="0.22" />
+<text x="180" y="121" text-anchor="middle" font-size="3" font-weight="400">50 mm</text>
+<rect x="15" y="153" width="180" height="100" fill="none" stroke="#243740" stroke-width=".25"/>
+<text x="105" y="166" text-anchor="middle" font-size="5" font-weight="700">RIGHT   /   TOP VIEW</text>
+<text x="105" y="174" text-anchor="middle" font-size="3.3" font-weight="400">Match the marked corner to the front right corner.</text>
+<text x="105" y="185" text-anchor="middle" font-size="3.2" font-weight="400">+    M4 mounting centre  •  two per side</text>
+<text x="105" y="192" text-anchor="middle" font-size="3.2" font-weight="400">○    Spring hook reference  •  check spring first</text>
+<path d="M15 213L195 213" stroke="#308493" stroke-width="0.25" stroke-dasharray="3 2"/>
+<text x="105" y="210" text-anchor="middle" font-size="3.4" font-weight="700">DRIVE SHAFT   /   40 FROM FRONT</text>
+<circle cx="166" cy="229" r="2" stroke="#152932" stroke-width=".28" fill="none"/>
+<path d="M162 229L170 229" stroke="#263b45" stroke-width="0.22" />
+<path d="M166 225L166 233" stroke="#263b45" stroke-width="0.22" />
+<text x="166" y="223" text-anchor="middle" font-size="2.7" font-weight="400">29 × 24</text>
+<circle cx="166" cy="190" r="2" stroke="#152932" stroke-width=".28" fill="none"/>
+<path d="M162 190L170 190" stroke="#263b45" stroke-width="0.22" />
+<path d="M166 186L166 194" stroke="#263b45" stroke-width="0.22" />
+<text x="166" y="184" text-anchor="middle" font-size="2.7" font-weight="400">29 × 63</text>
+<circle cx="151" cy="238" r="2" stroke="#cb5322" stroke-width=".28" fill="none"/>
+<text x="151" y="232" text-anchor="middle" font-size="2.7" font-weight="400">44 × 15</text>
+<path d="M195 253L181 253" stroke="#d65526" stroke-width="1" />
+<path d="M195 253L195 239" stroke="#d65526" stroke-width="1" />
+<text x="105" y="246" text-anchor="middle" font-size="4" font-weight="700">FRONT EDGE   /   OPERATOR</text>
+<path d="M30 180L30 230" stroke="#263b45" stroke-width="0.22" />
+<path d="M28 180L32 180" stroke="#263b45" stroke-width="0.22" />
+<path d="M28 230L32 230" stroke="#263b45" stroke-width="0.22" />
+<text x="30" y="235" text-anchor="middle" font-size="3" font-weight="400">50 mm</text>
+<path d="M55 274L155 274" stroke="#263b45" stroke-width="0.22" />
+<path d="M55 271L55 277" stroke="#263b45" stroke-width="0.22" />
+<path d="M155 271L155 277" stroke="#263b45" stroke-width="0.22" />
+<text x="105" y="270" text-anchor="middle" font-size="3.5" font-weight="700">100 mm</text>
+<text x="105" y="286" text-anchor="middle" font-size="3.2" font-weight="400">Hole coordinates measure inward from the marked side × back from the front, in mm.</text>
+</g></svg>
