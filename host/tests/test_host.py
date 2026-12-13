@@ -13,8 +13,11 @@ class Link:
         self.data = io.BytesIO(response)
         self.sent = []
 
-    def makefile(self, mode):
-        return self.data
+    def settimeout(self, seconds):
+        pass
+
+    def recv(self, size):
+        return self.data.read(size)
 
     def sendall(self, data):
         self.sent.append(data)
@@ -26,12 +29,12 @@ class Plot(unittest.TestCase):
         self.assertEqual(second, prepare(EXAMPLE, 2)[0])
         self.assertEqual(first.color, "#146886")
         self.assertEqual(second.color, "#f56223")
-        self.assertEqual(max(x for x, y in first.paths[0]), 280)
+        self.assertEqual(max(x for x, y in first.paths[0]), 260)
 
     def test_actual(self):
         points = prepare(EXAMPLE, fit=False)[0].paths[0]
-        self.assertEqual(points[0], (95, 122.5))
-        self.assertEqual(points[1], (185, 122.5))
+        self.assertEqual(points[0], (85, 122.5))
+        self.assertEqual(points[1], (175, 122.5))
 
     def test_origin_and_units(self):
         commands, ink, seconds = program(Layer(1, "black", [[(0, 0), (3, 4)]]))
@@ -43,7 +46,7 @@ class Plot(unittest.TestCase):
         self.assertGreater(seconds, 0)
 
     def test_bounds(self):
-        for p in [(281, 0), (-1, 10), (0, 195.01), (float("nan"), 0)]:
+        for p in [(261, 0), (-1, 10), (0, 195.01), (float("nan"), 0)]:
             with self.assertRaises(ValueError):
                 program(Layer(1, "black", [[(0, 0), p]]))
 

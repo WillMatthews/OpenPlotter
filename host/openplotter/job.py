@@ -8,7 +8,7 @@ import vpype as vp
 from PIL import Image, ImageDraw
 from vpype_cli import execute
 
-WIDTH, HEIGHT = 280, 195
+WIDTH, HEIGHT = 260, 195
 MM = 96 / 25.4
 DRAW, MOVE = 20, 40
 DWELL = 0.08
@@ -42,7 +42,7 @@ def prepare(path: Path, layer="all", fit=True) -> list[Layer]:
         else 1
     )
     if not fit and (w > WIDTH * MM + 1e-7 or h > HEIGHT * MM + 1e-7):
-        raise ValueError("drawing exceeds 280 by 195 mm at original size")
+        raise ValueError("drawing exceeds 260 by 195 mm at original size")
     doc.translate(-(x + w / 2), -(y + h / 2))
     doc.scale(scale)
     doc = execute("linemerge --tolerance 0.02mm linesort", doc)
@@ -118,7 +118,7 @@ def preview(layers, path):
     for layer in layers:
         for line in layer.paths:
             draw.line(
-                [((x + 8.5) * 6, (HEIGHT - y + 12) * 6) for x, y in line],
+                [((x + 18.5) * 6, (HEIGHT - y + 12) * 6) for x, y in line],
                 fill=layer.color,
                 width=2,
             )

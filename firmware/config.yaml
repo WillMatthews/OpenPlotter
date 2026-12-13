@@ -21,7 +21,7 @@ axes:
     steps_per_mm: 80
     max_rate_mm_per_min: 2400
     acceleration_mm_per_sec2: 250
-    max_travel_mm: 280
+    max_travel_mm: 260
     soft_limits: true
     homing:
       cycle: 2

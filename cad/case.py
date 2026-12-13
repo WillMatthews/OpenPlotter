@@ -111,7 +111,7 @@ def on_bed(part, bed):
     return part.translate((-b.xmin, -b.ymin, -b.zmin))
 
 
-def export():
+def cabinet_frame():
     parts = shell()
     frame = assembly()
     # Trim the back of the deck by 2 mm and set front riser 1 mm back.
@@ -122,6 +122,12 @@ def export():
     )
     frame["riser_-30"] = (frame["riser_-30"][0].translate((0, 1, 0)), "wood", False)
     full = {**frame, **parts}
+    return full
+
+
+def export():
+    full = cabinet_frame()
+    parts = shell()
     check(full)
     for rear in (3, 105, 202.5):
         check(
