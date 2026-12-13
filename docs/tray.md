@@ -1,5 +1,7 @@
 # Removable catch tray
 
+For a shallower receiver see the [hanging pocket](basket.md). To try the optional [one-bar wing linkage](wing-link.md), allow 267 mm of front projection.
+
 ![Catch tray with wings horizontal for plotting and vertical for release](hardware/wings.jpg)
 
 [Tray assembly](../cad/out/tray/catcher.step) · [Printable parts](../cad/out/tray/) · [Source](../cad/tray.py) · [Full machine](../cad/out/batch.step)

@@ -1,5 +1,7 @@
 # Can the top feeder push a sheet around the bend?
 
+![A4 top magazine and enlarged paper path through the turn](hardware/feed.jpg)
+
 **Keep the separator turning while the transfer takes over.** In the assumed 80 gsm case, the transfer has 1.40 N of spare traction while the separator pays out against its pad. If the transfer must pull the sheet through that pad unaided, the estimated reserve falls to 0.032 N. A slightly sticky guide or weak roller could use the entire margin. Test this handoff before adding automatic control.
 
 The [calculation](../cad/feed_physics.py) is a reduced mechanical model of a longitudinal strip spanning the sheet width. It tests forces and displacement sensitivity rather than predicting jam probability. No measurements from this plotter exist. Use the [CAD environment](../README.md) to regenerate the results and [transport tests](transport.md).

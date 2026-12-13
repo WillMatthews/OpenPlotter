@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="806" viewBox="0 0 430 336">
+    <rect width="430" height="336" fill="#fbfaf5"/>
+    <g font-family="sans-serif" fill="#1c3746">
+    <text x="23" y="22" font-size="12" font-weight="bold">OpenPlotter   /   One bar for both tray wings</text>
+    <text x="23" y="37" font-size="7">Front view. The orange followers travel in the sloping slots. Yellow marks the locks.</text><g transform="translate(215 136) scale(1 -1)"><path stroke="#516a77" stroke-width="4" d="M-178 39V-20H178V39" fill="none"/><path stroke="#a59f8a" stroke-width="1.6" d="M-148 -17H148"/><g transform="scale(-1 1)">
+            <path d="M151 55V-17H173V55Z" fill="#c1cdd0"/>
+            <g transform="rotate(0 156 50)">
+            <rect x="96" y="51" width="60" height="3" fill="#0a847b"/>
+            <circle cx="156" cy="50" r="4" fill="#203745"/>
+            <rect x="136" y="43.1" width="8" height="8" fill="#516a77"/>
+            </g>
+            <g transform="translate(0 -0.0)">
+            <path d="M105 9H177V85H148L130 63V36H105Z" fill="#335365" opacity=".52"/>
+            <path d="M140 47.1L158.9 62M170 14V42M170 52V80" fill="none" stroke="#fbfaf5" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="156" cy="44" r="2" fill="#fbfaf5"/>
+            <circle cx="156" cy="72" r="2" fill="#fbfaf5"/>
+            </g>
+            <circle cx="170" cy="14" r="3.8"/>
+            <circle cx="170" cy="52" r="3.8"/>
+            <circle cx="156" cy="44" r="4.8" fill="#f4b949"/>
+            <circle cx="140.0" cy="47.1" r="4.3" fill="#db6543"/>
+            </g><g transform="scale(1 1)">
+            <path d="M151 55V-17H173V55Z" fill="#c1cdd0"/>
+            <g transform="rotate(0 156 50)">
+            <rect x="96" y="51" width="60" height="3" fill="#0a847b"/>
+            <circle cx="156" cy="50" r="4" fill="#203745"/>
+            <rect x="136" y="43.1" width="8" height="8" fill="#516a77"/>
+            </g>
+            <g transform="translate(0 -0.0)">
+            <path d="M105 9H177V85H148L130 63V36H105Z" fill="#335365" opacity=".52"/>
+            <path d="M140 47.1L158.9 62M170 14V42M170 52V80" fill="none" stroke="#fbfaf5" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="156" cy="44" r="2" fill="#fbfaf5"/>
+            <circle cx="156" cy="72" r="2" fill="#fbfaf5"/>
+            </g>
+            <circle cx="170" cy="14" r="3.8"/>
+            <circle cx="170" cy="52" r="3.8"/>
+            <circle cx="156" cy="44" r="4.8" fill="#f4b949"/>
+            <circle cx="140.0" cy="47.1" r="4.3" fill="#db6543"/>
+            </g><rect x="-130" y="14.0" width="260" height="18" rx="1" fill="#b8906e"/><circle cx="-125" cy="23.0" r="2.5"/><circle cx="-113" cy="23.0" r="2.5"/><circle cx="113" cy="23.0" r="2.5"/><circle cx="125" cy="23.0" r="2.5"/></g><g transform="translate(215 278) scale(1 -1)"><path stroke="#516a77" stroke-width="4" d="M-178 39V-20H178V39" fill="none"/><path stroke="#a59f8a" stroke-width="1.6" d="M-148 -17H148"/><g transform="scale(-1 1)">
+            <path d="M151 55V-17H173V55Z" fill="#c1cdd0"/>
+            <g transform="rotate(90 156 50)">
+            <rect x="96" y="51" width="60" height="3" fill="#0a847b"/>
+            <circle cx="156" cy="50" r="4" fill="#203745"/>
+            <rect x="136" y="43.1" width="8" height="8" fill="#516a77"/>
+            </g>
+            <g transform="translate(0 -28.0)">
+            <path d="M105 9H177V85H148L130 63V36H105Z" fill="#335365" opacity=".52"/>
+            <path d="M140 47.1L158.9 62M170 14V42M170 52V80" fill="none" stroke="#fbfaf5" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="156" cy="44" r="2" fill="#fbfaf5"/>
+            <circle cx="156" cy="72" r="2" fill="#fbfaf5"/>
+            </g>
+            <circle cx="170" cy="14" r="3.8"/>
+            <circle cx="170" cy="52" r="3.8"/>
+            <circle cx="156" cy="44" r="4.8" fill="#f4b949"/>
+            <circle cx="158.9" cy="34.0" r="4.3" fill="#db6543"/>
+            </g><g transform="scale(1 1)">
+            <path d="M151 55V-17H173V55Z" fill="#c1cdd0"/>
+            <g transform="rotate(90 156 50)">
+            <rect x="96" y="51" width="60" height="3" fill="#0a847b"/>
+            <circle cx="156" cy="50" r="4" fill="#203745"/>
+            <rect x="136" y="43.1" width="8" height="8" fill="#516a77"/>
+            </g>
+            <g transform="translate(0 -28.0)">
+            <path d="M105 9H177V85H148L130 63V36H105Z" fill="#335365" opacity=".52"/>
+            <path d="M140 47.1L158.9 62M170 14V42M170 52V80" fill="none" stroke="#fbfaf5" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="156" cy="44" r="2" fill="#fbfaf5"/>
+            <circle cx="156" cy="72" r="2" fill="#fbfaf5"/>
+            </g>
+            <circle cx="170" cy="14" r="3.8"/>
+            <circle cx="170" cy="52" r="3.8"/>
+            <circle cx="156" cy="44" r="4.8" fill="#f4b949"/>
+            <circle cx="158.9" cy="34.0" r="4.3" fill="#db6543"/>
+            </g><rect x="-130" y="-14.0" width="260" height="18" rx="1" fill="#b8906e"/><circle cx="-125" cy="-5.0" r="2.5"/><circle cx="-113" cy="-5.0" r="2.5"/><circle cx="113" cy="-5.0" r="2.5"/><circle cx="125" cy="-5.0" r="2.5"/></g><g text-anchor="middle" font-size="9" font-weight="bold">
+    <text x="215" y="71">CLOSED   /   plot and eject</text>
+    <text x="215" y="208">OPEN   /   catch the page</text>
+    </g>
+    <text x="215" text-anchor="middle" y="176" font-size="8">Raise the exit shaft. Remove both locks. Lower the bar 28 mm.</text>
+    <text x="215" text-anchor="middle" y="318" font-size="8">Refit both locks. Confirm the page is flat before returning the wings.</text>
+    </g></svg>

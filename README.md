@@ -80,6 +80,7 @@ python3.12 -m venv .cad-env
 .cad-env/bin/python cad/exit_load.py
 .cad-env/bin/python cad/feedback.py
 .cad-env/bin/python cad/integration.py
+.cad-env/bin/python cad/wing_link.py
 .cad-env/bin/python cad/verify.py
 ```
 

@@ -25,6 +25,10 @@ The worksheet prices are **line totals in GBP**, not quotes. Allowances make up 
 
 ### Match the estimate to the CAD
 
+![Single-sheet cabinet and the flat-tray batch study](hardware/stages.jpg)
+
+The newer [lean hand-fed build](lean.md) keeps the rail and glazing at £197.48 in parts plus known and unquoted delivery. The table below is the earlier like-for-like comparison. The winged tray is now the flat alternative to the preferred [hanging pocket](basket.md).
+
 Run `python3 docs/costs.py` from the repository root to recompute the following totals from [base costs](builds.csv) and [batch costs](batch-bom.csv). Each figure includes the stages to its left. Delivery, filament and tools are extra.
 
 | Configuration | Core | With catcher | With hand magazine | With controls | With sensors |

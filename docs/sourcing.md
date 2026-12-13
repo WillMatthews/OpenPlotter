@@ -1,5 +1,7 @@
 # UK sourcing for ten-sheet batches
 
+![Single sheet cabinet compared with the assisted feed and collection prototype](hardware/stages.jpg)
+
 **Build the catcher by hand first.** Its £29.60 allowance protects the investment in the plotter if feeding proves unreliable. Next test a single roller and pad on scrap before making a full magazine. Keep the first automatic trials supervised, with one pen, a single ream of 80 gsm paper and no more than ten sheets.
 
 ## Spend in stages

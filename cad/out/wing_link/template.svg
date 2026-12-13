@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+    <rect width="297" height="210" fill="#fff"/>
+    <g fill="#203745" font-family="sans-serif" font-size="4">
+    <text x="18" y="16" font-size="6" font-weight="bold">OpenPlotter    /    Sliding wing linkage    /    A4 at 100%</text>
+    <text x="18" y="30">Front bar   •   260 × 18 × 10    /    four Ø3.4 through    /    central 13.5 × 4.4 slot optional</text>
+    <text x="18" y="73">Two square tubes   •   200 × 8 × 8    /    three Ø3.4 through both walls    /    front end at left</text>
+    <text x="18" y="120">Left and right wings   •   centres from the front end, 14, 102 and 182 mm</text>
+    <text x="18" y="128">Align at X ±140. Countersink only the top paper face. Confirm heads are flush before fitting paper.</text>
+    <text x="18" y="146">Bar   •   centres from left end, 5, 17, 243 and 255 mm. Slot centre 142 mm from left, 9 from top.</text>
+    <text x="18" y="154">Fit both lock screws with both wings level before transfer-marking the beam. File holes to fit if required.</text>
+    <text x="18" y="188">100 mm check line</text>
+    </g>
+    <g fill="none" stroke="#203745" stroke-width=".22">
+    <path d="M18 182h100m0 2v-4m-100 0v4"/>
+    <rect x="18" y="35" width="260" height="18"/>
+    <rect x="153.25" y="41.8" width="13.5" height="4.4" rx="2.2" stroke-dasharray="1 1"/>
+    <circle cx="23" cy="44" r="1.7"/><path d="M20 44h6m-3 -3v6"/><circle cx="35" cy="44" r="1.7"/><path d="M32 44h6m-3 -3v6"/><circle cx="261" cy="44" r="1.7"/><path d="M258 44h6m-3 -3v6"/><circle cx="273" cy="44" r="1.7"/><path d="M270 44h6m-3 -3v6"/><rect x="18" y="78" width="200" height="8"/><circle cx="32" cy="82" r="1.7"/><path d="M29 82h6m-3 -3v6"/><circle cx="120" cy="82" r="1.7"/><path d="M117 82h6m-3 -3v6"/><circle cx="200" cy="82" r="1.7"/><path d="M197 82h6m-3 -3v6"/><rect x="18" y="94" width="200" height="8"/><circle cx="32" cy="98" r="1.7"/><path d="M29 98h6m-3 -3v6"/><circle cx="120" cy="98" r="1.7"/><path d="M117 98h6m-3 -3v6"/><circle cx="200" cy="98" r="1.7"/><path d="M197 98h6m-3 -3v6"/></g></svg>

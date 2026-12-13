@@ -1,0 +1,30 @@
+{
+  "half_moving_g": 65.57204923827005,
+  "bar_and_slides_g": 72.00655210906206,
+  "nominal": {
+    "close_N": 3.4571176371406187,
+    "push_down_N": 1.0335083694473768,
+    "peak_contact_N": 0.8946594617813305,
+    "min_lever_mm": 6.05650793650793,
+    "peak_servo_Nmm": 52.437240372579716
+  },
+  "sticky": {
+    "close_N": 5.001445940609478,
+    "push_down_N": 4.095533772451298,
+    "peak_contact_N": 1.2675275504514305,
+    "min_lever_mm": 3.3135714285714215,
+    "peak_servo_Nmm": 78.5267503000208
+  },
+  "loaded": {
+    "peak_roller_N": 0.3413641030647973,
+    "gravity_Nmm": 12.712552752368927,
+    "torque_per_leaf_Nmm": 19.64587840140568,
+    "bare_roller_drop_mm": 0.2834156286823155,
+    "braced_roller_drop_mm": 0.03437375576123089,
+    "slot_and_lock_play_mm": 0.24864436700823925,
+    "wedge_mu": 0.5312056942796796,
+    "centre_flex_mm": 0.024349086529434263
+  },
+  "high_friction_jam_detected": true,
+  "intervals": 1281
+}

@@ -1,5 +1,7 @@
 # A4 sheet transport simulation
 
+![A4 top magazine and enlarged paper path through the turn](hardware/feed.jpg)
+
 This [event-driven model](../cad/transport.py) traces a sheet from the magazine to the catch tray. Run it with the [CAD environment](../README.md). Use the [batch replay](../host/BATCH.md#replay-cad-transport-with-the-actual-drawings) to check its events against the queue and substitute virtual plotting time for each successful shuttle. This model tests whether the sheet can reach the next set of rollers in time, how far it slips, and what happens if a detector or lift fails. Nothing connects to the controller.
 
 ```sh
