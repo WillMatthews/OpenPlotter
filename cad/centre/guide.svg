@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="640" viewBox="0 0 1220 640" role="img" aria-labelledby="title">
+<title id="title">Two mirrored A4 guides fit the ends of the Rail 350 front slot. Lift each hook above the sill, push in and lower to hang.</title>
+<style>
+text{font:20px 'DejaVu Sans',sans-serif;fill:#173743}
+.label{font-size:16px;letter-spacing:2px;font-weight:bold;fill:#17675f}
+.h{font-size:27px;font-weight:bold}
+.s{font-size:17px}
+.dim{fill:#17675f;font-size:18px;font-weight:bold}
+</style>
+<defs>
+<marker id="a" orient="auto-start-reverse" markerWidth="6" markerHeight="6" refX="5" refY="3"><path d="M0 0L6 3 0 6Z" fill="#17675f"/></marker>
+<g id="guide" fill="#eba230" stroke="#a26816" stroke-width="0.5" transform="translate(350 295) scale(1.64 -1.64) translate(0 40)">
+<path d="M150.8 -40V-34.3H156V-40Z" />
+<path fill-rule="evenodd" d="M148.9 -40H186V-43L152.9 -78V-145L156.9 -163H152.9L148.9 -145Z M152.9 -43H180L152.9 -73Z"/>
+</g>
+</defs>
+<rect rx="20" width="1220" height="640" fill="#f8f7f2"/>
+<path d="M694 26V610" stroke="#cad7d8" stroke-width="2"/>
+<text class="label" x="32" y="45">RAIL 350   /   TOP VIEW</text>
+<text class="h" x="32" y="86">Slide flat between the two guides</text>
+<rect x="24" y="120" width="652" height="175" rx="9" fill="#dae6e6"/>
+<path d="M24 290H676" stroke="#214350" stroke-width="10"/>
+<path d="M106.46 172H593.54V516.4H106.46Z" fill="white" stroke="#55727d" stroke-width="1.3"/>
+<path d="M97 290H603" stroke="#55727d" stroke-width="2" stroke-dasharray="6 6"/>
+<path d="M106.46 154H593.54M106.46 146V164M593.54 146V164" stroke="#17675f" stroke-width="2"/>
+<rect x="292" y="132" width="116" height="36" fill="#dae6e6"/>
+<text x="350" y="159" text-anchor="middle" class="dim">297 mm</text>
+<use href="#guide"/><use href="#guide" transform="translate(700 0) scale(-1 1)"/>
+<path d="M80 295V467M72 295H88M72 467H88" stroke="#17675f" stroke-width="2"/>
+<text transform="translate(65 381) rotate(-90)" class="dim" text-anchor="middle">105 mm</text>
+<path d="M193 430V328M507 430V328" stroke="#17675f" stroke-width="6" marker-end="url(#a)"/>
+<text x="350" y="248" text-anchor="middle">Feed towards rear keys</text>
+<text x="350" y="370" class="h" text-anchor="middle">A4</text>
+<text x="350" y="404" text-anchor="middle" class="s">Support by hand</text>
+<path d="M595 379L649 379" fill="none" stroke="#955509" stroke-width="1.5"/>
+<text x="639" y="396" class="s" transform="rotate(90 639 396)">Right</text>
+<text x="350" y="564" text-anchor="middle" class="dim">297 stock  ·  297.8 mm working gap</text>
+<text x="350" y="600" text-anchor="middle" class="s">Use the fork for the last 28 mm. Check both rear keys.</text>
+<text class="label" x="726" y="45">SECTION   /   LOOKING FROM RIGHT</text>
+<text class="h" x="726" y="86">Hook over the lower edge</text>
+<text x="726" y="132" class="s">Outside</text>
+<text x="1175" y="132" class="s" text-anchor="end">Inside</text>
+<g transform="translate(938 312) scale(15 -15) translate(40 -52)">
+<path d="M-40 62H-36V59H-40Z M-40 52H-36V40H-40Z" fill="#244752"/>
+<path d="M-52 40V56.6H-34.3V50.4H-35.7V52H-40V40Z" fill="#eba230" stroke="#a26816" stroke-width=".08"/>
+<path d="M-40 58.5H-34.3V52.3H-35.7V53.9H-40" fill="none" stroke="#17675f" stroke-width=".17" stroke-dasharray=".34 .23"/>
+</g>
+<path d="M938 154V146M998 154V146M938 149H998" stroke="#17675f" stroke-width="2"/>
+<text x="968" y="137" text-anchor="middle" class="dim">4 mm</text>
+<path d="M743 214H892" stroke="#17675f" stroke-width="4" marker-end="url(#a)"/>
+<text x="743" y="198" class="dim">1   Insert</text>
+<path d="M1055 215V244" stroke="#17675f" stroke-width="4" marker-end="url(#a)"/>
+<text x="1078" y="217" class="dim">2   Lower</text>
+<text x="1078" y="245" class="s">1.9 mm</text>
+<path d="M1020 327L1062 358H1168" stroke="#955509" fill="none" stroke-width="1.7"/>
+<text x="1065" y="385" class="s">1.6 mm lip</text>
+<text x="841" y="452" text-anchor="middle" class="s">Front foot</text>
+<text x="729" y="535" class="s">Seat the guides at the two ends of the slot.</text>
+<text x="729" y="567" class="s">After gripping the sheet, lift and pull out.</text>
+<text x="729" y="601" class="dim">Remove both before power or motion.</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="990" height="564" viewBox="0 0 990 564" role="img" aria-label="Rail cutting blanks and area prices in millimetres">
+<style>text{font-family:DejaVu Sans,sans-serif;font-size:15px;fill:#163c48}.big{font-size:24px;font-weight:bold}.piece{fill:white;text-anchor:middle;font-size:16px}.top{font-size:17px;font-weight:bold}</style>
+<rect width="990" height="564" rx="18" fill="#f8f6ee"/>
+<text class="big" x="27" y="41">Rail 350   /   One set from three blanks</text>
+<text x="964" y="41" text-anchor="end">Finished bounds in mm  •  no shared cuts</text>
+<g transform="translate(28 103)"><text class="top" y="-13">4 mm clear   •   430 × 325</text><rect width="430" height="325" fill="#e5decc" stroke="#9d947a"/>
+<rect x="7" y="7" width="408.0" height="94.0" fill="#174459"/>
+<text class="piece" x="211.0" y="59.0">Front   408 × 94</text>
+<rect x="7" y="105.0" width="408.0" height="108.0" fill="#427582"/>
+<text class="piece" x="211.0" y="164.0">Back   408 × 108</text>
+<rect x="7" y="217.0" width="408.0" height="95.4" fill="#357774"/>
+<text class="piece" x="211.0" y="269.7">Roof   408 × 95.4</text>
+</g>
+<g transform="translate(515 103)"><text class="top" y="-13">5 mm smoke   •   270 × 270</text><rect width="270" height="270" fill="#e5decc" stroke="#9d947a"/>
+<rect x="7" y="7" width="124.0" height="250.0" fill="#425363"/>
+<text class="piece" x="69.0" y="127.0">Left</text>
+<text class="piece" x="69.0" y="150.0">   124 × 250</text>
+<rect x="135.0" y="7" width="124.0" height="250.0" fill="#425363"/>
+<text class="piece" x="197.0" y="127.0">Right</text>
+<text class="piece" x="197.0" y="150.0">   124 × 250</text>
+</g>
+<g transform="translate(515 421)"><text class="top" y="-13">5 mm smoke   •   420 × 100</text><rect width="420" height="100" fill="#e5decc" stroke="#9d947a"/>
+<rect x="7" y="7" width="400.0" height="60.0" fill="#425363"/>
+<text class="piece" x="207.0" y="42.0">Visor   400 × 60</text>
+</g>
+<text class="top" x="807" y="131">Trial spacing</text>
+<path d="M811 155h50v61h-50zm82 0h50v61h-50z" fill="#425363"/><path d="M861 155h2v61h-2zm30 0h2v61h-2z" fill="#de7339"/>
+<text x="808" y="244">4 mm gap</text><text x="808" y="268">2 × 0.25 kerf</text><text x="808" y="292">3.50 web left</text>
+<text class="top" x="28" y="465">7 mm minimum edge reserve</text>
+<text x="28" y="491">Exact holes and notches come from the DXFs.</text>
+<text x="28" y="516">Replace the left side only for lever loading.</text>
+<text x="28" y="548">Stock planning only   •   Confirm tool and clamp space before ordering. The rear window is separate.</text></svg>

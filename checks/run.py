@@ -14,6 +14,7 @@ DISCOVER = (
     "host/tests",
     "host/ink",
     "host/commission",
+    "host/registration",
     "docs/lean",
     "docs/paper-encoder",
     "docs/paper-climate",
@@ -38,6 +39,7 @@ SOURCES = (
     "cad/hand_lever",
     "cad/panels",
     "cad/fitted",
+    "cad/centre",
     "sim",
 )
 

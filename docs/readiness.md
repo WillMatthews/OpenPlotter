@@ -22,6 +22,8 @@
 
 ## Where the simulation disagrees with the target
 
+[Print the two-edge target and analyse a scan or phone photo](../host/registration/) to check the first reversal before the endurance trial. The [complete hand prototype](../cad/fitted/) has a contact switch. Use its [specific home checks](../cad/hand_home/) with the bought controller.
+
 [How commercial grit drives worked](registration-physics.md) · [What builders tried](registration-practice.md) · [Paper tracking with a camera](witness.md) · [Optical registration](edge-light.md) · [Sampling stress test](registration-trials.md)
 
 ![Common shaft, paired rollers and idler](hardware/grit.jpg)

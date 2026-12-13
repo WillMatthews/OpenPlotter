@@ -17,6 +17,8 @@ Both estimates include the [Rail basket](../../docs/hand-order/), sample deliver
 
 ## Bench sequence
 
+Optional [clip-on side guides](../centre/) help centre the sheet during insertion. Remove **five** tools when using them, including both guides, both keys and the pusher. See [panel and visor costs](../../docs/panel-cost/) before buying sheet stock.
+
 1. Begin with the [grip trial](../../docs/grit-sourcing/). Budget for matched rollers, test the film seam, then check both edges over [200 returns](../../docs/measurements.md) before making the enclosure.
 2. Read H09 alongside H03. Fit the common rod before closing the sides. The two printed journals and six steel nuts let a single lever lift the pressure wheels together. Check both wheels stay open without assistance. The lever lacks a positive interlock.
 3. Follow the [power and service procedure](../hand/) and [switch checks](../hand_home/). Load a flat sheet against both rear keys with the [pusher](../hand_lever/). Check for curl and snagging. Remove both keys and the tool before motion. Verify the [screen](../visor/) stays captured after warm operation.
