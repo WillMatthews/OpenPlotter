@@ -1,0 +1,157 @@
+{
+  "thin": {
+    "EI_Nmm2": 32.476949999999995,
+    "approach": {
+      "hold_mm": 0.7021539835390944,
+      "attack_deg": 16.99080168997201
+    },
+    "downcurl_approach": {
+      "hold_mm": 0.750495294179842,
+      "attack_deg": 26.036952617579487
+    },
+    "kink_approach": {
+      "hold_mm": -0.9025961328021144,
+      "attack_deg": null
+    },
+    "peak_reverse_mN": 50.14987641201121,
+    "peak_forward_mN": 1.3564836319912275,
+    "peak_braking_mN": 9.89300297727386,
+    "peak_deck_mN": 4.931377476983974,
+    "high_curl": {
+      "captured": true,
+      "insertion_mm": 33.22978548030798,
+      "clearance_mm": 56.454692705600294
+    },
+    "full_stroke": {
+      "pen_down_mm": 0.05514990542710718,
+      "hold_mN": 80.53540846829972,
+      "normal_mN": 201.28436717368675,
+      "deck_mN": 0.0,
+      "projection_mm": 53.427206226181724,
+      "drop_mm": 128.8000618426987,
+      "angle_deg": 12.163349474153705
+    },
+    "max_abs_pen_mm": 0.05514990542710718,
+    "no_hold_pen_down_mm": -0.4544099411078997,
+    "gravity_pull_mN": 28.704778481082,
+    "gravity_min_margin_mN": {
+      "0.02": 25.3575242374856,
+      "0.1": 11.954384476390217,
+      "0.2": -11.457290953719252
+    },
+    "nominal": {
+      "captured": true,
+      "insertion_mm": 36.692550029883336,
+      "clearance_mm": 46.424132900784016
+    },
+    "capture_cases_of_nine": 9,
+    "worst_insertion_mm": 34.31865726742794,
+    "worst_wall_clearance_mm": 37.35098119297773
+  },
+  "long_grain": {
+    "EI_Nmm2": 48.68098784999999,
+    "approach": {
+      "hold_mm": 0.7014370048511658,
+      "attack_deg": 15.781456498695626
+    },
+    "downcurl_approach": {
+      "hold_mm": 0.7498105991894339,
+      "attack_deg": 25.282593614431608
+    },
+    "kink_approach": {
+      "hold_mm": -0.9037488485299996,
+      "attack_deg": null
+    },
+    "peak_reverse_mN": 51.563971344775936,
+    "peak_forward_mN": 2.4414267084853236,
+    "peak_braking_mN": 4.986659228749591,
+    "peak_deck_mN": 3.4737175013749995,
+    "high_curl": {
+      "captured": true,
+      "insertion_mm": 26.715937405380743,
+      "clearance_mm": 51.269163826802
+    },
+    "full_stroke": {
+      "pen_down_mm": 0.024326020610154986,
+      "hold_mN": 96.03946557118464,
+      "normal_mN": 232.88656058013174,
+      "deck_mN": 0.0,
+      "projection_mm": 69.88577012494628,
+      "drop_mm": 121.30871785628442,
+      "angle_deg": 10.276975412172396
+    },
+    "max_abs_pen_mm": 0.04719961008155377,
+    "no_hold_pen_down_mm": -0.3931619522537513,
+    "gravity_pull_mN": 26.70921390417937,
+    "gravity_min_margin_mN": {
+      "0.02": 22.702914026856877,
+      "0.1": 6.636867609854963,
+      "0.2": -21.61744856041785
+    },
+    "nominal": {
+      "captured": true,
+      "insertion_mm": 32.331067571936984,
+      "clearance_mm": 59.509999877052465
+    },
+    "capture_cases_of_nine": 9,
+    "worst_insertion_mm": 28.773620493068307,
+    "worst_wall_clearance_mm": 47.64848430331464
+  },
+  "short_grain": {
+    "EI_Nmm2": 124.40696894999996,
+    "approach": {
+      "hold_mm": 0.7005623062461079,
+      "attack_deg": 14.090761092603016
+    },
+    "downcurl_approach": {
+      "hold_mm": 0.7489752860230217,
+      "attack_deg": 24.337107372010085
+    },
+    "kink_approach": {
+      "hold_mm": -0.905159066826837,
+      "attack_deg": null
+    },
+    "peak_reverse_mN": 49.3265715943179,
+    "peak_forward_mN": 7.956880640550835,
+    "peak_braking_mN": 0,
+    "peak_deck_mN": 0.0,
+    "high_curl": {
+      "captured": false,
+      "insertion_mm": -8.11386168724681,
+      "clearance_mm": null
+    },
+    "full_stroke": {
+      "pen_down_mm": -0.02520756549070091,
+      "hold_mN": 119.35885766174701,
+      "normal_mN": 285.27274184188207,
+      "deck_mN": 0.0,
+      "projection_mm": 111.79082981266112,
+      "drop_mm": 89.23458767993257,
+      "angle_deg": 6.686162348489028
+    },
+    "max_abs_pen_mm": 0.053447418779517475,
+    "no_hold_pen_down_mm": -0.24209663336301201,
+    "gravity_pull_mN": 18.54310263725151,
+    "gravity_min_margin_mN": {
+      "0.02": 13.109133665626077,
+      "0.1": -10.001647903450005,
+      "0.2": -52.79592613939582
+    },
+    "nominal": {
+      "captured": true,
+      "insertion_mm": 13.080093682211157,
+      "clearance_mm": 30.10003079733638
+    },
+    "capture_cases_of_nine": 9,
+    "worst_insertion_mm": 1.3156924949718416,
+    "worst_wall_clearance_mm": 14.114549094916544
+  },
+  "bounds": {
+    "active_to_stack_mm": 76.35,
+    "active_to_hem_mm": 2.3499999999999943,
+    "release_to_stack_mm": 12.349999999999994,
+    "hung_80_active_to_stack_mm": -3.6500000000000057,
+    "raised_pivot_gap_mm": 4.984491172407284,
+    "early_pivot_gap_mm": -1.399985875487528
+  }
+}

@@ -38,6 +38,7 @@ def verify():
         "feeder/feeder": 33,
         "jig/jig": 55,
         "tray/catcher": 15,
+        "basket/basket": 16,
     }
     # Detect missing exports as well as broken geometry.
     for name, count in assemblies.items():
@@ -51,10 +52,12 @@ def verify():
         "": 6,
         "jig": 13,
         "motion": 9,
+        "pens": 8,
         "case": 21,
         "covers": 4,
         "feeder": 10,
         "tray": 6,
+        "basket": 6,
     }.items():
         files = list((OUT / folder).glob("*.stl"))
         if len(files) != count:

@@ -15,14 +15,14 @@ A shelf-mounted A4 pen plotter. Two grit wheels on one shaft move the sheet whil
 | 1 | [Economy](cad/out/economy.step) or [3:1 drive](cad/out/rig.step) | Return error and skew over 200 shuttles |
 | 2 | [Carriage and pen lift](docs/motion.md) | [Scale](docs/calibration.md), squareness, pen contact and repeatability |
 | 3 | [Original enclosure](docs/enclosure.md) | Print fit, access and shelf clearance |
-| 4 | [Catch tray](docs/tray.md) and [top feeder](docs/feeder.md) | Single-sheet pickup, release and stacking by hand |
+| 4 | [Catch tray](docs/tray.md) or [hanging pocket](docs/basket.md) and [top feeder](docs/feeder.md) | Single-sheet pickup, release and stacking by hand |
 | 5 | [Batch sequence](host/BATCH.md) | Qualify sensors, drives and jam recovery before automation |
 
 The current print area is **260 × 195 mm** on 297 × 210 mm A4. This keeps the pen clear of the pinch wheels. The original 280 mm width remains a stretch goal. Start with 80 gsm stock and a slim 10 mm pen. The plotted artwork is simulated.
 
-See the [plotter community research](docs/community.md), [pen trial](docs/pen-trial.md), [paper sag study](docs/sag.md), [moving clearances](docs/sweep.md) and [virtual plotter](docs/virtual.md) before choosing stock and pens.
+See the [plotter community research](docs/community.md), [pen selection and fit](docs/pens.md), [pen trial](docs/pen-trial.md), [paper sag study](docs/sag.md), [moving clearances](docs/sweep.md) and [virtual plotter](docs/virtual.md) before choosing stock and pens.
 
-[Tracking and tolerances](docs/mechanics.md) · [Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
+[Motor and roller selection](docs/drivetrain.md) · [Tracking and tolerances](docs/mechanics.md) · [Paper transport](docs/transport.md) · [Feeder physics](docs/feed-physics.md) · [Motor and enclosure temperatures](docs/thermal.md) · [Offline path optimisation](docs/optimise.md)
 
 The 418 mm cabinet needs 250 mm of clear shelf depth manually. For the batch version allow **320 mm clear depth and 450 mm clear height**, plus left cable access and **247 mm of supported projection in front** for the detachable tray. Check a cardboard mock-up before installing the shelf.
 
@@ -57,11 +57,13 @@ python3.12 -m venv .cad-env
 .cad-env/bin/python cad/plate.py
 .cad-env/bin/python cad/case.py
 .cad-env/bin/python cad/motion.py
+.cad-env/bin/python cad/pens.py
 .cad-env/bin/python cad/sweep.py
 .cad-env/bin/python cad/feeder.py
 .cad-env/bin/python cad/tray.py
 .cad-env/bin/python cad/drop_sweep.py
 .cad-env/bin/python cad/batch.py
+.cad-env/bin/python cad/basket.py
 .cad-env/bin/python cad/verify.py
 ```
 
