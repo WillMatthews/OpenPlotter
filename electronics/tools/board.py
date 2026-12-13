@@ -123,7 +123,9 @@ class Board:
         if ref in self.parts:
             raise ValueError("duplicate " + ref)
         lib, key = part.footprint.split(":")
-        fp = pcb.FootprintLoad(str(FP_ROOT / (lib + ".pretty")), key)
+        local_lib = self.path.parent / (lib + ".pretty")
+        directory = local_lib if local_lib.is_dir() else FP_ROOT / (lib + ".pretty")
+        fp = pcb.FootprintLoad(str(directory), key)
         if not fp:
             raise ValueError(part.footprint)
         fp.SetFPIDAsString(part.footprint)
@@ -258,8 +260,13 @@ class Board:
         self.path.with_suffix(".kicad_pro").write_text(json.dumps(pro, indent=2) + "\n")
         libs = sorted({p.footprint.split(":")[0] for p in self.parts.values()})
         tables = [
-            f'(lib (name "{k}")(type "KiCad")(uri "${{KICAD9_FOOTPRINT_DIR}}/{k}.pretty")(options "")(descr ""))'
+            f'(lib (name "{k}")(type "KiCad")(uri "{root}/{k}.pretty")(options "")(descr ""))'
             for k in libs
+            for root in [
+                "${KIPRJMOD}"
+                if (self.path.parent / (k + ".pretty")).is_dir()
+                else "${KICAD9_FOOTPRINT_DIR}"
+            ]
         ]
         (self.path.parent / "fp-lib-table").write_text(
             "(fp_lib_table (version 7)\n  " + "\n  ".join(tables) + ")\n"

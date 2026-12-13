@@ -4,7 +4,7 @@
 
 ![Transport controller seen from the component side, with Pico WH fitted](preview.png)
 
-**Unbuilt engineering prototype.** This board handles the feeder, exit drive and receiver. The main motion controller still owns the grit shaft, carriage and pen. The [transport software](../../docs/transport-control.md) runs offline. No hardware firmware, mounting validation, electrical load test or manufacturing review has been completed. Keep the drives disconnected during inspection.
+**Unbuilt engineering prototype.** This board handles the feeder, exit drive and receiver. The main motion controller still owns the grit shaft, carriage and pen. The [transport software](../../docs/transport-control.md) runs offline. The [mounting trial](fit.md) checks geometry only. Hardware firmware, physical fit, electrical load tests and manufacturing review remain outstanding. Keep the drives disconnected during inspection.
 
 ## Mechanical fit and assembly
 

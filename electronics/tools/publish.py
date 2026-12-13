@@ -21,6 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 # catalogue land pattern. Confirm every pin-one in the assembler's preview.
 ROTATE = {
     "C499458": -90,
+    "C2150710": -90,
+    "C701341": -90,
+    "C500795": 180,
+    "C7484": 180,
     "C130026": -90,
     "C3151600": 180,
     "C144928": 180,
@@ -156,7 +160,7 @@ class Design:
                     for p in fp.Pads()
                     if p.GetNumber().isdigit() and p.GetDrillSize().x
                 ]
-                if len(pads) > 1:
+                if ref.startswith("J") and len(pads) > 1:
                     x, y = [(min(v) + max(v)) / 2 for v in zip(*pads)]
                 if not (0 < x < self.width and 0 < y < self.height):
                     raise ValueError(f"{ref} off board")

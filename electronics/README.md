@@ -2,7 +2,9 @@
 
 [![Encoder board and connector](angle/preview.png)](angle/)
 
-The A1 boards are engineering prototypes. See the [front controls](panel/), [roller encoder](angle/), [four-channel switch](mux/), [paper optics](paper/) and [transport controller](transport/). Each page includes component and solder sides, a mounting drawing, schematic and individual copper plots. Use [the build status](../docs/readiness.md) alongside these drawings. CAD clearance and KiCad checks cannot demonstrate sensor performance, power integrity, thermal margins or paper registration.
+The A1 boards are engineering prototypes. See the [motion controller](motion/), [front controls](panel/), [roller encoder](angle/), [four-channel switch](mux/), [paper optics](paper/) and [transport controller](transport/). Each page includes component and solder sides, a mounting drawing, schematic and individual copper plots. Use [the build status](../docs/readiness.md) alongside these drawings. CAD clearance and KiCad checks cannot demonstrate sensor performance, power integrity, thermal margins or paper registration.
+
+[Board mounting plan](transport/fit.md) · [Motion firmware](../firmware/motion.md) · [Electrical tests](tools/test_assembly.py)
 
 ## Before a quote
 
