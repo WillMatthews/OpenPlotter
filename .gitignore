@@ -7,3 +7,8 @@ plots/
 .cad-env/
 
 .sim-env/
+
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
