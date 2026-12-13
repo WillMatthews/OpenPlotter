@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 764" width="1260" height="764" role="img">
+<title>OpenPlotter A1 paper sensors, shelf layout</title>
+<desc>Plan and side views keyed to eight sensors. The edge pair is 240 mm apart. Drop optics face each other from inside the lining at Z minus 166.</desc>
+<defs>
+  <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse" x="0" y="15"><path d="M34 0H0V34" fill="none" stroke="#d9e0df" stroke-width="1"/></pattern>
+  <style>
+  text{font:17px sans-serif;fill:#183548} .head{font:bold 21px sans-serif;letter-spacing:1.5px}.code{font:bold 16px monospace;fill:#9a4029}
+  .note{font:15px sans-serif;fill:#405662} .axis{stroke:#486574;stroke-width:1.3;fill:none}
+  .board{stroke:#0e655b;stroke-width:2;fill:#4cad9a}.beam{stroke:#d45431;stroke-width:3;stroke-dasharray:6 4;fill:none}
+  .spot{fill:#d45431;stroke:white;stroke-width:1.5}.shaft{stroke:#98a9ad;stroke-width:9;stroke-linecap:round;fill:none}
+  </style>
+</defs>
+<rect width="1260" height="764" fill="#fbfaf6"/>
+<path d="M668 28V728" stroke="#c6d2d3"/>
+<text class="head" x="42" y="45">01   /   PLAN</text><text class="note" x="228" y="45">Looking down   ·   X across, +Y towards wall</text>
+<text class="head" x="705" y="45">02   /   SIDE</text><text class="note" x="890" y="45">Looking from the right end</text>
+<rect x="85" y="176.5" width="510" height="440.3" fill="#edf1ed" stroke="#7f9199" stroke-width="2"/>
+<rect x="85" y="176.5" width="510" height="440.3" fill="url(#grid)"/>
+<rect x="84" y="94" width="512" height="55" rx="4" fill="#e5e7e3" stroke="#96a8ac"/>
+<path d="M84 117H596M60 278.5H620M55 525H625M45 629H635" class="shaft"/>
+<g fill="#405768">
+  <path d="M187 99h34v36h-34zm272 0h34v36h-34zM187 260h34v37h-34zm272 0h34v37h-34z"/>
+  <path d="M84 511h26v28H84zm486 0h26v28h-26zM92 615h20v28H92zm476 0h20v28h-20z"/>
+</g>
+<path class="axis" d="M340 150V648" stroke-dasharray="8 5"/>
+<g class="board">
+  <rect x="102" y="90" width="46" height="5"/><rect x="102" y="130" width="34" height="5"/>
+  <rect x="386" y="120" width="46" height="5"/>
+  <rect x="401.2" y="205.4" width="45.9" height="23.8"/>
+  <rect x="328.1" y="210.5" width="23.8" height="45.9"/>
+  <rect x="124.1" y="468.9" width="23.8" height="45.9"/><rect x="532.1" y="468.9" width="23.8" height="45.9"/>
+  <rect x="387.6" y="611.7" width="23.8" height="45.9"/>
+</g>
+<path class="beam" d="M109 94V131"/>
+<g class="spot">
+  <circle cx="109" cy="117" r="5"/><circle cx="392.7" cy="117" r="5"/><circle cx="408" cy="217.3" r="5"/>
+  <circle cx="340" cy="249.6" r="5"/><circle cx="136" cy="508" r="5"/><circle cx="544" cy="508" r="5"/><circle cx="399.5" cy="618.5" r="5"/>
+</g>
+<g class="axis"><path d="M136 458V421m408 37v-37M136 433H544M143 427l-7 6 7 6m394-12 7 6-7 6"/><path d="M279 317v59m-8-11 8 11 8-11"/></g>
+<text class="code" x="92" y="80">J16   Stock</text><text class="code" x="353" y="80">J21   Pad</text>
+<text class="code" x="233" y="236">J22 Relay</text><text class="code" x="454" y="222">J6 Density</text>
+<text x="175" y="341">Feed</text><text class="note" x="413" y="345">Deck surface</text>
+<text x="340" y="419" text-anchor="middle">240 mm</text>
+<text class="code" x="159" y="488">J17   Left</text><text class="code" x="520" y="488" text-anchor="end">J18   Right</text>
+<text class="note" x="153" y="551">Grit shaft   ·   Y 0</text><text class="code" x="423" y="594">J19   Exit</text>
+<text class="note" x="81" y="674">Front   ·   operator</text><text class="note" x="374" y="674">Exit roller   ·   Y −61</text>
+<path d="M781 302H1092Q1132 302 1132 260V95" stroke="#bac8c8" stroke-width="9" fill="none"/>
+<path d="M1123 59V273Q1123 299 1097 299H861" stroke="#274c61" stroke-width="2.2" fill="none"/>
+<g fill="#425e70"><circle cx="861" cy="292" r="7"/><circle cx="914" cy="306" r="7"/><circle cx="1040" cy="290" r="8"/><circle cx="1114" cy="254" r="8"/><circle cx="1114" cy="227" r="8"/></g>
+<path d="M870 435L852 685H827L738 435" fill="#d4e6e4" stroke="#405e6e" stroke-width="3"/>
+<path d="M848 681L817 508" class="axis"/>
+<path class="board" d="M1112 73h5v14h-5zM1134 73h5v14h-5zM1058 280h16v4h-16zM1058 306h16v4h-16zM754 484l4-1 5 14-4 1zM863 484h4l-1 14h-4z"/>
+<path class="beam" d="M1117 80H1134M1071 284V306M762 490H862"/>
+<g class="spot"><circle cx="1123" cy="80" r="4"/><circle cx="1123" cy="254" r="4"/><circle cx="1055" cy="299" r="4"/><circle cx="923" cy="299" r="4"/><circle cx="866" cy="299" r="4"/></g>
+<path class="axis" d="M1099 80H1035M1065 275L1017 204H955M1100 254L1044 150H973M921 288L878 237H746M856 300L786 354H722M877 490H929M865 685H957"/>
+<text x="1022" y="86" text-anchor="end">Stock   ·   Z 306</text>
+<text x="965" y="156" text-anchor="end">Separator   ·   Z 106</text>
+<text x="947" y="210" text-anchor="end">Transmission</text>
+<text x="746" y="232">Edge pair</text><text x="722" y="349">Exit</text>
+<text x="945" y="369">Paper   ·   Z 54.3</text><text x="945" y="437">Pocket rim</text>
+<text class="code" x="945" y="494">J20   Drop   ·   Z −166</text>
+<text class="note" x="945" y="519">Both boards inside lining</text>
+<text class="note" x="945" y="542">Check clear, blocked and clear</text>
+<text class="note" x="945" y="565">with the actual paper and film.</text>
+<text x="969" y="691">Floor   ·   Z −390</text>
+<rect class="board" x="42" y="712" width="23" height="12"/><text class="note" x="78" y="724">PCB</text>
+<circle class="spot" cx="150" cy="718" r="5"/><text class="note" x="163" y="724">Optical centre</text>
+<text class="note" x="309" y="724">Diagram only   ·   use STEP to locate carriers</text>
+</svg>
