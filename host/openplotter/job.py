@@ -23,29 +23,35 @@ class Layer:
 
 
 def prepare(path: Path, layer="all", fit=True) -> list[Layer]:
-    doc = vp.read_svg_by_attributes(
-        str(path), ["stroke"], quantization=0.2 * MM, crop=False
-    )
-    if not doc.layers:
-        raise ValueError("no vector paths in SVG")
-    # Scale before merging so the merge tolerance is in physical units.
-    x, y, right, bottom = doc.bounds()
-    w, h = right - x, bottom - y
-    if max(w, h) <= 0:
-        raise ValueError("empty drawing")
-    scale = (
-        min(
+    # vpype flattens curves in source units. Re-read small drawings at the
+    # intended plot resolution before fitting to avoid magnifying coarse chords.
+    scale = 1.0
+    for _ in range(2):
+        sampled_at = scale
+        doc = vp.read_svg_by_attributes(
+            str(path), ["stroke"], quantization=0.2 * MM / sampled_at, crop=False
+        )
+        if not doc.layers:
+            raise ValueError("no vector paths in SVG")
+        x, y, right, bottom = doc.bounds()
+        w, h = right - x, bottom - y
+        if not all(isfinite(v) for v in (x, y, w, h)) or max(w, h) <= 0:
+            raise ValueError("empty or non-finite drawing")
+        if not fit:
+            break
+        scale = min(
             WIDTH * MM / w if w else float("inf"),
             HEIGHT * MM / h if h else float("inf"),
         )
-        if fit
-        else 1
-    )
+        if scale <= sampled_at:
+            break
     if not fit and (w > WIDTH * MM + 1e-7 or h > HEIGHT * MM + 1e-7):
         raise ValueError("drawing exceeds 260 by 195 mm at original size")
     doc.translate(-(x + w / 2), -(y + h / 2))
     doc.scale(scale)
-    doc = execute("linemerge --tolerance 0.02mm linesort", doc)
+    doc = execute(
+        "linemerge --tolerance 0.02mm linesimplify --tolerance 0.005mm linesort", doc
+    )
     layers = []
     for i, lines in doc.layers.items():
         if layer != "all" and str(i) != str(layer):

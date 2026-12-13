@@ -1,6 +1,9 @@
 import io
+import itertools
 import unittest
+from math import hypot
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from openplotter.job import Layer, prepare, program
 from openplotter.stream import Controller
@@ -30,6 +33,18 @@ class Plot(unittest.TestCase):
         self.assertEqual(first.color, "#146886")
         self.assertEqual(second.color, "#f56223")
         self.assertEqual(max(x for x, y in first.paths[0]), 260)
+
+    def test_small_circle_is_resampled_after_enlargement(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "small.svg"
+            path.write_text(
+                '<svg width="1mm" height="1mm" viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg"><circle cx=".5" cy=".5" r=".4" stroke="red" fill="none"/></svg>'
+            )
+            line = prepare(path)[0].paths[0]
+            self.assertGreater(len(line), 250)
+            for a, b in itertools.pairwise(line):
+                radius = hypot((a[0] + b[0]) / 2 - 130, (a[1] + b[1]) / 2 - 97.5)
+                self.assertAlmostEqual(radius, 97.5, delta=0.012)
 
     def test_actual(self):
         points = prepare(EXAMPLE, fit=False)[0].paths[0]
