@@ -1,8 +1,17 @@
 # OpenPlotter electronics
 
-[![Encoder board and connector](angle/preview.png)](angle/)
+Select a board to inspect its populated 3D model, front and back, copper layers, mounting dimensions, schematic and factory files. Each image is a separate view with its own scale.
 
-The A1 boards are engineering prototypes. See the [motion controller](motion/), [front controls](panel/), [roller encoder](angle/), [four-channel switch](mux/), [paper optics](paper/) and [transport controller](transport/). Each page includes component and solder sides, a mounting drawing, schematic and individual copper plots. Use [the build status](../docs/readiness.md) alongside these drawings. CAD clearance and KiCad checks cannot demonstrate sensor performance, power integrity, thermal margins or paper registration.
+| Motion | Controls | Transport |
+|---|---|---|
+| [![Motion board](motion/preview.png)](motion/) | [![Panel](panel/preview.png)](panel/) | [![Transport](transport/preview.png)](transport/) |
+| [Main controller](motion/) · 1 | [Keys and indicator](panel/) · 1 | [Feeder controller](transport/) · 1 |
+| [![Encoder switch](mux/preview.png)](mux/) | [![Roller pickup](angle/preview.png)](angle/) | [![Reflective paper detector](paper/paper-reflect/preview.png)](paper/paper-reflect/) |
+| [Encoder switch](mux/) · 1 | [Shaft sensor](angle/) · 4 | [Reflective sensor](paper/paper-reflect/) · 5 |
+| [![Emitter](paper/paper-tx/preview.png)](paper/paper-tx/) | [![Receiver](paper/paper-rx/preview.png)](paper/paper-rx/) | [![Transmission detector](paper/paper-analog/preview.png)](paper/paper-analog/) |
+| [Infrared emitter](paper/paper-tx/) · 3 | [Beam receiver](paper/paper-rx/) · 2 | [Transmission detector](paper/paper-analog/) · 1 |
+
+**Quantities are for one hanging machine.** The hand-fed build can start with just motion and the front controls. The full prototype has 19 boards across nine designs. The transport render includes the separately fitted Pico WH. Cable leads, power controls, end switches, the independent seating sensor and external supplies need their own hardware. See [build status](../docs/readiness.md) and [optics locations](paper/).
 
 [Board mounting plan](transport/fit.md) · [Motion firmware](../firmware/motion.md) · [Electrical tests](tools/test_assembly.py)
 
@@ -17,7 +26,7 @@ No board has been uploaded, ordered, electrically commissioned or physically tes
 
 ## Regenerate
 
-Open the native projects for ordinary edits. The design scripts regenerate the sources and overwrite manual PCB edits. Store any change you want to regenerate in the appropriate generator first. The publisher only reads native KiCad files. Use KiCad 9.0.8 with its Python bindings, matching libraries including 3D models, Inkscape, DejaVu Sans, Pillow and ReportLab 5.1.3 available to the same interpreter. Set KiCad's library path variables if installed outside the default locations.
+Open the native projects for ordinary edits. The design scripts regenerate the sources and overwrite manual PCB edits. Store any change you want to regenerate in the appropriate generator first. The publisher reads the native KiCad files and writes the drawing and fabrication packages. The 3D STEP is generated separately. Use KiCad 9.0.8 with its Python bindings, matching libraries including 3D models, Inkscape, DejaVu Sans, Pillow and ReportLab 5.1.3 available to the same interpreter. Set KiCad's library path variables if installed outside the default locations.
 
 ```sh
 export PYTHONPATH=electronics/tools
@@ -30,3 +39,9 @@ PYTHONPATH=cad .cad-env/bin/python electronics/angle/fit.py electronics/angle/an
 Omit the project name to process all boards. Publishing requires zero reported ERC and DRC violations including schematic parity and compares fitted references to the exported BOM. It does not validate numeric pin assignments against datasheets or the supplier's placement database. The STEP fit check uses the [mechanical environment](../cad/).
 
 KiCad library footprints and associated 3D models are used in the designs under the [KiCad library licence and design exception](https://www.kicad.org/libraries/license/).
+
+## Fabrication readback
+
+Run `/usr/bin/python3 electronics/tools/check_fab.py` with KiCad 9 bindings and `python3 electronics/tools/test_assembly.py` to verify the committed packages. The first reads the native pad positions and drill classes, then parses each archived X2 top copper and Excellon file independently. It also compares the profile bounds, BOM and placement rows. The second checks archive members and selected component centres and rotations.
+
+Across one of each A1 board design, **782 numbered copper pad positions, 473 plated holes and 32 non-plated holes** matched the native projects. Counts include thermal pads and vias. The checks do not reconstruct etched connectivity, aperture shapes or the assembler's feeder orientation. Review the fabrication viewer before ordering.

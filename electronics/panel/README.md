@@ -2,7 +2,7 @@
 
 ![3D view of the key panel](preview.png)
 
-[KiCad project](panel.kicad_pro) · [Schematic](schematic.pdf) · [Layers](layers.png) · [Assembly drawing](drawing.pdf) · [Fabrication files](fab/) · [Installed CAD](mount/mount.step) · [Replacement prints](mount/)
+[3D STEP](panel.step) · [KiCad project](panel.kicad_pro) · [Schematic](schematic.pdf) · [Layers](layers.png) · [Assembly drawing](drawing.pdf) · [Fabrication files](fab/) · [Installed CAD](mount/mount.step) · [Replacement prints](mount/)
 
 A single 116 × 20 × 1.6 mm two-layer board sits behind the [hanging machine](../../docs/pocket-lift.md) fascia. All nine fitted components face the operator. The switch axes remain at X 112, 141 and 170 mm. The green indicator is at X 88. All four centres are at Z 79. The original key legends and panel face positions are unchanged.
 

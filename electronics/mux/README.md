@@ -2,7 +2,7 @@
 
 [![Four branch sockets on the left, upstream input on the right](preview.png)](drawing.pdf)
 
-[KiCad project](mux.kicad_pro) · [Assembly and mounting drawing](drawing.pdf) · [Schematic](schematic.pdf) · [Vector layers](layers/) · [Gerber and drills](fab/gerbers.zip) · [Parts](fab/bom.csv) · [Placements](fab/placements.csv)
+[3D STEP](mux.step) · [KiCad project](mux.kicad_pro) · [Assembly and mounting drawing](drawing.pdf) · [Schematic](schematic.pdf) · [Vector layers](layers/) · [Gerber and drills](fab/gerbers.zip) · [Parts](fab/bom.csv) · [Placements](fab/placements.csv)
 
 The [TI TCA9548APWR](https://jlcpcb.com/partdetail/TCA9548APWR/C130026) lets four identical [AS5600 heads](../angle/) share one address. Only channels 0–3 have sockets. This preserves the low four bits of the [bought four-way switch](../../docs/feedback.md). Leave bits 4–7 clear. The switch powers up disconnected.
 

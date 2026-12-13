@@ -1,6 +1,6 @@
 # OpenPlotter auxiliary transport board · Rev A
 
-[KiCad project](transport.kicad_pro) · [Schematic](schematic.pdf) · [Assembly drawing](drawing.pdf) · [Copper layers](layers.png) · [Gerbers and drills](fab/gerbers.zip) · [Assembly BOM](fab/bom.csv) · [Placements](fab/placements.csv)
+[3D STEP](transport.step) · [KiCad project](transport.kicad_pro) · [Schematic](schematic.pdf) · [Assembly drawing](drawing.pdf) · [Copper layers](layers.png) · [Gerbers and drills](fab/gerbers.zip) · [Assembly BOM](fab/bom.csv) · [Placements](fab/placements.csv)
 
 ![Transport controller seen from the component side, with Pico WH fitted](preview.png)
 
