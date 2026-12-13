@@ -86,9 +86,16 @@ def run(pose, export=False):
         for k, v in mech.items()
         if not k.startswith(("tie_saddle_", "saddle_screw_"))
     }
-    obstacles.update({k: p.val() for k, p in model.flat(boards).items()})
-    obstacles.update({k: p.val() for k, p in reserved.items()})
-    obstacles.update({k: p.val() for k, p in proposed().items()})
+    for prefix, group in (
+        ("component_", model.flat(boards)),
+        ("", reserved),
+        ("service_", proposed()),
+    ):
+        for key, part in group.items():
+            if prefix + key in obstacles:
+                raise ValueError(f"duplicate obstacle {prefix}{key}")
+            obstacles[prefix + key] = part.val()
+    print(len(obstacles), "obstacles before cable insertion", flush=True)
     for x, z in [(-190, 45), (-179, 39)]:
         obstacles["backL"] = obstacles["backL"].cut(
             cq.Workplane("XZ", origin=(x, 212, z)).circle(5).extrude(8).val()
@@ -113,6 +120,8 @@ def run(pose, export=False):
                 if gap < 1e-5:
                     errors.append((name, k, round(gap, 4)))
         print("minimum gap", tight, flush=True)
+        if name in obstacles:
+            raise ValueError(f"cable shadows {name}")
         obstacles[name] = path
         boxes[name] = path.BoundingBox()
         cables[name] = (points, path)
