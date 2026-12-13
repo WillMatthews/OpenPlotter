@@ -20,6 +20,8 @@
 
 ## Where the simulation disagrees with the target
 
+[How commercial grit drives worked](registration-physics.md) · [What builders tried](registration-practice.md)
+
 ![Common shaft, paired rollers and idler](hardware/grit.jpg)
 
 The [reference sensitivity case](mechanics.md) inserts a hypothetical 5 ppm bias per millimetre of total travel. It predicts 0.378 mm return spread over 72 m. The movement budget is just 0.20 mm. A uniform 2.78 ppm bias would use that whole budget before other effects. None of these numbers measures what the proposed wheel will do. Test both common drift and left–right difference. A motor encoder cannot see a page slipping on the grit.

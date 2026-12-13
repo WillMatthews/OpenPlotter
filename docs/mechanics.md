@@ -18,6 +18,8 @@ Run in the [host environment](../host/README.md) from the project root. All comm
 
 The first command runs the host's generator and [virtual planner](virtual.md) then computes roller travel, sheet orientation and lift on that same trace. The 569.31 s job has 2,739 blocks including dwells and 58,778 samples with a maximum interval of 10 ms. The second command accepts an SVG and reports each colour as a separate job. Use a shorter `--dt` for finer contact timing. The third estimates shaft deformation. The fourth runs the paired sensitivity sweep below.
 
+See [the grit-drive research](registration-physics.md) and [builder experience](registration-practice.md) for evidence on re-engagement, roller coatings and paper alignment.
+
 ## What the model predicts
 
 | Input case | Largest contact-position error | Ten-ring spread | Largest roller difference | Edge spread over 200 cycles |
