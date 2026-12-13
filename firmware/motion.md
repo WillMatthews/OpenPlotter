@@ -6,6 +6,8 @@ For the FEETECH FS90, check [horn direction and pulse endpoints](../docs/pen-dri
 
 Use [motion.yaml](motion.yaml) only with the custom ESP32-WROOM-32E-N4 motion board, two standalone TMC2209s and a pen servo. The [DLC32](README.md) has a different step bus and pin map. This profile is for supervised, manually registered sheets. It has passed Linux simulation and still needs hardware commissioning.
 
+The [optical home kit](../electronics/home/) shares the paper header supply and needs the separate active-high X profile. Keep the active-low profile below for the original contact switch.
+
 ## Pin contract
 
 | Function | ESP32 GPIO | Behaviour |

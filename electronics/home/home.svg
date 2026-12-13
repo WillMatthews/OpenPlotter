@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="688" viewBox="0 0 1120 688">
+<title>OpenPlotter optical X datum</title>
+<desc>Section through an optical slot with the shutter entered from the right of the machine, two harnesses at the Motion board and the one millimetre approach budget.</desc>
+<style>
+text{font-family:'DejaVu Sans',sans-serif;fill:#193442;font-size:15px}
+.head{font-size:23px;font-weight:bold}
+.tag{font-weight:bold;letter-spacing:2px;font-size:13px}
+.dim{font-size:14px;fill:#39616f}
+.w{fill:#fff}
+.t{fill:#087e79}
+.wire{stroke:#3c6571;stroke-width:3;fill:none;stroke-linejoin:round}
+</style>
+<rect width="1120" height="688" fill="#efece4"/>
+<path fill="#163642" d="M0 0H1120V78H0Z"/>
+<text class="head w" x="36" y="48">X home  /  optical fork</text>
+<text class="tag w" x="1082" y="46" text-anchor="end">OPENPLOTTER    •    MOTION    /    TCST2103</text>
+<g transform="translate(24 96)">
+<rect width="504" height="398" rx="16" fill="#fff"/>
+<text x="24" y="34" class="tag t">01   /   LOOKING ALONG THE RAIL</text>
+<g transform="translate(-36 -70)">
+<path d="M112 126H190V217H112ZM112 373H190V457H112Z" fill="#97d6cb"/>
+<path d="M190 135H232V217H334V275.5H232V314.5H334V373H232V455H190Z" fill="#193442"/>
+<path d="M135 171H239M135 418H239" stroke="#96a9ad" stroke-width="34"/>
+<path d="M239 171H277M239 418H277" stroke="#526f7c" stroke-width="59"/>
+<path d="M82 246H190M82 344H190" stroke="#b9985d" stroke-width="15"/>
+<path d="M297 238V351" stroke="#ffc261" stroke-width="4" stroke-dasharray="7 5"/>
+<rect x="248.5" y="287.2" width="97.5" height="15.6" fill="#e66d43"/>
+<path d="M335 294H367" stroke="#e66d43" stroke-width="2"/>
+<text x="376" y="291" font-weight="bold">1.2 mm blade</text>
+<text x="376" y="312" class="dim">Z84.1 centre</text>
+<path d="M349 275V217H370M349 315V364H370" stroke="#7899a4" stroke-width="1.5" fill="none"/>
+<text x="376" y="212">3.0 min slot</text>
+<text x="376" y="233" class="dim">0.9 each side</text>
+<text x="376" y="359">950 nm beam</text>
+<text x="376" y="380" class="dim">Y ≈ 25.2</text>
+<text x="289" y="132">M3 into web</text>
+<path d="M285 130L257 153" class="wire" style="stroke-width:1.4"/>
+<text x="376" y="435" class="dim">rear  →</text>
+</g>
+</g>
+<g transform="translate(544 96)">
+<rect width="552" height="398" rx="16" fill="#fff"/>
+<text x="24" y="34" class="tag t">02   /   ACTIVE HIGH PROFILE ONLY</text>
+<rect x="24" y="62" width="158" height="250" rx="10" fill="#163642"/>
+<text x="42" y="92" class="w tag">A.J6    PAPER</text>
+<text x="42" y="125" class="w">2   +3.3 V</text>
+<text x="42" y="162" class="w">1   GND</text>
+<text x="42" y="216" class="w tag">A.J5    HOME</text>
+<text x="42" y="249" class="w">2   GPIO34</text>
+<text x="42" y="286" class="w">1   GND</text>
+<path d="M182 120H366M182 157H366M182 244H366M182 281H366" class="wire"/>
+<path d="M182 120H366" stroke="#e66d43" stroke-width="3"/>
+<rect x="238" y="110" width="72" height="20" fill="#fff1e2" stroke="#e66d43" stroke-width="2"/>
+<text x="274" y="96" text-anchor="middle">82 Ω</text>
+<text x="274" y="224" text-anchor="middle" class="dim">R6 + C4 on A</text>
+<rect x="366" y="62" width="162" height="250" rx="10" fill="#d6efea"/>
+<text x="384" y="92" class="tag t">IR LED</text>
+<text x="384" y="125">E+  anode</text>
+<text x="384" y="162">E−  cathode</text>
+<text x="384" y="216" class="tag t">DETECTOR</text>
+<text x="384" y="249">D+  collector</text>
+<text x="384" y="286">D−  emitter</text>
+<text x="26" y="350" class="t" font-weight="bold">Clear   →   low</text>
+<text x="240" y="350" font-weight="bold">Blocked   →   high   /   X trip</text>
+<text x="26" y="377" class="dim">Leave A.J6.3 empty. Label both plugs before fitting.</text>
+</g>
+<g transform="translate(24 510)">
+<rect width="1072" height="154" rx="16" fill="#fff"/>
+<text x="24" y="32" class="tag t">03   /   SEEK LEFT    •    1 mm VERIFIED CAD TRAVEL BEYOND TARGET</text>
+<text x="36" y="72">−133.0  check boundary</text>
+<text x="1036" y="72" text-anchor="end">−132.0  target trip</text>
+<path d="M36 82H436V102H36Z" fill="#19877e"/>
+<path d="M436 82H936V102H436Z" fill="#f3aa4c"/>
+<path d="M936 82H1036V102H936Z" fill="#d56743"/>
+<text x="236" y="130" text-anchor="middle">0.40 remaining</text>
+<text x="686" y="130" text-anchor="middle">0.50 max measured overrun</text>
+<text x="986" y="130" text-anchor="middle">0.10 setup</text>
+</g>
+</svg>
