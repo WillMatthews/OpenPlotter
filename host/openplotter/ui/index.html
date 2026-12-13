@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Studio · OpenPlotter</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="identity">
+        <svg
+          width="41"
+          height="34"
+          viewBox="0 0 45 36"
+          fill="none"
+          aria-hidden="true"
+        >
+          <g stroke="currentColor" stroke-width="3">
+            <path d="M2 26H43M6 20V7H39V20M19 7V15L23 20L27 15V7" />
+            <circle cx="9" cy="29" r="4" />
+            <circle cx="36" cy="29" r="4" />
+          </g>
+          <path d="M18 3H28" stroke="#e55928" stroke-width="5" /></svg
+        >OpenPlotter <span>Studio</span>
+      </div>
+      <div class="headtools">
+        <span class="badge">Local preview</span><button id="help">Guide</button>
+      </div>
+    </header>
+    <main>
+      <section class="space" aria-label="Drawing preview">
+        <div id="bar">
+          <h1 id="current">New drawing</h1>
+          <div class="tools">
+            <label><input type="checkbox" checked id="bounds" /> Margins</label>
+            <label><input type="checkbox" id="air" /> Pen up</label>
+            <div class="zoom">
+              <button id="out" title="Zoom out" aria-label="Zoom out">−</button
+              ><button id="fit" title="Reset zoom and pan">Fit</button
+              ><button id="in" title="Zoom in" aria-label="Zoom in">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="surface" id="drop">
+          <canvas
+            id="paper"
+            aria-label="Plotter paths on landscape A4 paper"
+          ></canvas>
+          <div id="empty">
+            <h2>Place your artwork</h2>
+            <p>Drop a stroked SVG here or choose a file.</p>
+            <button id="sample" class="soft">Try Landfall</button>
+          </div>
+          <span class="tag" id="tag">A4 &nbsp; / &nbsp; 297 × 210 mm</span
+          ><span class="tag right" id="area">260 × 195 mm travel</span>
+          <div id="wait" hidden role="status">Preparing the pen paths…</div>
+        </div>
+        <div class="transport">
+          <button
+            class="play"
+            id="play"
+            title="Play selected drawing"
+            aria-label="Play drawing"
+          >
+            ▶
+          </button>
+          <span id="time" class="digits">0:00</span>
+          <input
+            type="range"
+            id="scrub"
+            min="0"
+            max="10000"
+            value="10000"
+            aria-label="Drawing progress"
+          />
+          <span id="duration" class="digits">0:00</span>
+          <select id="rate" aria-label="Playback speed">
+            <option value="1">1×</option>
+            <option value="5">5×</option>
+            <option value="20" selected>20×</option>
+            <option value="100">100×</option>
+          </select>
+        </div>
+        <div class="stats">
+          <div>Ink distance<b id="ink">—</b></div>
+          <div>Paper travel<b id="feed">—</b></div>
+          <div>Reversals<b id="turns">—</b></div>
+          <div>Strokes<b id="strokes">—</b></div>
+        </div>
+      </section>
+      <aside>
+        <div class="title">
+          <h2>Sheet queue <span id="number">0 / 10</span></h2>
+          <button id="add">+ Add SVG</button
+          ><input type="file" id="files" accept=".svg" multiple hidden />
+        </div>
+        <p class="small" id="intro">
+          Add up to ten A4 sheets. Your artwork stays on this device.
+        </p>
+        <div id="list"></div>
+        <section id="settings" hidden>
+          <div class="settingtitle">
+            <h3>Selected drawing</h3>
+            <button class="link" id="delete">Remove</button>
+          </div>
+          <div class="field">
+            <label for="size">Artwork size</label
+            ><select id="size">
+              <option value="fit">Fit to travel</option>
+              <option value="actual">Actual size</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="color">Pen layers</label
+            ><select id="color"></select>
+          </div>
+          <div class="field">
+            <label for="copies">Copies</label
+            ><input id="copies" type="number" min="1" max="10" value="1" />
+          </div>
+          <div class="field">
+            <label for="dry">Dry time per sheet</label>
+            <div>
+              <input type="number" id="dry" min="0" max="3600" value="15" /> s
+            </div>
+          </div>
+          <button class="soft" id="refresh" hidden>Update preview</button>
+        </section>
+        <section id="rehearse" hidden>
+          <div class="settingtitle">
+            <h3>Batch rehearsal</h3>
+            <button class="link" id="details">View log</button>
+          </div>
+          <p class="small" id="status"></p>
+          <details id="faults">
+            <summary>Simulate a fault</summary>
+            <div class="field">
+              <label for="fault">Condition</label
+              ><select id="fault">
+                <option value="">Normal run</option>
+                <option value="failed-pickup">Missed pickup</option>
+                <option value="double-feed">Double feed</option>
+                <option value="skew">Skew</option>
+                <option value="jam">Exit jam</option>
+                <option value="timeout">Timeout</option>
+                <option value="missing-pocket">No pocket</option>
+                <option value="no-drop">No drop</option>
+                <option value="no-seat">No seating</option>
+                <option value="hung-page">Hung page</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="at">On sheet</label
+              ><input id="at" type="number" min="1" max="10" value="1" />
+            </div>
+            <button id="run">Rehearse</button>
+          </details>
+        </section>
+        <div class="bottom">
+          <div id="error" hidden role="alert"></div>
+          <div class="summary">
+            <span id="total">Queue empty</span><strong id="estimate"></strong>
+          </div>
+          <button id="export" class="primary" disabled>
+            Download manual pack ↓
+          </button>
+          <p class="small">Preview and export only. No machine connection.</p>
+        </div>
+      </aside>
+    </main>
+    <dialog id="guide">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <h2>From SVG to paper</h2>
+      <p>
+        <b>1 &nbsp; Prepare the lines.</b> Use plain SVGs with solid strokes,
+        one colour per pen. Convert text to paths, expand references and remove
+        images, effects, fills and dashed styling. Inspect every stroke. The
+        converter can merge, simplify and reorder lines.
+      </p>
+      <p>
+        <b>2 &nbsp; Check the size.</b> The dashed rectangle is the 260 × 195 mm
+        plotting area. Fit uses the full drawing bounds. Actual size centres the
+        artwork at the saved scale. Filtering a layer keeps its original
+        alignment. Drag to pan when zoomed in.
+      </p>
+      <p>
+        <b>3 &nbsp; Rehearse.</b> Playback follows the selected drawing. The
+        queue time includes simulated motion and drying, plus one second per
+        handling phase for a matching single-pen batch. Real handling and pen
+        changes need separate timing. Simulated faults affect the rehearsal
+        only.
+      </p>
+      <p>
+        <b>4 &nbsp; Inspect the pack.</b> Unzip and read run.txt before using
+        any files. Verify the preview for every sheet. Each NC file requires a
+        commissioned OpenPlotter, correct home, pen height and paper
+        registration. Change pens by hand without disturbing the sheet. Check
+        real drying before stacking.
+      </p>
+      <p>
+        Keep a copy of each SVG. Reloading this page clears the queue. Close the
+        local server with Ctrl+C in its terminal.
+      </p>
+    </dialog>
+    <dialog id="log">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <h2>Fabric pocket rehearsal</h2>
+      <p class="small">
+        Synthetic confirmations from the batch coordinator. Times include
+        illustrative handling delays.
+      </p>
+      <pre id="trace"></pre>
+    </dialog>
+  </body>
+</html>

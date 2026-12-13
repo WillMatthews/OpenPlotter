@@ -1,6 +1,6 @@
 # OpenPlotter
 
-[Visual build selector and editable costs](docs/choose/) · [Print packs](cad/printset/) · [Run the offline checks](checks/)
+[Try Studio](host/studio/) · [Visual build selector and editable costs](docs/choose/) · [Print packs](cad/printset/) · [Run the offline checks](checks/)
 
 [Build readiness and open tests](docs/readiness.md) · [Interactive PCB viewer](electronics/viewer/) · [PCB drawing book](electronics/boards.pdf) · [KiCad projects and fabrication files](electronics/) · [Complete machine with 19 PCBs](electronics/installed/) · [Wire schedule](electronics/loom/) · [Assembly quote kit](electronics/order/)
 

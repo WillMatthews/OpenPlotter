@@ -12,3 +12,5 @@ plots/
 *.kicad_pcb-bak
 *.kicad_sch-bak
 *-backups/
+
+/host/build/

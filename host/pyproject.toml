@@ -10,6 +10,10 @@ dependencies = ["vpype==1.15.0", "Pillow>=10"]
 
 [project.scripts]
 plot = "openplotter.cli:main"
+plot-studio = "openplotter.studio:main"
 
 [tool.setuptools]
 packages = ["openplotter"]
+
+[tool.setuptools.package-data]
+openplotter = ["ui/*.html", "ui/*.js", "ui/*.css", "ui/*.svg"]

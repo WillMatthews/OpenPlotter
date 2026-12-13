@@ -1,5 +1,7 @@
 # Plot an SVG
 
+[Open Studio](studio/) to preview drawings, rehearse a batch and download a manual plot pack in your browser. The terminal workflow below also supports a commissioned single-sheet machine.
+
 Use Python 3.12 on Linux or macOS. From the repository root run
 
 ```sh
