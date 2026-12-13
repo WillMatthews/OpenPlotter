@@ -30,12 +30,29 @@ def leaf():
 
 def half():
     floor = block(90, -165, -4, 179.6, 244, 4)
+    # Leave a 1.8 mm skin and longitudinal supports at full height. Keep
+    # the underside flat on the bed and the mounting zone solid.
+    for x in range(16, 160, 28):
+        pocket = block(x, -172, -2.6, 23, 216, 3.2).edges("|Z").fillet(4)
+        if x >= 120:
+            pocket = pocket.intersect(block(x, -190, -3, 24, 190, 6))
+        floor = floor.cut(pocket)
     floor = floor.cut(cq.Workplane("XY", origin=(0, -287, -8)).circle(48).extrude(10))
     floor = floor.union(block(178, -165, 19, 3.6, 244, 42))
     floor = floor.union(block(112, -285, 7, 124, 4, 19))
     for y in (-49, -281):
         pillar = block(162, y, 27, 23, 6, 58)
         floor = floor.union(pillar.cut(along_y(AXIS_X, y, AXIS_Z, 8, 4.4)))
+    # Integrate the slotted journals with the outside wall. The original
+    # separate uprights had no positive location or fastener at their feet.
+    journal = block(172.8, EXIT_Y, 38, 7.6, 15, 80)
+    journal = journal.cut(block(172.5, EXIT_Y, 64, 12, 8.5, 18))
+    floor = floor.union(journal)
+    for y in (-61, -80):
+        for x in (129, 149):
+            bore = cq.Workplane("XY", origin=(x, y, -7)).circle(2.25).extrude(6)
+            sink = cq.Solid.makeCone(2.25, 4.75, 2.5, cq.Vector(x, y, -4.5))
+            floor = floor.cut(bore).cut(sink)
     return floor
 
 
@@ -71,10 +88,6 @@ def tray(angle=0, engaged=False):
         add("idler", tube(140, EXIT_Y, 46.3, 11, 16, 4), "black", True)
         add("pin", round_x(140, EXIT_Y, 46.3, 23, 4), "grey", True)
         add("drive", tube(140, EXIT_Y, h, 10, 16, 8), "black")
-        # Guided journals retain the shaft during lift.
-        pillar = block(172.5, EXIT_Y, 38, 7, 15, 80)
-        pillar = pillar.cut(block(172.5, EXIT_Y, 64, 10, 8.5, 18))
-        add("journal", pillar, "ink", printed=True)
     return parts
 
 
