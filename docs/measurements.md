@@ -1,5 +1,7 @@
 # Record a physical tracking or repeatability trial
 
+[One-way travel and paper expansion](paper-climate/) · [Two-row test sheet](paper-climate/rows.pdf)
+
 ![Linked paper drive and close-up of the pinch and grit wheel](hardware/grit.jpg)
 
 Use a fresh folder for each sheet. The two tests are independent. The first qualifies the paper drive using two fixed pointers. The second compares the same ten 10 mm circles drawn over one another after assembly. Keep separate records for **80 gsm copy paper and 160 gsm cartridge paper**.

@@ -1,0 +1,7 @@
+run,station,left_mm,right_mm,rh_pct,temp_c
+common,start,1.01,-1.11,50,23
+common,out,181.30,179.18,50,23
+common,back,1.02,-1.12,50,23
+opposed,start,0,0,50,23
+opposed,out,180.31,179.69,50,23
+opposed,back,0,0,50,23

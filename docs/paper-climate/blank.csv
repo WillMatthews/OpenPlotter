@@ -1,0 +1,4 @@
+run,station,left_mm,right_mm,rh_pct,temp_c
+01,start,,,,
+01,out,,,,
+01,back,,,,

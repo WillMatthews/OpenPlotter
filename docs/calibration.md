@@ -1,5 +1,7 @@
 # Calibrating a landscape A4 plot
 
+[Check grain direction and moisture before changing steps per millimetre](paper-climate/). The printable one-way target separates scale from return error.
+
 Use this after the [paper tracking test](bench.md) and [controller checkout](../firmware/README.md). The generator writes standalone files for the **260 × 195 mm** working area. No physical measurements have been taken.
 
 ![Generated calibration drawing](calibration.png)

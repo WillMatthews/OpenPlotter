@@ -9,7 +9,15 @@ from pathlib import Path
 from time import monotonic
 
 ROOT = Path(__file__).resolve().parents[1]
-DISCOVER = ("tests", "host/tests", "host/ink", "docs/lean", "docs/paper-encoder", "cad")
+DISCOVER = (
+    "tests",
+    "host/tests",
+    "host/ink",
+    "docs/lean",
+    "docs/paper-encoder",
+    "docs/paper-climate",
+    "cad",
+)
 SOURCES = (
     "docs/budget",
     "docs/choose",
