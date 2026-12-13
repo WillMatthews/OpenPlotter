@@ -13,7 +13,7 @@ Use the [Y tracking routine](../docs/bench.md) first on a configured Y test cont
 | X direction and step | I2SO.2 and I2SO.1 | X socket |
 | Y direction and step | I2SO.6 inverted and I2SO.5 | Y socket |
 | Shared disable | I2SO.0 | Both drivers |
-| Home | X limit GPIO36 active low | Normally open switch to ground, verify external 3.3 V pull-up |
+| Home | X limit GPIO36 active low | [Normally open switch](../cad/hand_home/) to ground, verify external 3.3 V pull-up |
 | Pen | GPIO32 PWM signal | Servo signal only, verify header conditioning and logic levels |
 | Servo power | Separate regulated 5 V buck | Servo supply and common signal ground |
 | Storage | GPIO12/13/14 and CS15 | Onboard SD |

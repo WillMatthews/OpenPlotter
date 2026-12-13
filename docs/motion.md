@@ -10,7 +10,7 @@ Prove the bare Y drive first. This model checks how the X rail, pen lift, cabine
 
 For the positional FEETECH FS90, use the [ear-mounted seat, moving cable guide and reversed pulse trial](pen-drive.md) in place of the generic strap in step 6.
 
-The [optical X home option](../electronics/home/) fits the MGN carriage and FS90 seat on the custom Motion board. Follow its separate wiring and homing instructions.
+For the hand-fed DLC32 use the [contact switch and beam mount](../cad/hand_home/). The [optical X home option](../electronics/home/) fits the MGN carriage and FS90 seat on the custom Motion board. Follow its separate wiring and homing instructions.
 
 ## Working envelope
 

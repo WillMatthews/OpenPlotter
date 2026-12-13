@@ -31,6 +31,7 @@ SOURCES = (
     "cad/pick_trial",
     "cad/square",
     "cad/glazing",
+    "cad/hand_home",
     "sim",
 )
 

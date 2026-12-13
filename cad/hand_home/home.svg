@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 680">
+<title>Hand-feed X home, 350 mm beam</title>
+<desc>Top view looking through the bracket at its switch, approaching the plate from machine left. The plunger is ahead of the guide block. A second panel shows approach travel, switch setup, and normally open wiring for Makerbase J9.</desc>
+<style>
+text{fill:#183645;font:17px system-ui,sans-serif}
+.t{font:bold 25px system-ui,sans-serif}.k{font:bold 14px system-ui,sans-serif;fill:#226f65;letter-spacing:1.3px}
+.b{font-weight:bold}.s{font-size:15px}.light{fill:#fff}.lead{stroke:#456775;stroke-width:1.5;fill:none}.wire{stroke:#384f59;stroke-width:3;fill:none}
+</style>
+<rect width="1150" height="680" fill="#f9f7ee"/>
+<text x="35" y="42" class="t">Home from the left plate edge</text>
+<text x="35" y="74" class="k">01   PLAN AT TRIP   /   FRONT BELOW</text>
+<g>
+<rect x="65" y="88" width="486" height="240" rx="3" fill="#dedace"/>
+<path d="M65 172H551V244H65Z" fill="#cbc8bd"/>
+<rect x="65" y="328" width="486" height="96" fill="#afbdc1"/>
+<rect x="309" y="364" width="242" height="120" rx="2" fill="#587181"/>
+<path d="M65 356H309M65 396H309" stroke="#7e959d" stroke-width="2"/>
+<rect x="365" y="484" width="186" height="48" fill="#243f50"/>
+<rect x="430" y="532" width="62" height="36" rx="3" fill="#526573"/>
+<text x="446" y="129">2020 beam</text>
+<text x="445" y="286">Upper slot</text>
+<path class="lead" d="M436 280H418V209H393"/>
+<text x="392" y="424" class="light">MGN12H</text>
+<text x="394" y="514" class="light">Plate</text>
+<path d="M77 100H389V328H272V580H77Z" fill="#2a8779" opacity=".74"/>
+<path d="M77 100H389V328H272V580H77Z" stroke="#205d56" stroke-width="2" fill="none"/>
+<g transform="translate(149 208)">
+<circle r="33" fill="#253e49"/><path fill="#e3ebdd" d="M-16 0L-8 -14H8L16 0L8 14H-8Z"/>
+</g>
+<g transform="translate(317 208)">
+<circle r="33" fill="#253e49"/><path fill="#e3ebdd" d="M-16 0L-8 -14H8L16 0L8 14H-8Z"/>
+</g>
+<text x="119" y="149" class="b light">−168</text>
+<text x="287" y="149" class="b light">−154</text>
+<text x="145" y="279" class="light">Two short M3 nuts</text>
+<text x="150" y="301" class="light">under the beam lip</text>
+<text x="103" y="361" class="b light">Carrier</text>
+<text x="104" y="389" class="light">±0.50 travel</text>
+<rect x="153" y="462" width="34" height="19" rx="6" fill="#faf8ed"/>
+<rect x="153" y="536" width="34" height="19" rx="6" fill="#faf8ed"/>
+<path d="M25 497H253" stroke="#223642" stroke-width="13"/>
+<path d="M25 537H253" stroke="#ca5d2e" stroke-width="13"/>
+<path d="M170 472V547" stroke="#f2e3c8" stroke-width="14"/>
+<path d="M252 448H272V580H252Z" fill="#205d56"/>
+<rect x="272" y="491.2" width="58.8" height="51.6" fill="#32618a"/>
+<rect x="330.8" y="505.6" width="12" height="22.8" fill="#214065"/>
+<rect x="342.8" y="509.38" width="22.2" height="15.24" fill="#e8833d"/>
+<path class="lead" d="M351 532V601H510M302 548V628H205"/>
+<text x="365" y="594" class="b">X −150 edge</text>
+<text x="43" y="633">Fixed ESE-11SV1</text>
+<text x="325" y="635" class="s">Y 32.25   ·   Z 83.5</text>
+</g>
+<path d="M580 67V639" stroke="#b0c3be"/>
+<text x="612" y="74" class="k">02   LEFTWARD APPROACH   /   PEN X IN mm</text>
+<text x="612" y="121">Left check</text><text x="859" y="121">Touch</text><text x="1008" y="121">Pull-off</text>
+<rect x="648" y="153" width="420" height="14" fill="#d0ddd9"/>
+<path d="M648 160H788" stroke="#d88955" stroke-width="14"/>
+<path d="M718 160H788" stroke="#b34f26" stroke-width="14"/>
+<path d="M648 137V185M788 137V185M893 137V185M1068 137V185" stroke="#173746" stroke-width="2"/>
+<text x="620" y="207">−133</text><text x="763" y="207" class="b">−132</text><text x="853" y="207">−131.25</text><text x="1036" y="207">−130</text>
+<text x="770" y="121" class="b">Trip</text>
+<path d="M1068 242H791L804 234M791 242L804 250" stroke="#257d71" stroke-width="3" fill="none"/>
+<text x="612" y="295" class="b">Measure the actual switch point on the left pass.</text>
+<text x="612" y="325">Aim for −132.0 ±0.10 and at most 0.50 further</text>
+<text x="612" y="350">travel before reversal. Check release on return.</text>
+<text x="612" y="408" class="k">03   MKS DLC32 V2.1   /   X− LIMIT</text>
+<text x="612" y="449">J9.1</text><text x="671" y="449">+5 V</text>
+<text x="788" y="449" style="fill:#aa4620;font-weight:bold">Leave this cavity empty</text>
+<text x="612" y="493">J9.2</text><text x="671" y="493">GND</text>
+<text x="612" y="554">J9.3</text><text x="671" y="554">X-0</text>
+<path class="wire" d="M760 487H1010V498M760 548H806M899 548H1010V538M1010 536L1045 497"/>
+<rect x="806" y="533" width="93" height="30" fill="#e2e9dd" stroke="#384f59" stroke-width="2"/>
+<text x="825" y="554">470 Ω</text>
+<circle cx="1010" cy="498" r="4" fill="#384f59"/><circle cx="1010" cy="538" r="4" fill="#384f59"/>
+<text x="1051" y="526">NO</text>
+<text x="612" y="604" class="s">Schematic pin numbers. Check the markings before connecting.</text>
+<text x="612" y="632" class="s">GPIO36 active low. Measure the closed voltage before motion.</text>
+</svg>
