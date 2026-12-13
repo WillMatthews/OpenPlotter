@@ -1,5 +1,7 @@
 # Front panel A1
 
+[Fascia cable route, retainers and apron](../fascia/)
+
 ![3D view of the key panel](preview.png)
 
 [3D STEP](panel.step) · [KiCad project](panel.kicad_pro) · [Schematic](schematic.pdf) · [Layers](layers.png) · [Assembly drawing](drawing.pdf) · [Fabrication files](fab/) · [Installed CAD](mount/mount.step) · [Replacement prints](mount/)
