@@ -1,0 +1,16 @@
+bed,id,installed_part,source_stl,x_mm,y_mm,width_mm,depth_mm,height_mm,solid_cm3
+wire-01-shell.3mf,1,lipL,../pen_wire/lipL_bored.stl,113.250,55.000,29.500,146.000,7.800,26.684
+wire-02-graphite.3mf,1,railL,pen_drive/railL.stl,48.550,67.450,158.900,10.099,9.498,9.743
+wire-02-graphite.3mf,2,rack,../pen_wire/rack.stl,48.550,83.550,73.750,42.000,2.500,4.677
+wire-02-graphite.3mf,3,mast,../pen_wire/mast.stl,48.550,131.550,67.000,57.000,15.750,3.992
+wire-02-graphite.3mf,4,short,../pen_wire/short.stl,121.550,131.550,21.900,10.099,9.498,1.343
+wire-02-graphite.3mf,5,pad,../pen_wire/pad.stl,121.550,147.649,21.000,10.000,1.150,0.241
+wire-02-graphite.3mf,6,tab,../pen_wire/tab.stl,128.300,83.550,5.100,17.500,4.500,0.339
+wire-02-graphite.3mf,7,cap0,../pen_wire/cap.stl,128.300,107.050,11.000,14.000,4.500,0.532
+wire-02-graphite.3mf,8,cap1,../pen_wire/cap.stl,139.400,83.550,11.000,14.000,4.500,0.532
+wire-02-graphite.3mf,9,plinth,../pen_wire/plinth.stl,145.300,103.550,11.000,14.000,6.470,0.789
+wire-02-graphite.3mf,10,bridge,../pen_wire/bridge.stl,121.550,163.649,13.042,12.623,20.400,1.663
+wire-02-graphite.3mf,11,holder0,../pen_wire/holder.stl,140.592,163.649,10.000,9.000,8.800,0.619
+wire-02-graphite.3mf,12,holder1,../pen_wire/holder.stl,148.550,147.649,10.000,9.000,8.800,0.619
+wire-02-graphite.3mf,13,holder2,../pen_wire/holder.stl,149.450,123.550,10.000,9.000,8.800,0.619
+wire-03-tall.3mf,1,seat,pen_drive/seat.stl,97.500,115.000,61.000,26.000,53.999,11.092

@@ -102,7 +102,11 @@ def estimate(path, exe, objects):
 
 
 def run(exe, workers, cut=False, changes=False):
-    kinds = ("lean", "socket", "square", "glazing") if changes else ("hand", "pocket")
+    kinds = (
+        ("lean", "socket", "square", "glazing", "wire")
+        if changes
+        else ("hand", "pocket")
+    )
     usage = (
         "usage-changes.csv" if changes else ("usage-cut.csv" if cut else "usage.csv")
     )

@@ -1,5 +1,7 @@
 # Ten-sheet top feeder
 
+[Run a dry batch by hand and log failed attempts](../host/commission/) · [Seven-page A4 forms](../host/commission/form.pdf)
+
 ![A4 top magazine and enlarged paper path through the turn](hardware/feed.jpg)
 
 The removable magazine holds A4 landscape with **297 mm across the machine**. For the first trials use ten flat sheets of one 80 gsm stock and one pen. Remove finished sheets from the front tray. Retain manual loading for heavy paper, curled sheets and pens that need individual attention.

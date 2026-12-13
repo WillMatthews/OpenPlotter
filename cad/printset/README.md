@@ -72,6 +72,7 @@ These are small addition or replacement packs. Start with the matching hand pack
 
 | Module | Use | Download | Map |
 |---|---|---|---|
+| [FS90 and J8 harness](../pen_wire/) | For custom Motion. Replace the generic carriage and the raised left lip. Includes the FS90 seat and left guide. Use the supplied mast and short guide in place of the earlier FS90 ones. Keep the raised right lip and six buttons. | [Wire](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/wire.zip) | [Three beds](wire.pdf) |
 | [Raised lift-off window](../glazing/) | Replace both lips on hand bed 01. Keep sideL. Use the revised acrylic sizes, six M3 × 8 screws and the original sill. | [Glazing](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/glazing.zip) | [Two beds](glazing.pdf) |
 | [Two removable registration keys](../square/) | Replace roofL and roofR only. Keep apronL on hand bed 04. For sheet panels order the [notched DXF](../square/roof.dxf) in place of the usual roof and print only the orange pair. | [Square](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/square.zip) | [Two beds](square.pdf) |
 | [400 mm guide on printed ends](../../docs/lean/) | Add both rail ends and four motor shims. Use the corresponding rail, pulley orientation, spacers and roller sleeves. Omit the original 350 mm guide and beam. | [Lean](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/cad/printset/lean.zip) | [One bed](lean.pdf) |

@@ -94,10 +94,22 @@ def color(name):
     return "graphite"
 
 
-CHANGES = {"lean": 6, "socket": 1, "square": 4, "glazing": 8}
+CHANGES = {"lean": 6, "socket": 1, "square": 4, "glazing": 8, "wire": 15}
 
 
 def changes(kind):
+    if kind == "wire":
+        return {
+            "seat": "pen_drive/seat",
+            "railL": "pen_drive/railL",
+            "lipL": "../pen_wire/lipL_bored",
+            **{
+                k: "../pen_wire/" + k
+                for k in ("bridge", "mast", "pad", "plinth", "rack", "short", "tab")
+            },
+            **{f"holder{i}": "../pen_wire/holder" for i in range(3)},
+            **{f"cap{i}": "../pen_wire/cap" for i in range(2)},
+        }
     if kind == "glazing":
         return {
             "lipL": "../glazing/lipL",

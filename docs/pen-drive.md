@@ -1,5 +1,7 @@
 # FS90 pen lift and travelling lead
 
+[Fit the stock lead, moving plug and frame return](../cad/pen_wire/) · [Replacement print beds](../cad/printset/#optional-hand-feed-changes)
+
 ![Pen carriage with the servo screwed to its ears and a separate view of the moving loop](hardware/pen_drive.jpg)
 
 [STEP assembly](../cad/out/pen_drive/lift.step) · [Four print files](../cad/out/pen_drive/) · [Carriage assembly](motion.md) · [Profile generator](../firmware/pen_profile.py)

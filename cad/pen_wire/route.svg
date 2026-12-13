@@ -1,0 +1,87 @@
+<svg viewBox="0 0 1120 734" xmlns="http://www.w3.org/2000/svg">
+<title>FS90 travelling lead and fixed controller return</title>
+<desc>The moving connector sits behind and to the right of the pen. Orange extension makes a left U turn. Fixed wiring runs out to the left edge bore and back under the deck to the motion controller.</desc>
+<style>
+text{font:16px system-ui,sans-serif;fill:#173948}
+.title{font:bold 25px system-ui,sans-serif}
+.k{font:bold 14px system-ui,sans-serif;letter-spacing:1.5px;fill:#236e69}
+.b{font-weight:700}
+.line{stroke:#42626d;stroke-width:1.4;fill:none}
+.w{stroke:#ce5d24;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+</style>
+<rect width="1120" height="734" fill="#f9f6ee"/>
+<text x="35" y="40" class="title">One rolling bend, two clamped ends</text>
+<text x="35" y="70" class="k">01   FRONT  /  X = 0</text>
+<g transform="translate(400,630) scale(3.3,-3.3)">
+<rect x="-31" y="104" width="73.75" height="42" rx="1" fill="#95cbc3"/>
+<rect x="-19" y="111" width="32" height="28" fill="#f9f6ee"/>
+<rect x="33" y="111" width="5.25" height="28" fill="#f9f6ee"/>
+<path d="M10 87.8H-18Q-25 87.8 -25 95V158.5Q-25 165.5 -18 165.5H16Q23 165.5 23 158.5V147" fill="none" stroke="#ce9129" stroke-width="3.6"/>
+<rect x="18.25" y="120" width="9.5" height="27" rx="1" fill="#173948"/>
+<path d="M16 126H30M16 141H30M-29 107H-21M-29 142H-21" stroke="#41656f" stroke-width="2.1"/>
+<path d="M18.25 133.5H27.75" stroke="#fff" stroke-width=".65"/>
+<rect x="38.25" y="79.5" width="4.5" height="67" fill="#31766f"/>
+<rect x="10.25" y="81.55" width="23.2" height="12.5" fill="#577481"/>
+<rect x="5" y="76.5" width="38" height="3" fill="#7e989e"/>
+<rect x="-6" y="74" width="12" height="99" rx="2" fill="#c6d4d3"/>
+<rect x="-9.5" y="86" width="19" height="5" fill="#54727d"/>
+<circle cx="16.5" cy="87.8" r="3.5" fill="#1d4355"/>
+<path d="M16.5 87.8H8" fill="none" stroke="#ddd" stroke-width="2.45"/>
+<rect x="-105" y="95" width="125" height="5.9" fill="#8ea3ad"/>
+<rect x="20" y="95" width="11" height="10.5" fill="#305469"/>
+<rect x="27" y="136.5" width="11" height="9" fill="#31766f"/>
+<path d="M23 120V118Q23 111 30 111H46Q53 111 53 118V133Q53 140 46 140H38 M31 102H45" stroke="#ce5d24" stroke-width="3.4" fill="none"/>
+<path d="M27 140H-63.5A19 19 0 0 1 -63.5 102H20" fill="none" stroke="#ce5d24" stroke-width="2.1"/>
+<path d="M27 140H38M20 102H31" stroke="#ffc295" stroke-width="1.5"/>
+</g>
+<text x="36" y="130" class="b">233.69 mm free</text>
+<text x="36" y="151">19 mm ideal radius</text>
+<path d="M161 160L161 167L139 186" class="line"/>
+<path d="M36 353H313L343 339H424L477 301" class="line"/>
+<text x="36" y="377" class="b">Fixed clamp  ·  X +20  /  Z 102</text>
+<text x="36" y="398">Guide stops here. Both free legs leave to the left.</text>
+<g transform="translate(634,0)">
+<path d="M-169 91H-25L-15 80H0" class="line"/>
+<text x="12" y="85" class="b">Factory lead</text>
+<text x="12" y="107">Keep the crimped plug. Adjust the crown to fit.</text>
+<path d="M-142 181H-25V148H0" class="line"/>
+<text x="12" y="153" class="b">Two laces on the carriage</text>
+<text x="12" y="175">One per plug half. Tie knots towards the front.</text>
+<path d="M-117 162V205H0" class="line"/>
+<text x="12" y="212" class="b">Travelling clamp  ·  local X +27  /  Z 140</text>
+<text x="12" y="235">The clamp rides with the pen. Test for creep.</text>
+<path d="M-72 263L-28 290H0" class="line"/>
+<text x="12" y="297" class="b">Dress the short tail on the mast tab</text>
+<text x="12" y="320">Keep the lower turn above the fixed screws.</text>
+<rect x="8" y="350" width="411" height="52" rx="5" fill="#e9e5d9"/>
+<text x="24" y="372">Projection only. The moving loop is forward of</text>
+<text x="24" y="392">the pen and can bow above the upper clamp.</text>
+</g>
+<path d="M35 427H1085" stroke="#b3c5c4"/>
+<text x="35" y="457" class="k">02   TOP  /  FIXED ROUTE</text>
+<rect x="203" y="472" width="268" height="110" rx="7" fill="#d6e6df"/>
+<rect x="415" y="472" width="17" height="9" fill="#173948"/>
+<text x="373" y="491" class="b">J8</text>
+<path d="M50 584H600" stroke="#b7c7c5" stroke-width="5"/>
+<rect x="48" y="650" width="553" height="36" fill="#d4dfe1"/>
+<path class="w" d="M527 632H568Q580 632 580 644V659Q580 672 568 672H89Q76 672 76 659V634"/>
+<path d="M76 634V646H192Q205 646 205 633V615Q205 605 215 599L414 495Q423 490 423 477" fill="none" stroke="#1a7f78" stroke-width="6" stroke-dasharray="9 4"/>
+<rect x="522" y="622" width="23" height="20" fill="#305469"/>
+<rect x="120" y="661" width="21" height="22" fill="#537588"/>
+<rect x="303" y="661" width="21" height="22" fill="#537588"/>
+<rect x="505" y="661" width="21" height="22" fill="#537588"/>
+<rect x="127" y="638" width="39" height="15" rx="3" fill="#28605c"/>
+<circle cx="76" cy="634" r="10" fill="#f9f6ee" stroke="#173948" stroke-width="3"/>
+<text x="38" y="513" class="b">Ø8 through lip</text>
+<text x="38" y="535">X −193  /  Y −28</text>
+<path d="M76 545V617" class="line"/>
+<text x="209" y="710" class="b">Front edge  ·  three laced saddles</text>
+<g transform="translate(646,492)">
+<text class="b">Orange runs above the removable cover</text>
+<text y="26">Feed loose ends through the bore before crimping.</text>
+<text y="68" class="b">Dashed green runs below the paper</text>
+<text y="94">Flatten to a single layer by the left clevis, then</text>
+<text y="116">climb through the riser notch and under the deck.</text>
+<text y="158" class="b">J8  ·  unkeyed  /  check with power isolated</text>
+<text y="184">1  Ground　·　2  +5.1 V　·　3  Servo pulse</text>
+</g></svg>

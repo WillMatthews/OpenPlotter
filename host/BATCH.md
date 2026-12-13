@@ -1,5 +1,7 @@
 # Prepare an A4 batch
 
+[Check the magazine by hand](commission/) · [Dry test forms](commission/form.pdf)
+
 [Ink, transfer and delay trial for a ten-page batch](ink/)
 
 ## Prepare files for manual loading

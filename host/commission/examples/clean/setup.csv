@@ -1,0 +1,15 @@
+field,value
+source,synthetic
+date,2026-03-04
+operator,Example operator
+revision,Mock jig A
+stock_lot_grain,"80 gsm scrap mock lot, long grain"
+conditions,"A4 dry blanks, illustrative values"
+evidence,Fictional frames only
+edge_error_mm,0.04
+insertion_error_mm,1
+time_error_ms,8
+no_stock,held
+blocked_path,held
+retained_tail,held
+ten_sheet_batches,3

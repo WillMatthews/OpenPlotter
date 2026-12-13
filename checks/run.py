@@ -13,10 +13,12 @@ DISCOVER = (
     "tests",
     "host/tests",
     "host/ink",
+    "host/commission",
     "docs/lean",
     "docs/paper-encoder",
     "docs/paper-climate",
     "cad",
+    "cad/pen_wire",
 )
 SOURCES = (
     "docs/budget",
