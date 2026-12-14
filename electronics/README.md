@@ -1,5 +1,7 @@
 # OpenPlotter electronics
 
+[Electrical simulation results and bench priorities](validation/) cover all eleven KiCad projects. **Keep production on hold** pending servo, restart and optical tests.
+
 [Download all nine assembly jobs](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/electronics/order/OpenPlotter-PCBA.zip) · [Illustrated quote guide](order/)
 [External DC pilot A1](../docs/pilot/) has a separate prototype fabrication set, [drawing](../docs/pilot/drawing.pdf) and [layer views](../docs/pilot/layers.png). This optional restart circuit is outside the nine-job assembly kit.
 
