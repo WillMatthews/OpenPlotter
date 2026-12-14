@@ -171,8 +171,8 @@ def diff(x):
     return np.diff(x, prepend=x[0])
 
 
-def sheet(x, y, cfg):
-    """Rolling constraints at two contacts. Return tip coordinates on the sheet."""
+def pose(x, y, cfg):
+    """Tip in machine space and nip pose in the initially square sheet frame."""
     x_steps = np.rint((x - 2) * 80)
     y_steps = np.rint(y * 3200 * cfg.ratio / (pi * GRIT))
     tip = play(x_steps / 80 * (1 + cfg.pitch_error_ppm * 1e-6), cfg.x_play) - 130
@@ -197,9 +197,15 @@ def sheet(x, y, cfg):
     cx = -np.cumsum(np.sin(avg) * diff(centre))
     cy = np.cumsum(np.cos(avg) * diff(centre))
     dy = tip * cfg.rail_error_300 / 300
-    actual_x = cx + tip * np.cos(turn) - (NIB + dy) * np.sin(turn) + 132
-    actual_y = cy + tip * np.sin(turn) + (NIB + dy) * np.cos(turn) - NIB
-    return actual_x, actual_y, right - left, centre
+    return tip, NIB + dy, cx, cy, turn, right - left, centre
+
+
+def sheet(x, y, cfg):
+    """Rolling constraints at two contacts. Return tip coordinates on the sheet."""
+    tip, pen_y, cx, cy, turn, skew, centre = pose(x, y, cfg)
+    actual_x = cx + tip * np.cos(turn) - pen_y * np.sin(turn) + 132
+    actual_y = cy + tip * np.sin(turn) + pen_y * np.cos(turn) - NIB
+    return actual_x, actual_y, skew, centre
 
 
 def loads(samples, cfg, down):
@@ -297,7 +303,7 @@ def shuttles(cfg):
     """Run the bench program through the same analyser as measured CSVs."""
     y = [0.0]
     stops = [0]
-    for line in shuttle.program():
+    for line in shuttle.program(interval=1):
         if line.startswith("G1 Y"):
             y.append(y[-1] + float(line.split()[1][1:]))
         elif line in ("M0", "M2"):
@@ -310,7 +316,7 @@ def shuttles(cfg):
             for i in stops
         )
     )
-    left, right, delta = map(float, tracking.evaluate(csv))
+    left, right, delta = map(float, tracking.evaluate(csv, interval=1))
     return {
         "left_spread_mm": left,
         "right_spread_mm": right,

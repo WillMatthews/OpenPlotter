@@ -29,6 +29,16 @@
     "shaft_kgm2": 6e-06,
     "efficiency": 0.85
   },
+  "sheet_load": {
+    "width": 297,
+    "length": 210,
+    "offset": 0,
+    "left": 198,
+    "right": 198,
+    "pen_radius": 0.25,
+    "tread_width": 8,
+    "patch_depth": 0
+  },
   "pages": [
     0,
     0
@@ -56,6 +66,57 @@
         "park_y_mm": 0.04791812306894358,
         "park_x_mm": 0.012495709813606481,
         "valid_grip": true
+      },
+      "sheet_fit": {
+        "clear": true,
+        "first_touch": null,
+        "minima": {
+          "left_side": {
+            "mm": 1.4785244703956963,
+            "time_s": 195.2184014872767,
+            "feed_mm": 183.231
+          },
+          "left_rear": {
+            "mm": 14.773518885252177,
+            "time_s": 195.2184014872767,
+            "feed_mm": 183.231
+          },
+          "left_front": {
+            "mm": 12.0,
+            "time_s": 0.0,
+            "feed_mm": 0.0
+          },
+          "right_side": {
+            "mm": 1.4992587769955992,
+            "time_s": 1.4257844136656104,
+            "feed_mm": 31.340688332950315
+          },
+          "right_rear": {
+            "mm": 14.70492574468975,
+            "time_s": 195.2184014872767,
+            "feed_mm": 183.231
+          },
+          "right_front": {
+            "mm": 12.0,
+            "time_s": 0.0,
+            "feed_mm": 0.0
+          },
+          "ink_side": {
+            "mm": 30.224324565716273,
+            "time_s": 845.8201555921426,
+            "feed_mm": 41.236
+          },
+          "ink_front": {
+            "mm": 14.590164717320803,
+            "time_s": 922.692571897209,
+            "feed_mm": 11.769
+          },
+          "ink_rear": {
+            "mm": 23.468957397493455,
+            "time_s": 193.5704457579137,
+            "feed_mm": 183.231
+          }
+        }
       },
       "duty": {
         "x": 0.9350230089252631,

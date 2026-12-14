@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img"><title>Smallest clearance between a driven tread and the side edge of landscape A4</title><rect width="1080" height="500" rx="20" fill="#f6f5f0"/><g font-family="DejaVu Sans,sans-serif" fill="#183941">
+<text x="42" y="45" font-size="28" fill="#183941" font-weight="700">Will the full grit face stay on the sheet?</text>
+<text x="42" y="77" font-size="17" fill="#183941" font-weight="400">Smallest simulated side margin over one full border, in mm. Negative means part of a tread is exposed.</text>
+<text x="42" y="121" font-size="16" fill="#183941" font-weight="700">Stock width</text>
+<text x="235" y="121" font-size="16" fill="#183941" font-weight="700">Guide</text>
+<text x="360" y="121" font-size="16" fill="#183941" font-weight="700">Exposed</text>
+<text x="655" y="121" font-size="16" fill="#183941" font-weight="700">Covered</text>
+<text x="912" y="121" font-size="16" fill="#183941" font-weight="700">Margin</text>
+<text x="42" y="155" font-size="16" fill="#183941" font-weight="400">295.0</text>
+<text x="235" y="155" font-size="16" fill="#183941" font-weight="400">295.0</text>
+<rect x="473.9556" y="140" width="58.044399999999996" height="17" rx="3" fill="#bc481b"/>
+<text x="912" y="155" font-size="17" fill="#bc481b" font-weight="700">-0.187</text>
+<text x="42" y="198" font-size="16" fill="#183941" font-weight="400">295.0 – 295.5</text>
+<text x="235" y="198" font-size="16" fill="#183941" font-weight="400">295.5</text>
+<rect x="396.4556" y="183" width="135.5444" height="17" rx="3" fill="#bc481b"/>
+<text x="912" y="198" font-size="17" fill="#bc481b" font-weight="700">-0.437</text>
+<text x="42" y="241" font-size="16" fill="#183941" font-weight="400">295.1</text>
+<text x="235" y="241" font-size="16" fill="#183941" font-weight="400">295.5</text>
+<rect x="427.4556" y="226" width="104.5444" height="17" rx="3" fill="#bc481b"/>
+<text x="912" y="241" font-size="17" fill="#bc481b" font-weight="700">-0.337</text>
+<text x="42" y="284" font-size="16" fill="#183941" font-weight="400">295.5</text>
+<text x="235" y="284" font-size="16" fill="#183941" font-weight="400">295.5</text>
+<rect x="532" y="269" width="19.4556" height="17" rx="3" fill="#08786d"/>
+<text x="912" y="284" font-size="17" fill="#08786d" font-weight="700">+0.063</text>
+<text x="42" y="327" font-size="16" fill="#183941" font-weight="400">296.0</text>
+<text x="235" y="327" font-size="16" fill="#183941" font-weight="400">296.0</text>
+<rect x="532" y="312" width="96.95559999999999" height="17" rx="3" fill="#08786d"/>
+<text x="912" y="327" font-size="17" fill="#08786d" font-weight="700">+0.313</text>
+<text x="42" y="370" font-size="16" fill="#183941" font-weight="400">296.0 – 297.0</text>
+<text x="235" y="370" font-size="16" fill="#183941" font-weight="400">297.0</text>
+<rect x="473.9556" y="355" width="58.044399999999996" height="17" rx="3" fill="#bc481b"/>
+<text x="912" y="370" font-size="17" fill="#bc481b" font-weight="700">-0.187</text>
+<text x="42" y="413" font-size="16" fill="#183941" font-weight="400">297.0</text>
+<text x="235" y="413" font-size="16" fill="#183941" font-weight="400">297.0</text>
+<rect x="532" y="398" width="251.9556" height="17" rx="3" fill="#08786d"/>
+<text x="912" y="413" font-size="17" fill="#08786d" font-weight="700">+0.813</text>
+<path d="M 532 128 V 431" stroke="#183941" stroke-width="2"/>
+<text x="42" y="470" font-size="16" fill="#183941" font-weight="400">Nominal opening, no jaw motion. Compare the narrowest page with the guide selected for the widest.</text>
+</g></svg>

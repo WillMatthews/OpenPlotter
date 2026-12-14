@@ -1,5 +1,7 @@
 # Rehearse a batch without hardware
 
+[Check wheel coverage over the full plot](../sim/sheet_fit/) · The replay now reports signed side, rear and ink margins. Check the minimum even if the simulated queue completed.
+
 [Download the self-contained replay](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/docs/replay.html) and open the saved HTML file locally. If the browser shows source, save the link as `replay.html`. It needs no server or controller. [JSON summary](gallery.json) · [Drawing](../examples/landfall.svg) · [Queue](../examples/gallery.json)
 
 [![Replay showing the landscape, moving paper and thermal estimates](replay.png)](replay.html)

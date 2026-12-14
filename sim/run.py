@@ -15,6 +15,8 @@ from openplotter.replay import replay
 from openplotter.virtual import FAULTS, run
 
 from sim import mechanics, sag, structure, thermal
+from sim.sheet_fit.model import DEFAULT_LOAD, Load
+from sim.sheet_fit.model import inspect as inspect_sheet
 
 
 def rates(job):
@@ -104,7 +106,16 @@ def animation(samples, result):
     )
 
 
-def simulate(path, case="trial", ambient=23.0, current=0.65, dt=0.01, receiver="wings"):
+def simulate(
+    path,
+    case="trial",
+    ambient=23.0,
+    current=0.65,
+    dt=0.01,
+    receiver="wings",
+    *,
+    sheet_load=DEFAULT_LOAD,
+):
     queue = load(path)
     tape = transport.simulate(
         sheets=queue.size,
@@ -135,6 +146,7 @@ def simulate(path, case="trial", ambient=23.0, current=0.65, dt=0.01, receiver="
                 "ink_mm": ink,
                 "blocks": len(plan.moves),
                 "motion": metrics,
+                "sheet_fit": inspect_sheet(motion, rig, positions[-1], sheet_load),
                 "duty": asdict(duty),
             }
         )
@@ -160,6 +172,7 @@ def simulate(path, case="trial", ambient=23.0, current=0.65, dt=0.01, receiver="
         "ambient_c": ambient,
         "current_a": current,
         "rig": asdict(rig),
+        "sheet_load": asdict(sheet_load),
         "pages": refs,
         "jobs": jobs,
         "dry_s": queue.dry_seconds,
@@ -208,9 +221,28 @@ def main():
         action="store_true",
         help="include bending, tray, basket, benchmark and thermal sweeps",
     )
+    fit = p.add_argument_group("Sheet coverage during plotting only, in mm")
+    for name, default in asdict(DEFAULT_LOAD).items():
+        fit.add_argument(
+            "--sheet-" + name.replace("_", "-"),
+            type=float,
+            default=default,
+            help=f"{name} (default {default})",
+        )
     args = p.parse_args()
+    try:
+        load_case = Load(
+            **{k: getattr(args, "sheet_" + k) for k in asdict(DEFAULT_LOAD)}
+        )
+    except ValueError as exc:
+        p.error(str(exc))
     report, series = simulate(
-        args.queue, args.case, args.ambient, args.current, receiver=args.receiver
+        args.queue,
+        args.case,
+        args.ambient,
+        args.current,
+        receiver=args.receiver,
+        sheet_load=load_case,
     )
     args.out.mkdir(parents=True, exist_ok=True)
     write_dashboard(args.out / "replay.html", report, series)
@@ -231,6 +263,10 @@ def main():
     )
     for i, job in enumerate(report["jobs"], 1):
         m = job["motion"]
+        if not job["sheet_fit"]["clear"]:
+            print(
+                f"Review job {i} for paper edge contact: {job['sheet_fit']['first_touch']}"
+            )
         if not m["valid_grip"] or m["missed_mm"] or m["tail_mm"]:
             print(f"Review job {i} for grip or lift faults.")
     if not report["tracking"]["tracking_ok"]:

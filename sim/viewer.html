@@ -114,10 +114,18 @@ function stats(job){
  [fixed(m.max_skew_mm,3)+" mm","Roller difference"],
  [fixed(m.traction_reserve_n,2)+" N","Grip reserve per track"],
  [fixed(m.missed_mm+m.tail_mm,2)+" mm","Missed line + tails"]];
+ if(job.sheet_fit){
+  for(const [key,title] of [["side","Tread side margin"],["rear","Tread rear margin"],["ink","Ink edge margin"]]){
+   const values=Object.entries(job.sheet_fit.minima).filter(([k])=>key==="ink"?k.startsWith("ink_"):!k.startsWith("ink_")&&k.endsWith("_"+key)).map(([,v])=>v.mm);
+   items.push([values.length?fixed(Math.min(...values),3)+" mm":"—",title]);
+  }
+ }
  el('stats').replaceChildren();
  for(const [val,desc] of items){let box=document.createElement('div');box.className='stat';
   for(const [tag,s] of [['b',val],['span',desc]]){let v=document.createElement(tag);v.textContent=s;box.appendChild(v)}el('stats').appendChild(box)}
  const msg=[];
+ const fit=job.sheet_fit;
+ if(fit&&!fit.clear)msg.push("Paper edge reached at "+fixed(fit.first_touch.time_s,2)+" s ("+fit.first_touch.edge.replaceAll("_"," ")+"). Check loading and effective wheel size.");
  if(!m.valid_grip)msg.push('Insufficient grip. Position estimates are unreliable.');
  if(m.missed_mm+m.tail_mm>0)msg.push('Review lift timing.');
  if(!d.tracking.tracking_ok)msg.push('Separate 200-cycle test predicts '+fixed(Math.max(d.tracking.left_spread_mm,d.tracking.right_spread_mm),3)+' mm return spread. Limit 0.20 mm.');

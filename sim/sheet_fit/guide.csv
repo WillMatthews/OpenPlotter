@@ -1,0 +1,8 @@
+minimum,maximum,guide,opening,offset,rear_difference,case,edge,feed,margin,clear
+295,295,295.0,295.8,0.4,-0.16,mismatch,left_side,195.03,-0.18724,False
+295,295.5,295.5,296.3,0.65,-0.16,mismatch,left_side,195.03,-0.43724,False
+295.1,295.1,295.5,296.3,0.6,-0.16,mismatch,left_side,195.03,-0.33724,False
+295.5,295.5,295.5,296.3,0.4,-0.16,mismatch,left_side,195.03,0.06276,True
+296,296,296.0,296.8,0.4,-0.16,mismatch,left_side,195.03,0.31276,True
+296,297,297.0,297.8,0.9,-0.16,mismatch,left_side,195.03,-0.18724,False
+297,297,297.0,297.8,0.4,-0.16,mismatch,left_side,195.03,0.81276,True

@@ -1,6 +1,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+
 from sim.run import simulate, write_dashboard
 
 
@@ -25,6 +26,8 @@ class EndToEnd(TestCase):
             self.assertEqual(rows[-1][1:4], [2.0, 0.0, 4.0])
             self.assertTrue(any(r[-1] for r in rows))
             self.assertGreater(job["duty"]["x"], 0)
+            self.assertTrue(job["sheet_fit"]["clear"])
+            self.assertIn("ink_front", job["sheet_fit"]["minima"])
             self.assertLess(job["duty"]["x"], 1)
 
     def test_page_filename_is_data(self):
