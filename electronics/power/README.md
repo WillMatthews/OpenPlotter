@@ -1,5 +1,7 @@
 # External DC power for the custom boards
 
+[Simulated transients](../validation/) include a roller start that can cross the Pilot A1 trip estimate while the actuator rail remains above 4.5 V.
+
 **Begin with USB diagnostics and no drives.** This is a proposed bench supply and wiring plan for [Motion A3](../motion/) alone or with [Transport A2](../transport/) and [hand-operated lifts](../../docs/assisted.md). The [pilot circuit](pilot.md) adds a physical cutoff and manual re-arm after power loss. It has not been built. The mains side is a complete external adapter and factory-made UK lead. There is no mains assembly in the machine.
 
 ![Positive supply paths through the cutoff, fuse allocation and pen voltage sensitivity](rails.svg)

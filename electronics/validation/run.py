@@ -62,7 +62,9 @@ def rails(b, solve, trip):
         ("hand", 5, 0, 0, 0.218, 10, 0, 1),
         ("hand_dip", 5, 0, 0, 0.218, 10, 0.05, 1),
         ("hand_fast", 5, 0, 0, 0.218, 1, 0, 1),
-        ("lean", 5.1, 0.03, lean, 0.218, 10, 0, 1),
+        ("hand_low_r", 5, 0, 0, 0.16, 1, 0.05, 47),
+        ("lean", 5, 0.03, lean, 0.218, 10, 0, 1),
+        ("lean_trim", 5.1, 0.03, lean, 0.218, 10, 0, 1),
         ("motion", 5.16, 0.086, motion + 0.0047, 0.16, 10, 0, 1),
         ("motion_fast", 5.16, 0.086, motion + 0.0047, 0.16, 1, 0, 1),
         ("motion_local", 5.16, 0.086, motion + 0.0047, 0.16, 1, 0, 47),
@@ -342,11 +344,50 @@ Ssink leaf 0 key 0 contact
     return results
 
 
+def shutdown(b, solve):
+    """Isolated motor bus after disconnect. Four recirculating phase currents."""
+    results = {}
+    for name, refs, start in [
+        ("lean", ("C1", "C2"), 24),
+        ("motion", ("C16", "C26"), 12.6),
+    ]:
+        p = b[name]
+        p.plug("D1", "VM VIN24" if name == "lean" else "VM GND")
+        for chip in ["U2", "U3"]:
+            for pin in [16] if name == "lean" else [22, 28]:
+                p.pin(chip, pin, "VM")
+        cap = 0.8 * sum(p.part(ref, "VM", "GND") for ref in refs)
+        for rpm in (0, 300):
+            energy = 5.4e-6 * (rpm * math.pi / 30) ** 2
+            for loss in (False, True):
+                # Nearly lossless limit for comparison against energy balance.
+                winding = 2.3 if loss else 0.0001
+                deck = f""".options method=gear reltol=1e-5 abstol=1e-9
+Cbus bus 0 {cap} IC={start}
+.model return_path d(is=1n n={1 if loss else 0.001} rs=.001 cjo=50p)
+Vpower watts 0 PULSE(0 {energy / 0.001} 1u 1u 1u 999u 5m)
+Brotor 0 bus I=v(watts)/max(1,v(bus))
+"""
+                for i in range(4):
+                    deck += f"""L{i} 0 w{i} 5.28m IC=.63
+R{i} w{i} d{i} {winding}
+D{i} d{i} bus return_path
+"""
+                key = f"{name}_{rpm}_" + ("loss" if loss else "ideal")
+                results[key] = solve(
+                    key,
+                    deck,
+                    {"peak_v": "MAX v(bus)", "final_v": "FIND v(bus) AT=1.4m"},
+                    ".tran 100n 1.5m uic",
+                )
+    return results
+
+
 def simulate(folder, rules=False):
     b = read(folder, rules)
     interfaces(b)
     solve = Solver(folder)
-    data = {f.__name__: f(b, solve) for f in [controls, bus, optics]}
+    data = {f.__name__: f(b, solve) for f in [controls, bus, optics, shutdown]}
     data["rails"] = rails(b, solve, data["controls"]["pilot_B"]["high"])
     data.update(boards=sorted(b), experiments=solve.count)
     return data

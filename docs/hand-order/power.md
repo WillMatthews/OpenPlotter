@@ -1,5 +1,7 @@
 # Pen power for the hand-fed trial
 
+[Cable transient simulations](../../electronics/validation/#pen-supply) put the 5 V trial below the pen target on a 10 µs load step. Check both edges before committing to the converter.
+
 **Measure at the moving servo.** The 24 V hand-fed machine budgets a separate 5 V converter. The FS90 has a [4.8 V lower operating point](https://www.pololu.com/product/2818/specs). With a 650 mm one-way extension the trial resistance limit leaves only **26 mV** above that point. A slightly low converter, warm wiring or an extra connector can consume it. No combination here has passed a physical load or endurance test.
 
 [Return to the checklist](README.md) · [FS90 pulse direction and lead](../pen-drive.md) · [Moving geometry](../../cad/hand/model.py) · [Voltage and budget arithmetic](audit.py)

@@ -1,5 +1,7 @@
 # Lean A1 · socketed hand-feed controller
 
+[Servo and motor rail simulations](../../../electronics/validation/) flag a 4.775 V pen minimum in the fixed 5 V example. Check the moving end of the cable as well as J7.
+
 [Installed PCB and revised base drilling](../../../cad/lean/) · [Replacement sled print bed](../../../cad/printset/#optional-hand-feed-changes)
 
 **Bench candidate for the manual A4 grit-wheel machine.** A 90 × 70 mm two-layer PCB carries a USB-powered ESP32, two 16× stepper drivers, an X home switch input and a buffered pen servo. Six socket strips let the three modules lift out individually. The power brick, cutoff and servo regulator stay outside the PCB. No batch transport, onboard storage or control panel. Nothing has been fabricated or powered.

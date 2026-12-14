@@ -1,5 +1,7 @@
 # Paper optics · A1 bench prototypes
 
+[Receiver tolerance study](../validation/#paper-detection) finds the long beam can miss the clearing threshold. Confirm empty and blocked collector currents before enabling batch feed.
+
 [Square-edge calibration and optical sensitivity trial](../../docs/edge-light.md)
 
 Start with **two reflective boards under the registration line** and a manual feed. Compare readings from the same side of the page while stopping the sheet by hand. Confirm repeatability before building the rest. These boards have passed KiCad checks. No physical detection range, timing, jam prevention, double-feed detection or unattended operation has been demonstrated.

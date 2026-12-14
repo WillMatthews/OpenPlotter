@@ -116,7 +116,7 @@
       "nom": 8.483
     }
   },
-  "experiments": 51,
+  "experiments": 61,
   "optics": {
     "analog": {
       "dark_v": 1.65,
@@ -189,6 +189,12 @@
       "max_v": 5.0,
       "min_v": 4.7756
     },
+    "hand_low_r": {
+      "board_v": 4.95,
+      "held_v": 4.872,
+      "max_v": 5.0,
+      "min_v": 4.822
+    },
     "hand_trim": {
       "board_v": 5.05,
       "held_v": 4.9256,
@@ -208,6 +214,12 @@
       "min_v": 4.8756
     },
     "lean": {
+      "board_v": 4.976,
+      "held_v": 4.8016,
+      "max_v": 5.026239,
+      "min_v": 4.775361
+    },
+    "lean_trim": {
       "board_v": 5.076,
       "held_v": 4.9016,
       "max_v": 5.126239,
@@ -329,6 +341,40 @@
       "max_v": 5.0491,
       "min_v": 4.594989,
       "tap_v": 4.629993
+    }
+  },
+  "shutdown": {
+    "lean_0_ideal": {
+      "final_v": 25.06767,
+      "peak_v": 25.06768
+    },
+    "lean_0_loss": {
+      "final_v": 25.00825,
+      "peak_v": 25.00826
+    },
+    "lean_300_ideal": {
+      "final_v": 26.363,
+      "peak_v": 26.36301
+    },
+    "lean_300_loss": {
+      "final_v": 26.30661,
+      "peak_v": 26.30661
+    },
+    "motion_0_ideal": {
+      "final_v": 14.53089,
+      "peak_v": 14.5309
+    },
+    "motion_0_loss": {
+      "final_v": 14.35142,
+      "peak_v": 14.35143
+    },
+    "motion_300_ideal": {
+      "final_v": 16.66633,
+      "peak_v": 16.66633
+    },
+    "motion_300_loss": {
+      "final_v": 16.51157,
+      "peak_v": 16.51157
     }
   }
 }

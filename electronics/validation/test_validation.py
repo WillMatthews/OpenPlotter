@@ -5,7 +5,7 @@ import math
 import unittest
 from pathlib import Path
 
-from electronics.motion.current import stage
+from electronics.motion.current import rail, stage
 from electronics.power.power import crossing
 
 from .netlist import Board
@@ -16,7 +16,7 @@ DATA = json.loads(Path(__file__).with_name("results.json").read_text())
 class Validation(unittest.TestCase):
     def test_scope(self):
         self.assertEqual(len(DATA["boards"]), 11)
-        self.assertEqual(DATA["experiments"], 51)
+        self.assertEqual(DATA["experiments"], 61)
 
     def test_changed_passive(self):
         board = Board.__new__(Board)
@@ -52,10 +52,22 @@ class Validation(unittest.TestCase):
             self.assertLess(c[name]["shunt_max_w"], 0.5)
             self.assertGreater(c[name]["trip_min_a"], 0.7)
 
+    def test_disconnected_bus(self):
+        for board, initial in [("lean", 24), ("motion", 12.6)]:
+            for rpm in [0, 300]:
+                name = f"{board}_{rpm}_"
+                expected = rail(0.63, initial, rpm)["unclamped_v"]
+                self.assertAlmostEqual(
+                    DATA["shutdown"][name + "ideal"]["final_v"], expected, delta=0.005
+                )
+                self.assertLess(DATA["shutdown"][name + "loss"]["peak_v"], expected)
+
     def test_lead(self):
         r = DATA["rails"]
         self.assertAlmostEqual(r["hand"]["held_v"], 5 - 0.218 * 0.8)
         self.assertLess(r["hand"]["min_v"], 4.8)
+        self.assertLess(r["lean"]["min_v"], 4.8)
+        self.assertGreater(r["hand_low_r"]["min_v"], 4.8)
         self.assertGreater(r["motion_fast"]["max_v"], 5.3)
         for name in ("motion_local", "hand_trim"):
             for suffix in ("", "_L200", "_L1000"):
