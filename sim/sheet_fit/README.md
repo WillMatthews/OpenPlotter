@@ -1,5 +1,13 @@
 # Does the sheet still cover the wheels at full travel?
 
+[**Download the offline guide calculator**](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/sim/sheet_fit/fit.html) and open the saved HTML file in a browser. Enter your measured width range, reading uncertainty and any additional centring error. Choose **Mixed 296–297**, then **Sorted 296** to compare guide sizes for the same narrow sheet. All dimensions are in mm.
+
+[![A mixed stack can let a tread overhang by 0.187 mm](calculator.png)](fit.html)
+
+The calculator uses the largest projected reach from each simulated wheel and rear-angle combination. Adding either sign of lateral offset increases that reach by the offset times the cosine of the initial angle. This lets the page reproduce the sampled side check offline. **Offset at first contact** is the total sideways movement that consumes the available margin. The calculator omits longitudinal margins and ink. Use the full replay for those.
+
+## Compare stock widths
+
 [![Minimum side coverage for seven guide and stock choices](guide.svg)](guide.csv)
 
 **Sort sheets by measured width before choosing the [clip-on guides](../../cad/centre/).** The widest sheet determines which opening to print. The narrowest sheet has the least paper beyond the treads and the most room to move sideways. In the adverse full-border case, changing from a 297 guide to a 296 guide for 296 mm stock takes the minimum clearance from **−0.187 to +0.313 mm**. A 295.1 mm sheet in a 295.5 guide can expose the tread even before plotting. Check both edges after removing all loading tools. Use wider stock for the first trial if either side is marginal.

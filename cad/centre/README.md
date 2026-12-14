@@ -10,7 +10,7 @@ For the [hand-fed machine](../hand/) with the [lever](../hand_lever/), [screen](
 
 ## Choose one pair
 
-**Check the narrowest sheet too.** A 296 mm sheet in the 297 guides can expose one grit edge in the [full-travel simulation](../../sim/sheet_fit/). Sort widths into separate groups and check actual centring after releasing the guides. A sheet fitting through the slot can still sit too far to one side.
+[Check your stock in the offline calculator](https://raw.githubusercontent.com/WillMatthews/OpenPlotter/main/sim/sheet_fit/fit.html) before printing. **Check the narrowest sheet too.** A 296 mm sheet in the 297 guides can expose one grit edge in the [full-travel simulation](../../sim/sheet_fit/). Sort widths into separate groups and check actual centring after releasing the guides. A sheet fitting through the slot can still sit too far to one side.
 
 1. **Measure the slot and the sheet.** Check the front is flat, 4 mm thick at both ends and centred on the shaft. Remove burrs from the prints. The ends must have square lower corners where the tongues sit. Measure the long dimension of a few sheets at both ends and through the middle. Sort unusually different widths.
 2. **Choose a jaw.** Unzip the archive. Each of the `jaw-4.1` and `jaw-4.3` folders has a small `fit.stl`. Print the 4.1 first. Hold the sample throughout the trial, with the small hook pointing down at the right end of the slot. Use the smallest jaw that slides on and off freely without scraping or bending the face. Try 4.3 if 4.1 binds. If neither works, measure the actual gap and regenerate. Keep the sample out of the paper path.

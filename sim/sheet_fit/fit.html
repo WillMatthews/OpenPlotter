@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenPlotter · Check guide fit</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ed;color:#183843;font:16px/1.5 system-ui,sans-serif}
+header{padding:17px 5%;background:#173641;color:white;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+header b{font-size:20px;letter-spacing:-.8px}header span{font-size:14px}
+main{max-width:1030px;margin:32px auto;padding:0 20px}
+h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1.1px;line-height:1.2;margin:0}
+h2{font-size:17px;margin:0 0 12px}
+p{margin:8px 0 20px}
+button,input,select{font:inherit;color:inherit;padding:8px 11px;border:1px solid #bbcac5;background:white;border-radius:7px}
+button{cursor:pointer;font-size:14px;margin:0 4px 7px 0}button:hover{color:#086c68;border-color:currentColor}
+input,select{display:block;width:100%;margin-top:3px;min-width:0}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:15px}
+article{background:white;padding:22px;border-radius:15px;border:1px solid #d9e0db}
+#columns{display:grid;grid-template-columns:350px 1fr;gap:14px;margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#head{background:#e4f2ec;padding:17px;color:#14625e;border-radius:9px}
+#head[data-warn=true]{background:#fff0df;color:#9c4019}
+#verdict{font-weight:750;font-size:22px;line-height:1.25;letter-spacing:-.5px}
+#guide{font-size:14px;margin-top:6px}
+#graphic{position:relative;height:98px;background:#eff1ee;overflow:hidden;margin:8px 0;border-radius:6px}
+#paper{position:absolute;top:0;bottom:0;background:#c9e4db;border-right:2px solid #08736f;left:0}
+#sweep{position:absolute;top:32px;height:35px;border-radius:0 4px 4px 0;background:#1b3b47;color:white;font-weight:600;padding:6px 12px;white-space:nowrap}
+#over{position:absolute;top:32px;height:35px;background:#d76028}
+#edge{position:absolute;top:5px;font:13px monospace;font-weight:bold;color:#14625e}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px;margin:12px 0}
+dd{margin:0;font:16px/1.5 monospace;font-weight:bold}
+small,footer{font-size:14px;color:#49616a}
+footer{margin:18px 0}
+#head[data-warn=true]+div #verdict{color:#9c4019}
+@media(max-width:800px){#columns{grid-template-columns:1fr}main{padding:0 12px;margin-top:18px}article{padding:16px}dd{font-size:14px}dt{font-size:14px}}
+</style></head>
+<body>
+<header><b>OpenPlotter</b><span>Rail 350 &nbsp; / &nbsp; Paper guide fit</span></header>
+<main>
+<h1>How much room is left at the wheels?</h1>
+<p>Measure several sheets across the long edge. Enter the narrowest and widest readings in millimetres.</p>
+<button id=mix>Mixed 296–297</button><button id=sorted>Sorted 296</button><button id=nominal>Uniform 297</button>
+<div id=columns>
+<article>
+<h2>Stock and loading</h2>
+<div class=pair><label>Narrowest<input id=lo type=number step=.01 value=296></label><label>Widest<input id=hi type=number step=.01 value=297></label></div>
+<label>Width uncertainty ± mm<input id=uncertainty type=number value=0 min=0 step=.01></label>
+<label>Extra sideways offset, mm<input id=extra type=number value=0 min=0 step=.01></label>
+<label>Drive cases<select id=profile><option value=all>Worst of three</option><option value=reference>Reference</option><option value=trial>Trial</option><option value=mismatch>Mismatched wheels</option></select></label>
+<small>Include measured jaw play and centring error beyond the nominal gap. Zero assumes exact widths and stationary guides.</small>
+</article>
+<article aria-live=polite>
+<div id=head><div id=verdict></div><div id=guide></div></div>
+<div id=results>
+<dl>
+<dt>Guide play per side on narrow stock</dt><dd id=play></dd>
+<dt>Total assumed offset</dt><dd id=shift></dd>
+<dt>Offset at first contact</dt><dd id=limit></dd>
+<dt>Smallest side margin</dt><dd id=gap></dd>
+</dl>
+<small>Outer edge of the tread against the narrowest page · enlarged</small>
+<div id=graphic><div id=paper></div><div id=edge>Paper edge</div><div id=sweep>Tread</div><div id=over></div></div>
+<div id=advice></div>
+</div>
+</article>
+</div>
+<footer>One 260 × 195 mm border. The sweep uses both signs of offset and three rear-edge differences across 240 mm. It checks the full 8 mm tread against flat paper. A negative margin means exposed tread. Actual grip, curl and motion of the guide need a bench check. No connection to the plotter.</footer>
+<script id=math>
+const data={"cases": [["reference", -0.16, 147.1299667575269, 0.9999997777778519], ["reference", 0, 147.0, 1.0], ["reference", 0.16, 147.1299667575269, 0.9999997777778519], ["trial", -0.16, 147.1546315332141, 0.9999997777778519], ["trial", 0, 147.02468460657053, 1.0], ["trial", 0.16, 147.10530896586644, 0.9999997777778519], ["mismatch", -0.16, 147.2872376668042, 0.9999997777778519], ["mismatch", 0, 147.15743903708227, 1.0], ["mismatch", 0.16, 147.03102337745565, 0.9999997777778519]], "play": 0.8, "sizes": [295.0, 295.5, 296.0, 296.5, 297.0, 297.5, 298.0, 298.5, 299.0]};
+function evaluate(lo,hi,u,extra,profile){
+ if(![lo,hi,u,extra].every(Number.isFinite)||lo>hi||u<0||extra<0||lo-u<295||hi+u>299)return null;
+ const size=data.sizes.find(n=>n>=hi+u), width=lo-u, opening=size+data.play;
+ const play=(opening-width)/2, shift=play+extra;
+ const cases=data.cases.filter(r=>profile==="all"||r[0]===profile);
+ if(!cases.length)return null;
+ const limit=Math.min(...cases.map(([, ,extent,c])=>(width/2-extent)/c));
+ const gap=Math.min(...cases.map(([, ,extent,c])=>width/2-extent-shift*c));
+ return {size,opening,play,shift,limit,gap};
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+const dim=x=>x.toFixed(3)+" mm";
+function update(){
+ const values=["lo","hi","uncertainty","extra"].map(k=>$(k).valueAsNumber);
+ const result=evaluate(...values,$("profile").value);
+ $("results").hidden=!result;
+ $("head").dataset.warn=!result||result.gap<.0005;
+ if(!result){
+  $("verdict").textContent="Check the measurements";
+  $("guide").textContent="Include both widths in order, within 295 to 299 mm after uncertainty. Enter nonnegative allowances.";
+  return;
+ }
+ const {size,opening,play,shift,limit,gap}=result;
+ $("verdict").textContent=gap<=-.0005?"Part of a tread can be exposed":gap<.0005?"At the edge within rounding":"Full tread covered in this model";
+ $("guide").textContent="Guide "+size.toFixed(1)+"  ·  "+opening.toFixed(1)+" mm opening";
+ for(const [key,x] of Object.entries({play,shift,limit,gap}))$(key).textContent=dim(x);
+ const scale=Math.min(37,35/Math.max(.01,Math.abs(gap)));
+ const boundary=58, tip=boundary-scale*gap;
+ $("paper").style.width=boundary+"%";$("edge").style.left=(boundary+2)+"%";
+ $("sweep").style.width=tip+"%";$("over").style.left=boundary+"%";$("over").style.width=Math.max(0,tip-boundary)+"%";
+ const sorted=evaluate(values[0],values[0],values[2],values[3],$("profile").value);
+ $("advice").textContent=sorted.size<size?"With only the narrowest sheets, guide "+sorted.size.toFixed(1)+" would give "+dim(sorted.gap)+" in this model. Sort and remeasure each group.":gap<.0005?"Check centring after the guides are removed. Try wider stock or reduce play. Never force a page through a tight opening.":"Check both paper edges after removing the guides. Allow for real print errors before relying on this clearance.";
+}
+for(const [key,a,b] of [["mix",296,297],["sorted",296,296],["nominal",297,297]]){
+ $(key).onclick=()=>{$("lo").value=a;$("hi").value=b;$("extra").value=0;$("uncertainty").value=0;$("profile").value="all";update()};
+}
+document.addEventListener("input",update);update();
+</script></body></html>

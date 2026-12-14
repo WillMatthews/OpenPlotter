@@ -2,9 +2,10 @@
 
 import argparse
 import csv
+import json
 from dataclasses import replace
 from itertools import product
-from math import isfinite
+from math import atan, cos, isfinite
 from pathlib import Path
 
 import numpy as np
@@ -91,6 +92,34 @@ def screen(poses, minimum, maximum, extra=0):
     }
 
 
+def constraints(poses):
+    """At zero offset find the swept half-width needed in each yaw case.
+
+    Trying both offset signs adds |offset| cos(phi) to each support
+    distance. The time of its maximum therefore stays unchanged.
+    """
+    cases = []
+    for name, pose in poses.items():
+        for skew in (-0.16, 0, 0.16):
+            load = replace(BASE, left=BASE.left - skew / 2, right=BASE.right + skew / 2)
+            vals = margins(pose, load)
+            extent = load.width / 2 - min(
+                float(vals[k].min()) for k in ("left_side", "right_side")
+            )
+            cases.append([name, skew, extent, cos(atan(skew / (2 * stop.X)))])
+    return cases
+
+
+def calculator(poses):
+    template = (HERE / "template.html").read_text()
+    return template.replace(
+        "__DATA__",
+        json.dumps(
+            {"cases": constraints(poses), "play": guide.PLAY, "sizes": guide.WIDTHS}
+        ),
+    )
+
+
 def figure(rows):
     out = [
         '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img"><title>Smallest clearance between a driven tread and the side edge of landscape A4</title><rect width="1080" height="500" rx="20" fill="#f6f5f0"/><g font-family="DejaVu Sans,sans-serif" fill="#183941">'
@@ -171,6 +200,7 @@ if __name__ == "__main__":
             print(row)
         if args.write:
             (HERE / "guide.svg").write_text(figure(rows))
+            (HERE / "fit.html").write_text(calculator(poses))
             with (HERE / "guide.csv").open("w") as f:
                 w = csv.DictWriter(f, rows[0].keys(), lineterminator="\n")
                 w.writeheader()

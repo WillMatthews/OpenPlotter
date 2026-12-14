@@ -158,3 +158,35 @@ class GuideSweep(TestCase):
         for a, b in zip(coarse, fine):
             self.assertLess(abs(a["margin"] - b["margin"]), 0.001)
             self.assertEqual(a["clear"], b["clear"])
+
+    def test_offline_calculator(self):
+        import json
+        import shutil
+        import subprocess
+
+        page = self.study.calculator(self.poses)
+        self.assertEqual(page, (self.study.HERE / "fit.html").read_text())
+        if not shutil.which("node"):
+            self.skipTest("Node required for the browser calculation")
+        script = page.split("<script id=math>")[1].split("</script>")[0]
+        script += """
+const assert=require("node:assert/strict");
+for(const args of [[297,296,0,0],[295,296,.1,0],[296,297,0,-1],[296,299,.1,0],[NaN,296,0,0]]){
+ assert.equal(evaluate(...args,"all"),null);
+}
+let rows=[];
+for(const profile of ["reference","trial","mismatch","all"]){
+ for(const [lo,hi,u,x] of [[295,295,0,0],[296,297,0,0],[297,297,0,0],[296.7,297.1,.05,.16]]){
+   const r=evaluate(lo,hi,u,x,profile);
+   assert.equal(r.gap>0,r.limit>r.shift);
+   rows.push([profile,lo-u,hi+u,x,r]);
+ }
+}
+console.log(JSON.stringify(rows));
+"""
+        rows = json.loads(subprocess.check_output(["node", "-e", script]))
+        for profile, lo, hi, extra, result in rows:
+            poses = self.poses if profile == "all" else {profile: self.poses[profile]}
+            full = self.study.screen(poses, lo, hi, extra)
+            self.assertEqual(result["size"], full["guide"])
+            self.assertAlmostEqual(result["gap"], full["margin"], delta=0.0000051)

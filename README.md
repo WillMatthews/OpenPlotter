@@ -14,7 +14,7 @@ A shelf-mounted plotter for landscape A4. Two grit wheels on one shaft move the 
 
 [![Rail 350 hand-fed prototype with release lever and lift-off screen](cad/fitted/rail.png)](cad/fitted/)
 
-For a first enclosed build I would use **Rail 350 with the lever and printed shell**. The lever raises both pinch wheels and the fork seats the sheet without opening the case. Choose one [complete download](cad/fitted/) with STEP, print beds, assembly drawings and worksheets. Read [the 11-page guide](cad/fitted/assembly.pdf) before printing. The [optional guides](cad/centre/) cost about 44p per pair.
+For a first enclosed build I would use **Rail 350 with the lever and printed shell**. The lever raises both pinch wheels and the fork seats the sheet without opening the case. Choose one [complete download](cad/fitted/) with STEP, print beds, assembly drawings and worksheets. Read [the 11-page guide](cad/fitted/assembly.pdf) before printing. The [optional guides](cad/centre/) cost about 44p per pair. [Check your paper widths](sim/sheet_fit/) before choosing a guide.
 
 | Route | Partial UK estimate | What to allow for |
 |---|---:|---|
